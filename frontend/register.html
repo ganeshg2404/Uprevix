@@ -1,0 +1,697 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Register | Uprevix</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/tooltips.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    
+    <script src="https://unpkg.com/lucide@latest"
+            defer></script>
+
+</head>
+
+<body class="auth-body">
+
+    <!-- BACKGROUND -->
+
+    <div class="auth-background"
+         aria-hidden="true"></div>
+
+    <div class="auth-background-glow"
+         aria-hidden="true"></div>
+
+
+    <!-- HEADER -->
+
+    <header class="auth-header">
+
+        <a href="index.html" class="brand">
+
+            <img src="assets/logo/uprevix-logo.png"
+                 alt="Uprevix">
+
+        </a>
+
+        <a href="index.html"
+           class="back-home tooltip"
+           data-tooltip="Return to homepage">
+
+            <i data-lucide="arrow-left"></i>
+
+            <span>Back to Home</span>
+
+        </a>
+
+    </header>
+
+
+    <!-- MAIN LAYOUT -->
+
+    <main class="auth-layout register-layout">
+
+
+        <!-- LEFT SIDE -->
+
+        <section class="auth-showcase">
+
+            <div class="auth-showcase-content">
+
+                <div class="hero-badge">
+
+                    <i data-lucide="sparkles"></i>
+
+                    Start Your Journey
+
+                </div>
+
+                <h1>
+
+                    Your Skills.
+
+                    <span>Your Future.</span>
+
+                </h1>
+
+                <p>
+
+                    Join a community where knowledge
+                    is shared, skills are exchanged,
+                    and everyone grows together.
+
+                </p>
+
+            </div>
+
+
+            <!-- REGISTER BENEFITS -->
+
+            <div class="register-benefits">
+
+
+                <!-- BENEFIT 1 -->
+
+                <div class="register-benefit">
+
+                    <div class="benefit-icon">
+
+                        <i data-lucide="graduation-cap"></i>
+
+                    </div>
+
+                    <div class="benefit-content">
+
+                        <h3>Learn New Skills</h3>
+
+                        <p>
+                            Discover new learning opportunities
+                            based on your interests.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BENEFIT 2 -->
+
+                <div class="register-benefit">
+
+                    <div class="benefit-icon">
+
+                        <i data-lucide="repeat"></i>
+
+                    </div>
+
+                    <div class="benefit-content">
+
+                        <h3>Share Your Knowledge</h3>
+
+                        <p>
+                            Help others learn the skills
+                            you already know.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BENEFIT 3 -->
+
+                <div class="register-benefit">
+
+                    <div class="benefit-icon">
+
+                        <i data-lucide="users-round"></i>
+
+                    </div>
+
+                    <div class="benefit-content">
+
+                        <h3>Build Connections</h3>
+
+                        <p>
+                            Connect through shared interests
+                            and learning goals.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BENEFIT 4 -->
+
+                <div class="register-benefit">
+
+                    <div class="benefit-icon">
+
+                        <i data-lucide="trending-up"></i>
+
+                    </div>
+
+                    <div class="benefit-content">
+
+                        <h3>Grow Together</h3>
+
+                        <p>
+                            Develop your skills, confidence
+                            and knowledge.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- BRAND FEATURES -->
+
+            <div class="auth-brand-features">
+
+                <div class="auth-feature">
+
+                    <i data-lucide="graduation-cap"></i>
+
+                    <span>Learn</span>
+
+                </div>
+
+                <span class="feature-dot"></span>
+
+                <div class="auth-feature">
+
+                    <i data-lucide="repeat"></i>
+
+                    <span>Exchange</span>
+
+                </div>
+
+                <span class="feature-dot"></span>
+
+                <div class="auth-feature">
+
+                    <i data-lucide="trending-up"></i>
+
+                    <span>Elevate</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT SIDE REGISTER FORM -->
+
+        <section class="auth-form-section">
+
+            <div class="auth-card register-card">
+
+
+                <!-- FORM HEADING -->
+
+                <div class="auth-form-heading">
+
+                    <div class="auth-heading-icon">
+
+                        <i data-lucide="user-round-plus"></i>
+
+                    </div>
+
+                    <h2>Create Account</h2>
+
+                    <p>
+
+                        Start your learning journey
+                        with Uprevix.
+
+                    </p>
+
+                </div>
+
+
+                <!-- REGISTER FORM -->
+
+                <form id="registerForm"
+                      method="post"
+                      data-shortcut-submit>
+
+
+                    <!-- DEMO NOTICE -->
+
+                    <p class="register-demo-note">
+
+                        Preview mode — use sample details
+                        and a test password only.
+
+                    </p>
+
+
+                    <!-- FULL NAME -->
+
+                    <div class="auth-form-group">
+
+                        <label for="registerName">
+
+                            Full Name
+
+                        </label>
+
+                        <div class="auth-input">
+
+                            <i data-lucide="user-round"
+                               class="input-icon"></i>
+
+                            <input type="text"
+                                   id="registerName"
+                                   name="name"
+                                   placeholder="Enter your name"
+                                   autocomplete="name"
+                                   minlength="2"
+                                   maxlength="80"
+                                   required>
+
+                        </div>
+
+                        <span class="field-error"
+                              id="registerNameError"
+                              aria-live="polite"></span>
+
+                    </div>
+
+
+                    <!-- EMAIL ADDRESS -->
+
+                    <div class="auth-form-group">
+
+                        <label for="registerEmail">
+
+                            Email Address
+
+                        </label>
+
+                        <div class="auth-input">
+
+                            <i data-lucide="mail"
+                               class="input-icon"></i>
+
+                            <input type="email"
+                                   id="registerEmail"
+                                   name="email"
+                                   placeholder="Enter your email"
+                                   autocomplete="email"
+                                   maxlength="254"
+                                   required>
+
+                        </div>
+
+                        <span class="field-error"
+                              id="registerEmailError"
+                              aria-live="polite"></span>
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="auth-form-group">
+
+                        <label for="registerPassword">
+
+                            Password
+
+                        </label>
+
+                        <div class="auth-input">
+
+                            <i data-lucide="lock-keyhole"
+                               class="input-icon"></i>
+
+                            <input type="password"
+                                   id="registerPassword"
+                                   name="password"
+                                   placeholder="Create a password"
+                                   autocomplete="new-password"
+                                   minlength="12"
+                                   maxlength="72"
+                                   required>
+
+                            <button type="button"
+                                    class="toggle-password tooltip"
+                                    data-target="registerPassword"
+                                    data-tooltip="Show password"
+                                    aria-label="Show password"
+                                    aria-pressed="false">
+
+                                <i data-lucide="eye"></i>
+
+                            </button>
+
+                        </div>
+
+                        <span class="field-error"
+                              id="registerPasswordError"
+                              aria-live="polite"></span>
+
+
+                        <!-- CAPS LOCK WARNING -->
+
+                        <span class="caps-lock-warning"
+                              id="capsLockWarning"
+                              hidden>
+
+                            <i data-lucide="alert-circle"></i>
+
+                            Caps Lock is on
+
+                        </span>
+
+
+                        <!-- PASSWORD STRENGTH -->
+
+                        <div class="password-strength"
+                             id="passwordStrength"
+                             data-strength="">
+
+                            <div class="strength-bars"
+                                 aria-hidden="true">
+
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+
+                            </div>
+
+                            <span class="strength-text"
+                                  id="strengthText"
+                                  aria-live="polite">
+
+                                Password strength
+
+                            </span>
+
+                        </div>
+
+
+                        <!-- PASSWORD RECOMMENDATIONS -->
+
+                        <div class="password-requirements">
+
+                            <div class="password-requirement"
+                                 data-requirement="length">
+
+                                <i data-lucide="circle"></i>
+
+                                At least 12 characters
+
+                            </div>
+
+                            <div class="password-requirement"
+                                 data-requirement="uppercase">
+
+                                <i data-lucide="circle"></i>
+
+                                Uppercase letter
+
+                            </div>
+
+                            <div class="password-requirement"
+                                 data-requirement="lowercase">
+
+                                <i data-lucide="circle"></i>
+
+                                Lowercase letter
+
+                            </div>
+
+                            <div class="password-requirement"
+                                 data-requirement="number">
+
+                                <i data-lucide="circle"></i>
+
+                                At least one number
+
+                            </div>
+
+                            <div class="password-requirement"
+                                 data-requirement="special">
+
+                                <i data-lucide="circle"></i>
+
+                                Special character
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CONFIRM PASSWORD -->
+
+                    <div class="auth-form-group">
+
+                        <label for="confirmPassword">
+
+                            Confirm Password
+
+                        </label>
+
+                        <div class="auth-input">
+
+                            <i data-lucide="lock-keyhole"
+                               class="input-icon"></i>
+
+                            <input type="password"
+                                   id="confirmPassword"
+                                   name="confirmPassword"
+                                   placeholder="Confirm your password"
+                                   autocomplete="new-password"
+                                   maxlength="72"
+                                   required>
+
+                            <button type="button"
+                                    class="toggle-password tooltip"
+                                    data-target="confirmPassword"
+                                    data-tooltip="Show password"
+                                    aria-label="Show password"
+                                    aria-pressed="false">
+
+                                <i data-lucide="eye"></i>
+
+                            </button>
+
+                        </div>
+
+                        <span class="field-error"
+                              id="confirmPasswordError"
+                              aria-live="polite"></span>
+
+                    </div>
+
+
+                    <!-- DEMO ACKNOWLEDGEMENT -->
+
+                    <label class="auth-terms">
+
+                        <input type="checkbox"
+                               id="termsCheckbox"
+                               required>
+
+                        <span>
+
+                            I understand this is a demo
+                            registration form and no account
+                            will be created yet.
+
+                        </span>
+
+                    </label>
+
+
+                    <!-- REGISTER BUTTON -->
+
+                    <button type="submit"
+                            class="btn btn-primary auth-submit"
+                            id="registerSubmit"
+                            disabled>
+
+                        <span>Create Account</span>
+
+                        <i data-lucide="arrow-right"></i>
+
+                    </button>
+
+
+                    <!-- STATUS MESSAGE -->
+
+                    <div class="auth-status"
+                         id="registerStatus"
+                         role="status"
+                         aria-live="polite"
+                         hidden>
+
+                    </div>
+
+
+                    <!-- KEYBOARD SHORTCUT -->
+
+                    <div class="auth-shortcut">
+
+                        <i data-lucide="keyboard"></i>
+
+                        <span class="auth-shortcut-text">
+
+                            Ctrl + Enter to submit
+
+                        </span>
+
+                    </div>
+
+                </form>
+
+
+                <!-- DIVIDER -->
+
+                <div class="auth-divider">
+
+                    <span></span>
+
+                    <p>OR</p>
+
+                    <span></span>
+
+                </div>
+
+
+                <!-- GOOGLE SIGN UP -->
+
+                <button type="button"
+                        class="google-auth-btn"
+                        disabled>
+
+                    <svg width="20"
+                         height="20"
+                         viewBox="0 0 48 48"
+                         aria-hidden="true">
+
+                        <path fill="#4285F4"
+                              d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11c-.5 2.5-1.9 4.7-4.1 6.1v5.1h6.6c3.9-3.6 6.1-8.8 6.1-14.9z"/>
+
+                        <path fill="#34A853"
+                              d="M24 44c5.5 0 10.1-1.8 13.5-4.6l-6.6-5.1c-1.8 1.2-4.1 1.9-6.9 1.9-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3C9.2 39.6 16 44 24 44z"/>
+
+                        <path fill="#FBBC05"
+                              d="M12.6 27.8c-.4-1.2-.6-2.5-.6-3.8s.2-2.6.6-3.8v-5.3H5.8C4.6 17.6 4 20.7 4 24s.6 6.4 1.8 9.1l6.8-5.3z"/>
+
+                        <path fill="#EA4335"
+                              d="M24 11.8c3 0 5.7 1.1 7.8 3.1l5.8-5.8C34.1 5.9 29.5 4 24 4 16 4 9.2 8.4 5.8 14.9l6.8 5.3c1.6-4.8 6.1-8.4 11.4-8.4z"/>
+
+                    </svg>
+
+                    <span>Continue with Google</span>
+
+                </button>
+
+                <p class="auth-provider-note">
+
+                    Google sign-up coming soon.
+
+                </p>
+
+
+                <!-- LOGIN LINK -->
+
+                <div class="auth-switch">
+
+                    <p>
+
+                        Already have an account?
+
+                        <a href="login.html">
+
+                            Log In
+
+                        </a>
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRIVACY NOTE -->
+
+            <div class="auth-privacy-note">
+
+                <i data-lucide="shield-check"></i>
+
+                <span>Your privacy matters to us.</span>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="auth-footer">
+
+        <span>Uprevix</span>
+
+        <p>Learn. Exchange. Elevate.</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/app.js" defer></script>
+
+    <script src="js/shortcuts.js" defer></script>
+
+    <script src="js/auth.js" defer></script>
+
+</body>
+
+</html>

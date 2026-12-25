@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Uprevix | Learn. Exchange. Elevate.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/tooltips.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="header">
+        <nav class="navbar">
+
+            <a href="index.html" class="brand">
+                <img src="assets/logo/uprevix-logo.png"
+                     alt="Uprevix">
+            </a>
+
+            <div class="nav-links" id="navLinks">
+                <a href="index.html" class="active">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div class="nav-actions">
+
+                <a href="login.html"
+                   class="btn btn-outline tooltip"
+                   data-tooltip="Access your account and learning sessions">
+                    Log In
+                </a>
+
+                <a href="register.html"
+                   class="btn btn-primary tooltip"
+                   data-tooltip="Create your Uprevix account">
+                    Sign Up
+                </a>
+
+            </div>
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Open navigation"
+                    aria-expanded="false"
+                    aria-controls="navLinks">
+                <i data-lucide="menu"></i>
+            </button>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+
+        <section class="hero">
+
+            <div class="hero-background"></div>
+
+            <div class="hero-container">
+
+                <div class="hero-content">
+
+                    <div class="hero-badge">
+                        <i data-lucide="rocket"></i>
+                        Learn • Teach • Grow
+                    </div>
+
+                    <h1>
+                        Exchange Skills.<br>
+                        Build Your <span>Future.</span>
+                    </h1>
+
+                    <p>
+                        A peer-to-peer learning platform where
+                        you can teach what you know, learn what
+                        you love, and grow together with a
+                        community of skilled people.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="register.html"
+                           class="btn btn-primary">
+                            Get Started
+                            <i data-lucide="arrow-right"></i>
+                        </a>
+
+                        <a href="explore.html"
+                           class="btn btn-outline tooltip"
+                           data-tooltip="Discover skills you can learn and teach">
+                            Explore Skills
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- ANIMATED HERO VISUAL -->
+
+                <div class="hero-visual">
+
+                    <div class="orbit-system">
+
+                        <div class="orbit-ring"></div>
+
+                        <img
+                            src="assets/images/graduation-books.png"
+                            class="graduation-books"
+                            alt="Graduation cap and books">
+
+                        <!-- CODING -->
+
+                        <div class="orbit-item" style="--i:0">
+                            <a href="explore.html?category=programming"
+                               class="skill-icon tooltip"
+                               data-tooltip="Programming & Development">
+
+                                <img src="assets/icons/icon-code.png"
+                                     alt="Programming">
+
+                            </a>
+                        </div>
+
+                        <!-- LANGUAGES -->
+
+                        <div class="orbit-item" style="--i:1">
+                            <a href="explore.html?category=languages"
+                               class="skill-icon tooltip"
+                               data-tooltip="Learn New Languages">
+
+                                <img src="assets/icons/icon-language.png"
+                                     alt="Languages">
+
+                            </a>
+                        </div>
+
+                        <!-- PHOTOGRAPHY -->
+
+                        <div class="orbit-item" style="--i:2">
+                            <a href="explore.html?category=photography"
+                               class="skill-icon tooltip"
+                               data-tooltip="Photography & Creativity">
+
+                                <img src="assets/icons/icon-camera.png"
+                                     alt="Photography">
+
+                            </a>
+                        </div>
+
+                        <!-- DESIGN -->
+
+                        <div class="orbit-item" style="--i:3">
+                            <a href="explore.html?category=design"
+                               class="skill-icon tooltip"
+                               data-tooltip="Art, Design & UI/UX">
+
+                                <img src="assets/icons/icon-design.png"
+                                     alt="Design">
+
+                            </a>
+                        </div>
+
+                        <!-- FITNESS -->
+
+                        <div class="orbit-item" style="--i:4">
+                            <a href="explore.html?category=fitness"
+                               class="skill-icon tooltip"
+                               data-tooltip="Fitness & Wellness">
+
+                                <img src="assets/icons/icon-fitness.png"
+                                     alt="Fitness">
+
+                            </a>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PLATFORM HIGHLIGHTS -->
+
+            <div class="stats-container">
+
+                <div class="stat-item">
+                    <i data-lucide="users"></i>
+
+                    <div>
+                        <h2>Connect</h2>
+                        <p>Learning Community</p>
+                    </div>
+                </div>
+
+                <div class="stat-item">
+                    <i data-lucide="graduation-cap"></i>
+
+                    <div>
+                        <h2>Exchange</h2>
+                        <p>Learn & Teach Skills</p>
+                    </div>
+                </div>
+
+                <div class="stat-item">
+                    <i data-lucide="chart-no-axes-combined"></i>
+
+                    <div>
+                        <h2>Grow</h2>
+                        <p>Build Your Future</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/app.js" defer></script>
+    <script src="js/animations.js" defer></script>
+    <script src="js/shortcuts.js" defer></script>
+
+</body>
+</html>

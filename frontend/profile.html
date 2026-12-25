@@ -1,0 +1,1413 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | Uprevix</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="css/tooltips.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    
+    <script src="https://unpkg.com/lucide@latest"
+            defer></script>
+
+</head>
+
+<body class="dashboard-body profile-body">
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="dashboard-sidebar"
+               id="dashboardSidebar">
+
+            <div class="sidebar-header">
+
+                <a href="index.html" class="brand">
+
+                    <img src="assets/logo/uprevix-logo.png"
+                         alt="Uprevix">
+
+                </a>
+
+                <button type="button"
+                        class="sidebar-close"
+                        id="sidebarClose"
+                        aria-label="Close sidebar">
+
+                    <i data-lucide="x"></i>
+
+                </button>
+
+            </div>
+
+            <nav class="sidebar-navigation"
+                 aria-label="Workspace navigation">
+
+                <p class="sidebar-label">WORKSPACE</p>
+
+                <a href="dashboard.html"
+                   class="sidebar-link">
+
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+
+                </a>
+
+                <a href="profile.html"
+                   class="sidebar-link active"
+                   aria-current="page">
+
+                    <i data-lucide="user-round"></i>
+                    <span>My Profile</span>
+
+                </a>
+
+                <a class="sidebar-link"
+                        href="skills.html">
+
+                    <i data-lucide="book-open"></i>
+                    <span>My Skills</span>
+
+                </a>
+
+                <a href="explore.html"
+                   class="sidebar-link">
+
+                    <i data-lucide="compass"></i>
+                    <span>Explore Skills</span>
+
+                </a>
+
+                <button type="button"
+                        class="sidebar-link"
+                        data-upcoming="Skill Matches">
+
+                    <i data-lucide="repeat"></i>
+                    <span>Skill Matches</span>
+
+                </button>
+
+                <a
+                        class="sidebar-link" href="sessions.html">
+
+                    <i data-lucide="calendar-days"></i>
+                    <span>Sessions</span>
+
+                </a>
+
+                <a
+                        class="sidebar-link" href="messages.html">
+
+                    <i data-lucide="message-square"></i>
+                    <span>Messages</span>
+
+                </a>
+
+                <a
+                        class="sidebar-link" href="notifications.html">
+
+                    <i data-lucide="bell"></i>
+                    <span>Notifications</span>
+
+                </a>
+
+                <div class="sidebar-divider"></div>
+
+                <p class="sidebar-label">ACCOUNT</p>
+
+                <a
+                        class="sidebar-link" href="settings.html">
+
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+
+                </a>
+
+                <a href="contact.html"
+                   class="sidebar-link">
+
+                    <i data-lucide="circle-help"></i>
+                    <span>Help & Support</span>
+
+                </a>
+
+                <button type="button"
+                        class="sidebar-link logout-link"
+                        id="logoutButton">
+
+                    <i data-lucide="log-out"></i>
+                    <span>Log Out</span>
+
+                </button>
+
+            </nav>
+
+            <!-- SIDEBAR USER -->
+
+            <div class="sidebar-user">
+
+                <div class="user-avatar"
+                     id="sidebarAvatar">
+
+                    DU
+
+                </div>
+
+                <div class="sidebar-user-info">
+
+                    <h4 id="sidebarUserName">
+                        Loading...
+                    </h4>
+
+                    <p>Uprevix Member</p>
+
+                </div>
+
+                <button type="button"
+                        class="user-options"
+                        data-edit-profile
+                        aria-label="Edit profile">
+
+                    <i data-lucide="ellipsis-vertical"></i>
+
+                </button>
+
+            </div>
+
+        </aside>
+
+        <div class="sidebar-overlay"
+             id="sidebarOverlay"
+             hidden></div>
+
+
+        <!-- MAIN PROFILE -->
+
+        <main class="dashboard-main">
+
+            <!-- HEADER -->
+
+            <header class="dashboard-header">
+
+                <div class="dashboard-header-left">
+
+                    <button type="button"
+                            class="dashboard-menu-toggle"
+                            id="dashboardMenuToggle"
+                            aria-label="Open sidebar"
+                            aria-expanded="false"
+                            aria-controls="dashboardSidebar">
+
+                        <i data-lucide="menu"></i>
+
+                    </button>
+
+                    <div>
+
+                        <h2>My Profile</h2>
+
+                        <p>Manage your personal workspace</p>
+
+                    </div>
+
+                </div>
+
+                <div class="dashboard-header-actions">
+
+                    <a href="explore.html?focus=search"
+                       class="dashboard-search tooltip"
+                       data-tooltip="Search skills">
+
+                        <i data-lucide="search"></i>
+
+                        <span>Search skills...</span>
+
+                        <kbd id="dashboardShortcut">
+                            Ctrl K
+                        </kbd>
+
+                    </a>
+
+                    <button type="button"
+                            class="header-icon-btn tooltip"
+                            id="notificationButton"
+                            data-tooltip="Notifications"
+                            aria-label="Notifications"
+                            aria-expanded="false"
+                            aria-controls="notificationPanel">
+
+                        <i data-lucide="bell"></i>
+
+                    </button>
+
+                    <button type="button"
+                            class="header-avatar tooltip"
+                            data-tooltip="Your profile"
+                            id="profileButton"
+                            aria-label="Profile menu"
+                            aria-expanded="false"
+                            aria-controls="profilePanel">
+
+                        <span id="headerAvatar">DU</span>
+
+                    </button>
+
+                </div>
+
+                <!-- NOTIFICATION DROPDOWN -->
+
+                <div class="dashboard-dropdown"
+                     id="notificationPanel"
+                     hidden>
+
+                    <div class="dropdown-heading">
+
+                        <h3>Notifications</h3>
+
+                    </div>
+
+                    <div class="dropdown-empty">
+
+                        <i data-lucide="bell-off"></i>
+
+                        <p>No new notifications</p>
+
+                        <span>You're all caught up.</span>
+
+                    </div>
+
+                </div>
+
+                <!-- PROFILE DROPDOWN -->
+
+                <div class="dashboard-dropdown profile-dropdown"
+                     id="profilePanel"
+                     hidden>
+
+                    <div class="dropdown-heading">
+
+                        <h3 id="dropdownUserName">
+                            Loading...
+                        </h3>
+
+                        <p>Loading account...</p>
+
+                    </div>
+
+                    <button type="button"
+                            data-edit-profile>
+
+                        <i data-lucide="pencil"></i>
+                        Edit Profile
+
+                    </button>
+
+                    <a href="settings.html">
+
+                        <i data-lucide="settings"></i>
+                        Settings
+
+                    </a>
+
+                    <a href="dashboard.html">
+
+                        <i data-lucide="layout-dashboard"></i>
+                        Dashboard
+
+                    </a>
+
+                    <button type="button"
+                            id="profileLogout">
+
+                        <i data-lucide="log-out"></i>
+                        Log Out
+
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- PROFILE CONTENT -->
+
+            <div class="dashboard-content profile-content">
+
+                <!-- DEMO NOTICE -->
+
+                <div class="dashboard-demo-notice">
+
+                    <i data-lucide="info"></i>
+
+                    <p>
+                        Connecting to your account...
+                    </p>
+
+                </div>
+
+
+                <!-- MAIN PROFILE CARD -->
+
+                <section class="profile-card">
+
+                    <!-- CSS COVER BACKGROUND -->
+
+                    <div class="profile-cover">
+
+                        <div class="cover-orbit cover-orbit-one"></div>
+
+                        <div class="cover-orbit cover-orbit-two"></div>
+
+                        <div class="cover-orbit cover-orbit-three"></div>
+
+                        <span class="cover-brand">
+                            UPREVIX
+                        </span>
+
+                    </div>
+
+
+                    <!-- PROFILE INFORMATION -->
+
+                    <div class="profile-information">
+
+                        <div class="profile-identity">
+
+                            <div class="profile-avatar"
+                                 id="profileAvatar">
+
+                                DU
+
+                            </div>
+
+                            <div class="profile-identity-text">
+
+                                <h1 id="profileName">
+                                    Loading...
+                                </h1>
+
+                                <p id="profileHeadline">
+                                    Uprevix Member
+                                </p>
+
+                                <div class="profile-role">
+
+                                    <i data-lucide="graduation-cap"></i>
+
+                                    <span>Learner & Teacher</span>
+
+                                </div>
+
+                            </div>
+
+                            <button type="button"
+                                    class="btn btn-primary edit-profile-btn"
+                                    data-edit-profile>
+
+                                <i data-lucide="pencil"></i>
+
+                                Edit Profile
+
+                            </button>
+
+                        </div>
+
+
+                        <!-- PROFILE STATISTICS -->
+
+                        <div class="profile-statistics">
+
+                            <div class="profile-stat">
+
+                                <i data-lucide="book-open"></i>
+
+                                <strong id="profileLearningCount">
+                                    0
+                                </strong>
+
+                                <span>Skills Learning</span>
+
+                            </div>
+
+                            <div class="profile-stat">
+
+                                <i data-lucide="graduation-cap"></i>
+
+                                <strong id="profileTeachingCount">
+                                    0
+                                </strong>
+
+                                <span>Skills Teaching</span>
+
+                            </div>
+
+                            <div class="profile-stat">
+
+                                <i data-lucide="calendar-check"></i>
+
+                                <strong>0</strong>
+
+                                <span>Completed Sessions</span>
+
+                            </div>
+
+                            <div class="profile-stat">
+
+                                <i data-lucide="repeat"></i>
+
+                                <strong>0</strong>
+
+                                <span>Skill Matches</span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- PROFILE COMPLETION -->
+
+                <section class="profile-completion">
+
+                    <div class="completion-heading">
+
+                        <div class="completion-title">
+
+                            <div class="completion-icon">
+
+                                <i data-lucide="chart-no-axes-combined"></i>
+
+                            </div>
+
+                            <div>
+
+                                <h2>Profile Completion</h2>
+
+                                <p>
+                                    Complete your learning profile.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <strong id="completionPercentage">
+                            20%
+                        </strong>
+
+                    </div>
+
+                    <div class="completion-track"
+                         id="completionTrack"
+                         role="progressbar"
+                         aria-label="Profile completion"
+                         aria-valuemin="0"
+                         aria-valuemax="100"
+                         aria-valuenow="20">
+
+                        <div class="completion-fill"
+                             id="completionFill"
+                             style="width: 20%"></div>
+
+                    </div>
+
+                    <div class="completion-footer">
+
+                        <p id="completionMessage">
+
+                            Add your bio, interests and skills
+                            to complete your profile.
+
+                        </p>
+
+                        <button type="button"
+                                class="section-link"
+                                data-edit-profile>
+
+                            Complete Profile
+
+                            <i data-lucide="arrow-right"></i>
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- PROFILE GRID -->
+
+                <div class="profile-grid">
+
+                    <!-- ABOUT ME -->
+
+                    <section class="dashboard-panel about-profile-panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+
+                                <h2>About Me</h2>
+
+                                <p>Introduce yourself.</p>
+
+                            </div>
+
+                            <button type="button"
+                                    class="profile-icon-button tooltip"
+                                    data-tooltip="Edit bio"
+                                    data-edit-profile
+                                    aria-label="Edit bio">
+
+                                <i data-lucide="pencil"></i>
+
+                            </button>
+
+                        </div>
+
+                        <p class="profile-bio"
+                           id="profileBio">
+
+                            Tell us about your interests,
+                            learning goals and the skills
+                            you would like to share.
+
+                        </p>
+
+                        <div class="profile-detail">
+
+                            <div class="profile-detail-icon">
+
+                                <i data-lucide="layers"></i>
+
+                            </div>
+
+                            <div>
+
+                                <span>Experience Level</span>
+
+                                <strong id="profileExperience">
+                                    Not selected
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                        <div class="profile-detail">
+
+                            <div class="profile-detail-icon">
+
+                                <i data-lucide="target"></i>
+
+                            </div>
+
+                            <div>
+
+                                <span>Learning Goal</span>
+
+                                <strong id="profileGoal">
+                                    Not selected
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                        <div class="profile-detail">
+
+                            <div class="profile-detail-icon">
+
+                                <i data-lucide="clock"></i>
+
+                            </div>
+
+                            <div>
+
+                                <span>Weekly Availability</span>
+
+                                <strong id="profileAvailability">
+                                    Not selected
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- LEARNING INTERESTS -->
+
+                    <section class="dashboard-panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+
+                                <h2>Learning Interests</h2>
+
+                                <p>Topics you are interested in.</p>
+
+                            </div>
+
+                            <button type="button"
+                                    class="profile-icon-button tooltip"
+                                    data-tooltip="Edit interests"
+                                    data-edit-profile
+                                    aria-label="Edit interests">
+
+                                <i data-lucide="pencil"></i>
+
+                            </button>
+
+                        </div>
+
+                        <div class="profile-interest-list"
+                             id="profileInterests">
+
+                            <div class="profile-empty">
+
+                                <i data-lucide="compass"></i>
+
+                                <h3>No interests added yet</h3>
+
+                                <p>
+                                    Choose the topics you enjoy.
+                                </p>
+
+                                <button type="button"
+                                        class="btn btn-outline"
+                                        data-edit-profile>
+
+                                    <i data-lucide="plus"></i>
+
+                                    Add Interests
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- SKILLS TO LEARN -->
+
+                    <section class="dashboard-panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+
+                                <h2>Skills I Want to Learn</h2>
+
+                                <p>Build your learning wishlist.</p>
+
+                            </div>
+
+                            <i data-lucide="book-open"></i>
+
+                        </div>
+
+                        <div class="profile-skills-list"
+                             id="learningSkillsList">
+
+                            <div class="profile-empty">
+
+                                <i data-lucide="book-open"></i>
+
+                                <h3>No learning skills yet</h3>
+
+                                <p>
+                                    Add a skill you want to learn.
+                                </p>
+
+                                <button type="button"
+                                        class="btn btn-outline"
+                                        data-add-skill="learning">
+
+                                    <i data-lucide="plus"></i>
+
+                                    Add Skills
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- SKILLS TO TEACH -->
+
+                    <section class="dashboard-panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+
+                                <h2>Skills I Can Teach</h2>
+
+                                <p>Share what you already know.</p>
+
+                            </div>
+
+                            <i data-lucide="graduation-cap"></i>
+
+                        </div>
+
+                        <div class="profile-skills-list"
+                             id="teachingSkillsList">
+
+                            <div class="profile-empty">
+
+                                <i data-lucide="graduation-cap"></i>
+
+                                <h3>No teaching skills yet</h3>
+
+                                <p>
+                                    Add a skill you can teach.
+                                </p>
+
+                                <button type="button"
+                                        class="btn btn-outline"
+                                        data-add-skill="teaching">
+
+                                    <i data-lucide="plus"></i>
+
+                                    Add Skills
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- PRIVACY INFORMATION -->
+
+                <section class="profile-privacy">
+
+                    <div class="privacy-icon">
+
+                        <i data-lucide="shield-check"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>Your Profile, Your Control</h3>
+
+                        <p>
+                            Your profile is connected to your account.
+                            Avoid adding private contact details,
+                            addresses or other sensitive information.
+                        </p>
+
+                    </div>
+
+                    <a
+                            class="btn btn-outline" href="settings.html">
+
+                        Privacy Settings
+
+                    </a>
+
+                </section>
+
+
+                <!-- FOOTER -->
+
+                <footer class="dashboard-footer">
+
+                    <span>Uprevix</span>
+
+                    <p>Learn. Exchange. Elevate.</p>
+
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- EDIT PROFILE MODAL -->
+
+    <dialog class="profile-modal"
+            id="editProfileModal"
+            aria-labelledby="editProfileTitle">
+
+        <div class="profile-modal-content">
+
+            <div class="profile-modal-heading">
+
+                <div>
+
+                    <h2 id="editProfileTitle">
+                        Edit Profile
+                    </h2>
+
+                    <p>Update your learning profile.</p>
+
+                </div>
+
+                <button type="button"
+                        class="profile-icon-button"
+                        id="closeEditProfile"
+                        aria-label="Close edit profile">
+
+                    <i data-lucide="x"></i>
+
+                </button>
+
+            </div>
+
+
+            <form id="editProfileForm"
+                  method="dialog">
+
+                <fieldset id="editProfileFields"
+                          disabled>
+
+                    <!-- DISPLAY NAME -->
+
+                    <div class="profile-form-group">
+
+                        <label for="editName">
+                            Display Name
+                        </label>
+
+                        <input type="text"
+                               id="editName"
+                               minlength="2"
+                               maxlength="40"
+                               value="Loading..."
+                               required>
+
+                    </div>
+
+
+                    <!-- HEADLINE -->
+
+                    <div class="profile-form-group">
+
+                        <label for="editHeadline">
+                            Profile Headline
+                        </label>
+
+                        <input type="text"
+                               id="editHeadline"
+                               maxlength="80"
+                               placeholder="e.g. Web Development Learner">
+
+                    </div>
+
+
+                    <!-- BIO -->
+
+                    <div class="profile-form-group">
+
+                        <label for="editBio">
+                            About Me
+                        </label>
+
+                        <textarea id="editBio"
+                                  rows="4"
+                                  maxlength="300"
+                                  placeholder="Describe your learning interests..."></textarea>
+
+                        <div class="bio-counter">
+
+                            <span id="bioCount">0</span>
+                            / 1000
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- EXPERIENCE -->
+
+                    <div class="profile-form-group">
+
+                        <label for="editExperience">
+                            Experience Level
+                        </label>
+
+                        <select id="editExperience">
+
+                            <option value="">
+                                Select experience level
+                            </option>
+
+                            <option value="Beginner">
+                                Beginner
+                            </option>
+
+                            <option value="Intermediate">
+                                Intermediate
+                            </option>
+
+                            <option value="Advanced">
+                                Advanced
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- LEARNING GOAL -->
+
+                    <div class="profile-form-group">
+
+                        <label for="editGoal">
+                            Learning Goal
+                        </label>
+
+                        <select id="editGoal">
+
+                            <option value="">
+                                Select learning goal
+                            </option>
+
+                            <option value="Career Development">
+                                Career Development
+                            </option>
+
+                            <option value="Academic Learning">
+                                Academic Learning
+                            </option>
+
+                            <option value="Personal Growth">
+                                Personal Growth
+                            </option>
+
+                            <option value="Explore New Skills">
+                                Explore New Skills
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- AVAILABILITY -->
+
+                    <div class="profile-form-group">
+
+                        <label for="editAvailability">
+                            Weekly Availability
+                        </label>
+
+                        <select id="editAvailability">
+
+                            <option value="">
+                                Select availability
+                            </option>
+
+                            <option value="1-2 hours">
+                                1-2 hours
+                            </option>
+
+                            <option value="3-5 hours">
+                                3-5 hours
+                            </option>
+
+                            <option value="6-10 hours">
+                                6-10 hours
+                            </option>
+
+                            <option value="Flexible">
+                                Flexible
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- INTERESTS -->
+
+                    <div class="profile-form-group">
+
+                        <p class="profile-field-label">
+                            Learning Interests
+                        </p>
+
+                        <div class="interest-options">
+
+                            <label class="interest-option">
+
+                                <input type="checkbox"
+                                       name="interests"
+                                       value="Programming">
+
+                                <span>Programming</span>
+
+                            </label>
+
+                            <label class="interest-option">
+
+                                <input type="checkbox"
+                                       name="interests"
+                                       value="Design">
+
+                                <span>Design</span>
+
+                            </label>
+
+                            <label class="interest-option">
+
+                                <input type="checkbox"
+                                       name="interests"
+                                       value="Technology">
+
+                                <span>Technology</span>
+
+                            </label>
+
+                            <label class="interest-option">
+
+                                <input type="checkbox"
+                                       name="interests"
+                                       value="Languages">
+
+                                <span>Languages</span>
+
+                            </label>
+
+                            <label class="interest-option">
+
+                                <input type="checkbox"
+                                       name="interests"
+                                       value="Photography">
+
+                                <span>Photography</span>
+
+                            </label>
+
+                            <label class="interest-option">
+
+                                <input type="checkbox"
+                                       name="interests"
+                                       value="Music">
+
+                                <span>Music</span>
+
+                            </label>
+
+                            <label class="interest-option">
+
+                                <input type="checkbox"
+                                       name="interests"
+                                       value="Fitness">
+
+                                <span>Fitness</span>
+
+                            </label>
+
+                            <label class="interest-option">
+
+                                <input type="checkbox"
+                                       name="interests"
+                                       value="Creative Writing">
+
+                                <span>Creative Writing</span>
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FORM ACTIONS -->
+
+                    <div class="profile-modal-actions">
+
+                        <button type="button"
+                                class="btn btn-outline"
+                                id="cancelEditProfile">
+
+                            Cancel
+
+                        </button>
+
+                        <button type="submit"
+                                class="btn btn-primary">
+
+                            <i data-lucide="save"></i>
+
+                            Save Changes
+
+                        </button>
+
+                    </div>
+
+                </fieldset>
+
+            </form>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- ADD SKILL MODAL -->
+
+    <dialog class="profile-modal"
+            id="addSkillModal"
+            aria-labelledby="addSkillTitle">
+
+        <div class="profile-modal-content">
+
+            <div class="profile-modal-heading">
+
+                <div>
+
+                    <h2 id="addSkillTitle">
+                        Add Skill
+                    </h2>
+
+                    <p>Add a skill to your profile.</p>
+
+                </div>
+
+                <button type="button"
+                        class="profile-icon-button"
+                        id="closeAddSkill"
+                        aria-label="Close add skill">
+
+                    <i data-lucide="x"></i>
+
+                </button>
+
+            </div>
+
+            <form id="addSkillForm"
+                  method="dialog">
+
+                <fieldset id="addSkillFields"
+                          disabled>
+
+                    <div class="profile-form-group">
+
+                        <label for="skillName">
+                            Skill Name
+                        </label>
+
+                        <input type="text"
+                               id="skillName"
+                               minlength="2"
+                               maxlength="60"
+                               placeholder="e.g. JavaScript"
+                               required>
+
+                    </div>
+
+                    <div class="profile-form-group">
+
+                        <label for="skillLevel">
+                            Skill Level
+                        </label>
+
+                        <select id="skillLevel"
+                                required>
+
+                            <option value="Beginner">
+                                Beginner
+                            </option>
+
+                            <option value="Intermediate">
+                                Intermediate
+                            </option>
+
+                            <option value="Advanced">
+                                Advanced
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="profile-modal-actions">
+
+                        <button type="button"
+                                class="btn btn-outline"
+                                id="cancelAddSkill">
+
+                            Cancel
+
+                        </button>
+
+                        <button type="submit"
+                                class="btn btn-primary">
+
+                            <i data-lucide="plus"></i>
+
+                            Add Skill
+
+                        </button>
+
+                    </div>
+
+                </fieldset>
+
+            </form>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- UPCOMING FEATURE MODAL -->
+
+    <dialog class="dashboard-modal"
+            id="upcomingModal"
+            aria-labelledby="upcomingTitle">
+
+        <div class="dashboard-modal-content">
+
+            <button type="button"
+                    class="dashboard-modal-close"
+                    id="closeUpcomingModal"
+                    aria-label="Close dialog">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+            <div class="dashboard-modal-icon">
+
+                <i data-lucide="construction"></i>
+
+            </div>
+
+            <h2 id="upcomingTitle">
+                Coming Soon
+            </h2>
+
+            <p id="upcomingMessage">
+                This feature is under development.
+            </p>
+
+            <button type="button"
+                    class="btn btn-primary"
+                    id="upcomingOkay">
+
+                Okay
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- LOGOUT MODAL -->
+
+    <dialog class="dashboard-modal"
+            id="logoutModal"
+            aria-labelledby="logoutTitle">
+
+        <div class="dashboard-modal-content">
+
+            <div class="dashboard-modal-icon">
+
+                <i data-lucide="log-out"></i>
+
+            </div>
+
+            <h2 id="logoutTitle">
+                Leave Workspace?
+            </h2>
+
+            <p>
+                Return to the login page?
+                Locally saved demo information
+                will remain in this browser.
+            </p>
+
+            <div class="dashboard-modal-actions">
+
+                <button type="button"
+                        class="btn btn-outline"
+                        id="cancelLogout">
+
+                    Cancel
+
+                </button>
+
+                <a href="login.html"
+                   class="btn btn-primary">
+
+                    Continue
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- SUCCESS TOAST -->
+
+    <div class="profile-toast"
+         id="profileToast"
+         role="status"
+         aria-live="polite"
+         hidden>
+
+        <i data-lucide="check-circle"></i>
+
+        <span id="profileToastMessage">
+            Profile updated.
+        </span>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/app.js" defer></script>
+
+    <script src="js/shortcuts.js" defer></script>
+
+    
+
+    <script src="js/profile.js" defer></script>
+
+    
+
+</body>
+
+</html>

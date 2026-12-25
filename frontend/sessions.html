@@ -1,0 +1,1620 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Sessions | Uprevix</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="css/sessions.css">
+    <link rel="stylesheet" href="css/tooltips.css">
+    <link rel="stylesheet" href="css/mobile.css">
+
+    <script src="https://unpkg.com/lucide@latest"
+            defer></script>
+    
+    <script src="js/app.js" defer></script>
+    <script src="js/shortcuts.js" defer></script>
+    
+    
+    <script src="js/live-api.js" defer></script>
+<script src="js/sessions.js" defer></script>
+    
+</head>
+
+<body class="dashboard-body sessions-body">
+
+    <div class="dashboard-layout">
+
+        <!-- ==============================
+             SIDEBAR
+        =============================== -->
+
+        <aside class="dashboard-sidebar"
+               id="dashboardSidebar">
+
+            <div class="sidebar-header">
+
+                <a href="index.html" class="brand">
+
+                    <img src="assets/logo/uprevix-logo.png"
+                         alt="Uprevix">
+
+                </a>
+
+                <button class="sidebar-close"
+                        id="sidebarClose"
+                        aria-label="Close sidebar">
+
+                    <i data-lucide="x"></i>
+
+                </button>
+
+            </div>
+
+            <nav class="sidebar-navigation">
+
+                <p class="sidebar-label">WORKSPACE</p>
+
+                <a href="dashboard.html"
+                   class="sidebar-link">
+
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+
+                </a>
+
+                <a href="profile.html"
+                   class="sidebar-link">
+
+                    <i data-lucide="user-round"></i>
+                    <span>My Profile</span>
+
+                </a>
+
+                <a href="skills.html"
+                   class="sidebar-link">
+
+                    <i data-lucide="graduation-cap"></i>
+                    <span>My Skills</span>
+
+                </a>
+
+                <a href="explore.html"
+                   class="sidebar-link">
+
+                    <i data-lucide="compass"></i>
+                    <span>Explore Skills</span>
+
+                </a>
+
+                <a href="matches.html"
+                   class="sidebar-link">
+
+                    <i data-lucide="repeat"></i>
+                    <span>Skill Matches</span>
+
+                </a>
+
+                <a href="sessions.html"
+                   class="sidebar-link active"
+                   aria-current="page">
+
+                    <i data-lucide="calendar-days"></i>
+                    <span>Sessions</span>
+
+                </a>
+
+                <a class="sidebar-link" href="messages.html">
+
+                    <i data-lucide="message-circle"></i>
+                    <span>Messages</span>
+
+                </a>
+
+                <a class="sidebar-link" href="notifications.html">
+
+                    <i data-lucide="bell"></i>
+                    <span>Notifications</span>
+
+                </a>
+
+                <div class="sidebar-divider"></div>
+
+                <p class="sidebar-label">ACCOUNT</p>
+
+                <a class="sidebar-link" href="settings.html">
+
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+
+                </a>
+
+                <a href="contact.html"
+                   class="sidebar-link">
+
+                    <i data-lucide="circle-help"></i>
+                    <span>Help &amp; Support</span>
+
+                </a>
+
+                <button class="sidebar-link logout-link"
+                        id="logoutButton">
+
+                    <i data-lucide="log-out"></i>
+                    <span>Log Out</span>
+
+                </button>
+
+            </nav>
+
+            <div class="sidebar-user">
+
+                <div class="user-avatar"
+                     id="sidebarAvatar">
+
+                    DU
+
+                </div>
+
+                <div class="sidebar-user-info">
+
+                    <h4 id="sidebarUserName">
+                        Demo User
+                    </h4>
+
+                    <p>Uprevix Member</p>
+
+                </div>
+
+                <a href="profile.html"
+                   class="user-options"
+                   aria-label="My profile">
+
+                    <i data-lucide="ellipsis-vertical"></i>
+
+                </a>
+
+            </div>
+
+        </aside>
+
+        <div class="sidebar-overlay"
+             id="sidebarOverlay"
+             hidden>
+        </div>
+
+
+        <!-- ==============================
+             MAIN WORKSPACE
+        =============================== -->
+
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+
+                <div class="dashboard-header-left">
+
+                    <button class="dashboard-menu-toggle"
+                            id="dashboardMenuToggle"
+                            aria-label="Open sidebar"
+                            aria-expanded="false"
+                            aria-controls="dashboardSidebar">
+
+                        <i data-lucide="menu"></i>
+
+                    </button>
+
+                    <div>
+
+                        <h2>My Sessions</h2>
+
+                        <p>Manage your learning schedule</p>
+
+                    </div>
+
+                </div>
+
+                <div class="dashboard-header-actions">
+
+                    <a href="explore.html?focus=search"
+                       class="dashboard-search tooltip"
+                       data-tooltip="Search skills">
+
+                        <i data-lucide="search"></i>
+
+                        <span>Search skills...</span>
+
+                        <kbd id="dashboardShortcut">
+                            Ctrl K
+                        </kbd>
+
+                    </a>
+
+                    <button class="header-icon-btn tooltip"
+                            id="notificationButton"
+                            data-tooltip="Notifications"
+                            aria-label="Notifications"
+                            aria-expanded="false"
+                            aria-controls="notificationPanel">
+
+                        <i data-lucide="bell"></i>
+
+                    </button>
+
+                    <button class="header-avatar tooltip"
+                            id="profileButton"
+                            data-tooltip="Your account"
+                            aria-label="Account menu"
+                            aria-expanded="false"
+                            aria-controls="profilePanel">
+
+                        <span id="headerAvatar">DU</span>
+
+                    </button>
+
+                </div>
+
+
+                <!-- NOTIFICATION DROPDOWN -->
+
+                <div class="dashboard-dropdown"
+                     id="notificationPanel"
+                     hidden>
+
+                    <div class="dropdown-heading">
+
+                        <h3>Notifications</h3>
+
+                    </div>
+
+                    <div class="dropdown-empty">
+
+                        <i data-lucide="bell-off"></i>
+
+                        <p>No new notifications</p>
+
+                        <span>You're all caught up.</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PROFILE DROPDOWN -->
+
+                <div class="dashboard-dropdown profile-dropdown"
+                     id="profilePanel"
+                     hidden>
+
+                    <div class="dropdown-heading">
+
+                        <h3 id="dropdownUserName">
+                            Demo User
+                        </h3>
+
+                        <p>Preview account</p>
+
+                    </div>
+
+                    <a href="profile.html">
+
+                        <i data-lucide="user-round"></i>
+
+                        My Profile
+
+                    </a>
+
+                    <a href="settings.html">
+
+                        <i data-lucide="settings"></i>
+
+                        Settings
+
+                    </a>
+
+                    <a href="dashboard.html">
+
+                        <i data-lucide="layout-dashboard"></i>
+
+                        Dashboard
+
+                    </a>
+
+                    <button id="profileLogout">
+
+                        <i data-lucide="log-out"></i>
+
+                        Log Out
+
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- ==============================
+                 PAGE CONTENT
+            =============================== -->
+
+            <div class="dashboard-content sessions-content">
+
+                
+
+
+                <!-- HERO BANNER -->
+
+                <section class="sessions-banner">
+
+                    <div class="sessions-banner-content">
+
+                        <div class="sessions-banner-badge">
+
+                            <i data-lucide="calendar-days"></i>
+
+                            Your Learning Schedule
+
+                        </div>
+
+                        <h1>
+
+                            Make Time to
+
+                            <span>Learn &amp; Grow.</span>
+
+                        </h1>
+
+                        <p>
+                            Organize your skill exchanges,
+                            manage your sessions and build
+                            consistent learning habits.
+                        </p>
+
+                        <div class="sessions-banner-actions">
+
+                            <button class="btn btn-primary"
+                                    id="bookSessionButton"
+                                    data-book-session
+                                    disabled>
+
+                                <i data-lucide="plus"></i>
+
+                                Book a Session
+
+                            </button>
+
+                            <a href="matches.html"
+                               class="btn btn-outline">
+
+                                <i data-lucide="repeat"></i>
+
+                                Find Matches
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CSS GRAPHICS -->
+
+                    <div class="sessions-banner-visual"
+                         aria-hidden="true">
+
+                        <div class="session-orbit orbit-one"></div>
+
+                        <div class="session-orbit orbit-two"></div>
+
+                        <div class="session-orbit orbit-three"></div>
+
+                        <div class="session-visual-center">
+
+                            <i data-lucide="calendar-days"></i>
+
+                        </div>
+
+                        <div class="session-visual-card visual-clock">
+
+                            <i data-lucide="clock"></i>
+
+                        </div>
+
+                        <div class="session-visual-card visual-check">
+
+                            <i data-lucide="calendar-check"></i>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ==============================
+                     SESSION STATISTICS
+                =============================== -->
+
+                <section class="session-statistics"
+                         aria-label="Session statistics">
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon">
+
+                            <i data-lucide="calendar-days"></i>
+
+                        </div>
+
+                        <div class="stat-info">
+
+                            <h3 id="upcomingSessionsCount">0</h3>
+
+                            <p>Upcoming Sessions</p>
+
+                        </div>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon">
+
+                            <i data-lucide="circle-check"></i>
+
+                        </div>
+
+                        <div class="stat-info">
+
+                            <h3 id="completedSessionsCount">0</h3>
+
+                            <p>Completed Sessions</p>
+
+                        </div>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon">
+
+                            <i data-lucide="clock"></i>
+
+                        </div>
+
+                        <div class="stat-info">
+
+                            <h3 id="totalLearningHours">0</h3>
+
+                            <p>Learning Hours</p>
+
+                        </div>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon">
+
+                            <i data-lucide="calendar-x"></i>
+
+                        </div>
+
+                        <div class="stat-info">
+
+                            <h3 id="cancelledSessionsCount">0</h3>
+
+                            <p>Cancelled Sessions</p>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                <!-- ==============================
+                     SESSION CALENDAR
+                =============================== -->
+
+                <section class="session-calendar-section">
+
+                    <div class="session-section-heading">
+
+                        <div>
+
+                            <h2>Session Calendar</h2>
+
+                            <p>
+                                View your scheduled learning
+                                and teaching sessions.
+                            </p>
+
+                        </div>
+
+                        <button class="btn btn-outline"
+                                id="calendarToday">
+
+                            <i data-lucide="calendar"></i>
+
+                            Today
+
+                        </button>
+
+                    </div>
+
+                    <div class="session-calendar-layout">
+
+                        <div class="session-calendar">
+
+                            <div class="calendar-navigation">
+
+                                <button id="previousMonth"
+                                        class="calendar-nav-btn"
+                                        aria-label="Previous month">
+
+                                    <i data-lucide="chevron-left"></i>
+
+                                </button>
+
+                                <h3 id="calendarMonth"
+                                    aria-live="polite">
+
+                                    Calendar
+
+                                </h3>
+
+                                <button id="nextMonth"
+                                        class="calendar-nav-btn"
+                                        aria-label="Next month">
+
+                                    <i data-lucide="chevron-right"></i>
+
+                                </button>
+
+                            </div>
+
+                            <div class="calendar-weekdays"
+                                 aria-hidden="true">
+
+                                <span>Mon</span>
+                                <span>Tue</span>
+                                <span>Wed</span>
+                                <span>Thu</span>
+                                <span>Fri</span>
+                                <span>Sat</span>
+                                <span>Sun</span>
+
+                            </div>
+
+                            <div class="calendar-days"
+                                 id="calendarDays">
+
+                                <!-- Generated by JavaScript -->
+
+                            </div>
+
+                            <div class="calendar-legend">
+
+                                <span>
+
+                                    <i class="calendar-dot today-dot"></i>
+
+                                    Today
+
+                                </span>
+
+                                <span>
+
+                                    <i class="calendar-dot session-dot"></i>
+
+                                    Scheduled Session
+
+                                </span>
+
+                                <span>
+
+                                    <i class="calendar-dot selected-dot"></i>
+
+                                    Selected Date
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- SELECTED DATE SESSIONS -->
+
+                        <div class="calendar-agenda">
+
+                            <div class="agenda-heading">
+
+                                <i data-lucide="calendar-clock"></i>
+
+                                <div>
+
+                                    <h3>Daily Schedule</h3>
+
+                                    <p id="selectedCalendarDate">
+                                        Select a date
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <div id="dailySessionsList"
+                                 class="daily-sessions-list"
+                                 aria-live="polite">
+
+                                <div class="agenda-empty">
+
+                                    <i data-lucide="calendar-off"></i>
+
+                                    <h4>No sessions scheduled</h4>
+
+                                    <p>
+                                        Your sessions for the
+                                        selected date will appear here.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <button class="btn btn-outline"
+                                    id="bookSelectedDate"
+                                    data-book-session
+                                    disabled>
+
+                                <i data-lucide="plus"></i>
+
+                                Schedule a Session
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ==============================
+                     SESSION MANAGEMENT
+                =============================== -->
+
+                <section class="session-management">
+
+                    <div class="session-section-heading">
+
+                        <div>
+
+                            <h2>My Sessions</h2>
+
+                            <p>
+                                Manage your learning and
+                                teaching activities.
+                            </p>
+
+                        </div>
+
+                        <button class="btn btn-primary"
+                                data-book-session
+                                disabled>
+
+                            <i data-lucide="plus"></i>
+
+                            New Session
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- SESSION TABS -->
+
+                    <div class="session-tabs"
+                         aria-label="Filter sessions by status">
+
+                        <button class="session-tab active"
+                                data-session-filter="upcoming"
+                                aria-pressed="true">
+
+                            <i data-lucide="calendar-days"></i>
+
+                            Upcoming
+
+                        </button>
+
+                        <button class="session-tab"
+                                data-session-filter="completed"
+                                aria-pressed="false">
+
+                            <i data-lucide="circle-check"></i>
+
+                            Completed
+
+                        </button>
+
+                        <button class="session-tab"
+                                data-session-filter="cancelled"
+                                aria-pressed="false">
+
+                            <i data-lucide="calendar-x"></i>
+
+                            Cancelled
+
+                        </button>
+
+                        <button class="session-tab"
+                                data-session-filter="all"
+                                aria-pressed="false">
+
+                            <i data-lucide="list"></i>
+
+                            All Sessions
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- SEARCH AND FILTERS -->
+
+                    <div class="session-toolbar">
+
+                        <div class="session-search">
+
+                            <i data-lucide="search"></i>
+
+                            <input type="search"
+                                   id="sessionSearch"
+                                   placeholder="Search sessions..."
+                                   aria-label="Search sessions">
+
+                            <button id="clearSessionSearch"
+                                    aria-label="Clear search"
+                                    hidden>
+
+                                <i data-lucide="x"></i>
+
+                            </button>
+
+                        </div>
+
+                        <select id="sessionTypeFilter"
+                                aria-label="Session type">
+
+                            <option value="all">
+                                All Types
+                            </option>
+
+                            <option value="learning">
+                                Learning
+                            </option>
+
+                            <option value="teaching">
+                                Teaching
+                            </option>
+
+                        </select>
+
+                        <select id="sessionSort"
+                                aria-label="Sort sessions">
+
+                            <option value="nearest">
+                                Nearest First
+                            </option>
+
+                            <option value="latest">
+                                Latest First
+                            </option>
+
+                            <option value="az">
+                                Name A-Z
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="session-results-info">
+
+                        <p id="sessionResultsCount"
+                           aria-live="polite">
+
+                            Showing 0 sessions
+
+                        </p>
+
+                        <button id="resetSessionFilters">
+
+                            <i data-lucide="rotate-ccw"></i>
+
+                            Reset Filters
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- DYNAMIC SESSION CARDS -->
+
+                    <div class="sessions-grid"
+                         id="sessionsGrid"
+                         hidden>
+
+                        <!-- Generated by sessions.js -->
+
+                    </div>
+
+
+                    <!-- EMPTY STATE -->
+
+                    <div class="sessions-empty"
+                         id="sessionsEmpty">
+
+                        <div class="sessions-empty-icon">
+
+                            <i data-lucide="calendar-plus"></i>
+
+                        </div>
+
+                        <h3 id="sessionsEmptyTitle">
+
+                            No Sessions Yet
+
+                        </h3>
+
+                        <p id="sessionsEmptyMessage">
+
+                            Find a skill match and create
+                            your first demo learning session.
+
+                        </p>
+
+                        <a href="matches.html"
+                           class="btn btn-primary"
+                           id="sessionsEmptyAction">
+
+                            Explore Skill Matches
+
+                            <i data-lucide="arrow-right"></i>
+
+                        </a>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ==============================
+                     EXCHANGE REQUESTS
+                =============================== -->
+
+                <section class="session-exchanges">
+
+                    <div class="session-section-heading">
+
+                        <div>
+
+                            <h2>My Exchange Requests</h2>
+
+                            <p>
+                                Use your saved demo requests
+                                to practice session scheduling.
+                            </p>
+
+                        </div>
+
+                        <a href="matches.html"
+                           class="btn btn-outline">
+
+                            View Matches
+
+                            <i data-lucide="arrow-up-right"></i>
+
+                        </a>
+
+                    </div>
+
+                    <div class="session-exchange-list"
+                         id="sessionExchangeList">
+
+                        <div class="session-exchange-empty">
+
+                            <i data-lucide="repeat"></i>
+
+                            <h3>No exchange requests yet</h3>
+
+                            <p>
+                                Your locally saved demo requests
+                                will appear here.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ==============================
+                     SESSION SAFETY
+                =============================== -->
+
+                <section class="session-safety">
+
+                    <div class="session-safety-icon">
+
+                        <i data-lucide="shield-check"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>Learn Safely, Grow Together</h3>
+
+                        <p>
+                            Use fictional information in this
+                            preview. Real sessions will require
+                            participant consent, age-appropriate
+                            matching and privacy protections.
+                            Do not share personal contact details.
+                        </p>
+
+                    </div>
+
+                    <a href="contact.html"
+                       class="btn btn-outline">
+
+                        Help &amp; Support
+
+                    </a>
+
+                </section>
+
+                <footer class="dashboard-footer">
+
+                    <p>Learn. Exchange. Elevate.</p>
+
+                    <span>Uprevix</span>
+
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- ==============================
+         BOOK SESSION MODAL
+    =============================== -->
+
+    <dialog class="profile-modal session-booking-modal"
+            id="bookSessionModal"
+            aria-labelledby="bookingModalTitle">
+
+        <div class="profile-modal-content">
+
+            <div class="profile-modal-heading">
+
+                <div>
+
+                    <h2 id="bookingModalTitle">
+
+                        Book a Session
+
+                    </h2>
+
+                    <p>
+                        Schedule a fictional skill exchange.
+                    </p>
+
+                </div>
+
+                <button class="profile-icon-button"
+                        id="closeBookSession"
+                        aria-label="Close booking">
+
+                    <i data-lucide="x"></i>
+
+                </button>
+
+            </div>
+
+            <form id="bookSessionForm">
+
+                <fieldset id="bookSessionFields"
+                          disabled>
+
+                    <div class="profile-form-group">
+
+                        <label for="bookingExchange">
+
+                            Exchange Partner
+
+                        </label>
+
+                        <select id="bookingExchange"
+                                required>
+
+                            <option value="">
+
+                                Select a demo exchange
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="profile-form-group">
+
+                        <label for="bookingType">
+
+                            Session Type
+
+                        </label>
+
+                        <select id="bookingType"
+                                required>
+
+                            <option value="learning">
+
+                                Learning Session
+
+                            </option>
+
+                            <option value="teaching">
+
+                                Teaching Session
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="profile-form-group">
+
+                        <label for="bookingSkill">
+
+                            Skill
+
+                        </label>
+
+                        <input type="text"
+                               id="bookingSkill"
+                               readonly
+                               required
+                               placeholder="Automatically selected">
+
+                    </div>
+
+                    <div class="booking-date-time">
+
+                        <div class="profile-form-group">
+
+                            <label for="bookingDate">
+
+                                Session Date
+
+                            </label>
+
+                            <input type="date"
+                                   id="bookingDate"
+                                   required>
+
+                        </div>
+
+                        <div class="profile-form-group">
+
+                            <label for="bookingTime">
+
+                                Start Time
+
+                            </label>
+
+                            <input type="time"
+                                   id="bookingTime"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+                    <div class="profile-form-group">
+
+                        <label for="bookingDuration">
+
+                            Duration
+
+                        </label>
+
+                        <select id="bookingDuration"
+                                required>
+
+                            <option value="30">
+
+                                30 Minutes
+
+                            </option>
+
+                            <option value="45">
+
+                                45 Minutes
+
+                            </option>
+
+                            <option value="60" selected>
+
+                                1 Hour
+
+                            </option>
+
+                            <option value="90">
+
+                                1 Hour 30 Minutes
+
+                            </option>
+
+                            <option value="120">
+
+                                2 Hours
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="profile-form-group">
+
+                        <label for="bookingNotes">
+
+                            Learning Objective (Optional)
+
+                        </label>
+
+                        <textarea id="bookingNotes"
+                                  rows="3"
+                                  maxlength="200"
+                                  placeholder="Example: Practice React components"></textarea>
+
+                        <div class="bio-counter">
+
+                            <span id="bookingNotesCount">0</span>
+
+                            / 200
+
+                        </div>
+
+                    </div>
+
+                    <div class="booking-demo-note">
+
+                        <i data-lucide="info"></i>
+
+                        <p>
+                            This is a local scheduling simulation.
+                            Times use your browser's local timezone.
+                            No invitations or meeting links are sent.
+                        </p>
+
+                    </div>
+
+                    <p class="booking-error"
+                       id="bookingError"
+                       role="alert"
+                       hidden>
+                    </p>
+
+                    <div class="profile-modal-actions">
+
+                        <button type="button"
+                                class="btn btn-outline"
+                                id="cancelBookSession">
+
+                            Cancel
+
+                        </button>
+
+                        <button type="submit"
+                                class="btn btn-primary"
+                                id="confirmBooking">
+
+                            <i data-lucide="calendar-check"></i>
+
+                            Save Demo Session
+
+                        </button>
+
+                    </div>
+
+                </fieldset>
+
+            </form>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- ==============================
+         SESSION DETAILS MODAL
+    =============================== -->
+
+    <dialog class="profile-modal session-details-modal"
+            id="sessionDetailsModal"
+            aria-labelledby="sessionDetailsTitle">
+
+        <div class="profile-modal-content">
+
+            <div class="profile-modal-heading">
+
+                <div>
+
+                    <h2 id="sessionDetailsTitle">
+
+                        Session Details
+
+                    </h2>
+
+                    <p>Review your demo session.</p>
+
+                </div>
+
+                <button class="profile-icon-button"
+                        id="closeSessionDetails"
+                        aria-label="Close details">
+
+                    <i data-lucide="x"></i>
+
+                </button>
+
+            </div>
+
+            <div class="session-details-summary">
+
+                <div class="session-details-icon">
+
+                    <i data-lucide="graduation-cap"></i>
+
+                </div>
+
+                <div>
+
+                    <h3 id="detailsSessionSkill">
+
+                        Skill Name
+
+                    </h3>
+
+                    <p id="detailsSessionPartner">
+
+                        Demo Partner
+
+                    </p>
+
+                </div>
+
+                <span id="detailsSessionStatus"
+                      class="session-status">
+
+                    Upcoming
+
+                </span>
+
+            </div>
+
+            <div class="session-details-grid">
+
+                <div class="session-detail-item">
+
+                    <i data-lucide="calendar-days"></i>
+
+                    <div>
+
+                        <span>Date</span>
+
+                        <h4 id="detailsSessionDate">—</h4>
+
+                    </div>
+
+                </div>
+
+                <div class="session-detail-item">
+
+                    <i data-lucide="clock"></i>
+
+                    <div>
+
+                        <span>Time</span>
+
+                        <h4 id="detailsSessionTime">—</h4>
+
+                    </div>
+
+                </div>
+
+                <div class="session-detail-item">
+
+                    <i data-lucide="timer"></i>
+
+                    <div>
+
+                        <span>Duration</span>
+
+                        <h4 id="detailsSessionDuration">—</h4>
+
+                    </div>
+
+                </div>
+
+                <div class="session-detail-item">
+
+                    <i data-lucide="book-open"></i>
+
+                    <div>
+
+                        <span>Session Type</span>
+
+                        <h4 id="detailsSessionType">—</h4>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="session-details-notes">
+
+                <h3>Learning Objective</h3>
+
+                <p id="detailsSessionNotes">
+
+                    No objective added.
+
+                </p>
+
+            </div>
+
+            <div class="booking-demo-note">
+
+                <i data-lucide="info"></i>
+
+                <p>
+                    No real participant or video meeting
+                    is connected to this session.
+                </p>
+
+            </div>
+
+            <div class="profile-modal-actions">
+
+                <button class="btn btn-outline"
+                        id="cancelSelectedSession">
+
+                    Cancel Session
+
+                </button>
+
+                <button class="btn btn-outline"
+                        id="rescheduleSelectedSession">
+
+                    <i data-lucide="calendar-clock"></i>
+
+                    Reschedule
+
+                </button>
+
+                <button class="btn btn-primary"
+                        id="completeSelectedSession">
+
+                    <i data-lucide="check"></i>
+
+                    Mark Demo Complete
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- ==============================
+         CANCEL SESSION MODAL
+    =============================== -->
+
+    <dialog class="dashboard-modal"
+            id="cancelSessionModal"
+            aria-labelledby="cancelSessionTitle">
+
+        <div class="dashboard-modal-content">
+
+            <div class="dashboard-modal-icon">
+
+                <i data-lucide="calendar-x"></i>
+
+            </div>
+
+            <h2 id="cancelSessionTitle">
+
+                Cancel Session?
+
+            </h2>
+
+            <p>
+                This demo session will be moved to
+                your cancelled session history.
+            </p>
+
+            <div class="dashboard-modal-actions">
+
+                <button class="btn btn-outline"
+                        id="keepSession">
+
+                    Keep Session
+
+                </button>
+
+                <button class="btn btn-primary"
+                        id="confirmCancelSession">
+
+                    Confirm Cancellation
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- ==============================
+         UPCOMING FEATURE MODAL
+    =============================== -->
+
+    <dialog class="dashboard-modal"
+            id="upcomingModal"
+            aria-labelledby="upcomingTitle">
+
+        <div class="dashboard-modal-content">
+
+            <button class="dashboard-modal-close"
+                    id="closeUpcomingModal"
+                    aria-label="Close">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+            <div class="dashboard-modal-icon">
+
+                <i data-lucide="construction"></i>
+
+            </div>
+
+            <h2 id="upcomingTitle">
+
+                Coming Soon
+
+            </h2>
+
+            <p id="upcomingMessage">
+
+                This feature is under development.
+
+            </p>
+
+            <button class="btn btn-primary"
+                    id="upcomingOkay">
+
+                Okay
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- ==============================
+         LOGOUT MODAL
+    =============================== -->
+
+    <dialog class="dashboard-modal"
+            id="logoutModal"
+            aria-labelledby="logoutTitle">
+
+        <div class="dashboard-modal-content">
+
+            <div class="dashboard-modal-icon">
+
+                <i data-lucide="log-out"></i>
+
+            </div>
+
+            <h2 id="logoutTitle">
+
+                Leave Dashboard?
+
+            </h2>
+
+            <p>
+                Your locally saved demo information
+                will remain in this browser.
+            </p>
+
+            <div class="dashboard-modal-actions">
+
+                <button class="btn btn-outline"
+                        id="cancelLogout">
+
+                    Cancel
+
+                </button>
+
+                <a href="login.html"
+                   class="btn btn-primary">
+
+                    Continue
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- TOAST NOTIFICATION -->
+
+    <div class="profile-toast"
+         id="sessionsToast"
+         role="status"
+         aria-live="polite"
+         hidden>
+
+        <i data-lucide="circle-check"></i>
+
+        <span id="sessionsToastMessage">
+
+            Session updated.
+
+        </span>
+
+    </div>
+
+</body>
+
+</html>

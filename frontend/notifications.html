@@ -1,0 +1,1054 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Notifications | Uprevix</title>
+
+    <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="css/notifications.css">
+    <link rel="stylesheet" href="css/tooltips.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    
+    <script src="https://unpkg.com/lucide@latest"
+        defer></script>
+
+</head>
+
+<body class="dashboard-body notifications-body">
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="dashboard-sidebar"
+            id="dashboardSidebar">
+
+            <div class="sidebar-header">
+
+                <a href="index.html" class="brand">
+
+                    <img src="assets/logo/uprevix-logo.png"
+                        alt="Uprevix">
+
+                </a>
+
+                <button class="sidebar-close"
+                    id="sidebarClose"
+                    aria-label="Close sidebar">
+
+                    <i data-lucide="x"></i>
+
+                </button>
+
+            </div>
+
+            <nav class="sidebar-navigation">
+
+                <p class="sidebar-label">WORKSPACE</p>
+
+                <a href="dashboard.html"
+                    class="sidebar-link">
+
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+
+                </a>
+
+                <a href="profile.html"
+                    class="sidebar-link">
+
+                    <i data-lucide="user-round"></i>
+                    <span>My Profile</span>
+
+                </a>
+
+                <a href="skills.html"
+                    class="sidebar-link">
+
+                    <i data-lucide="layers"></i>
+                    <span>My Skills</span>
+
+                </a>
+
+                <a href="explore.html"
+                    class="sidebar-link">
+
+                    <i data-lucide="compass"></i>
+                    <span>Explore Skills</span>
+
+                </a>
+
+                <a href="matches.html"
+                    class="sidebar-link">
+
+                    <i data-lucide="repeat"></i>
+                    <span>Skill Matches</span>
+
+                </a>
+
+                <a href="sessions.html"
+                    class="sidebar-link">
+
+                    <i data-lucide="calendar-days"></i>
+                    <span>Sessions</span>
+
+                </a>
+
+                <a href="messages.html"
+                    class="sidebar-link">
+
+                    <i data-lucide="message-circle"></i>
+                    <span>Messages</span>
+
+                </a>
+
+                <a href="notifications.html"
+                    class="sidebar-link active"
+                    aria-current="page">
+
+                    <i data-lucide="bell"></i>
+                    <span>Notifications</span>
+
+                    <span class="notification-sidebar-count"
+                        id="sidebarNotificationCount"
+                        hidden>0</span>
+
+                </a>
+
+                <div class="sidebar-divider"></div>
+
+                <p class="sidebar-label">ACCOUNT</p>
+
+                <a class="sidebar-link" href="settings.html">
+
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+
+                </a>
+
+                <a href="contact.html"
+                    class="sidebar-link">
+
+                    <i data-lucide="headphones"></i>
+                    <span>Help & Support</span>
+
+                </a>
+
+                <button class="sidebar-link logout-link"
+                    id="logoutButton">
+
+                    <i data-lucide="log-out"></i>
+                    <span>Log Out</span>
+
+                </button>
+
+            </nav>
+
+            <div class="sidebar-user">
+
+                <div class="user-avatar"
+                    id="sidebarAvatar">DU</div>
+
+                <div class="sidebar-user-info">
+
+                    <h4 id="sidebarUserName">
+                        Demo User
+                    </h4>
+
+                    <p>Uprevix Member</p>
+
+                </div>
+
+                <a href="profile.html"
+                    class="user-options"
+                    aria-label="My profile">
+
+                    <i data-lucide="ellipsis-vertical"></i>
+
+                </a>
+
+            </div>
+
+        </aside>
+
+        <div class="sidebar-overlay"
+            id="sidebarOverlay"
+            hidden>
+        </div>
+
+
+        <!-- MAIN WORKSPACE -->
+
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+
+                <div class="dashboard-header-left">
+
+                    <button class="dashboard-menu-toggle"
+                        id="dashboardMenuToggle"
+                        aria-label="Open sidebar"
+                        aria-expanded="false"
+                        aria-controls="dashboardSidebar">
+
+                        <i data-lucide="menu"></i>
+
+                    </button>
+
+                    <div>
+
+                        <h2>Notifications</h2>
+
+                        <p>Stay updated with your activity</p>
+
+                    </div>
+
+                </div>
+
+                <div class="dashboard-header-actions">
+
+                    <a href="explore.html?focus=search"
+                        class="dashboard-search tooltip"
+                        data-tooltip="Search skills">
+
+                        <i data-lucide="search"></i>
+
+                        <span>Search skills...</span>
+
+                        <kbd id="dashboardShortcut">
+                            Ctrl K
+                        </kbd>
+
+                    </a>
+
+                    <button class="header-icon-btn tooltip"
+                        id="notificationButton"
+                        data-tooltip="Notifications"
+                        aria-label="Notifications"
+                        aria-expanded="false"
+                        aria-controls="notificationPanel">
+
+                        <i data-lucide="bell"></i>
+
+                    </button>
+
+                    <button class="header-avatar tooltip"
+                        id="profileButton"
+                        data-tooltip="Your profile"
+                        aria-label="Profile menu"
+                        aria-expanded="false"
+                        aria-controls="profilePanel">
+
+                        <span id="headerAvatar">DU</span>
+
+                    </button>
+
+                </div>
+
+
+                <!-- NOTIFICATION DROPDOWN -->
+
+                <div class="dashboard-dropdown"
+                    id="notificationPanel"
+                    hidden>
+
+                    <div class="dropdown-heading">
+
+                        <h3>Notifications</h3>
+
+                        <p id="headerNotificationSummary">
+                            No unread notifications
+                        </p>
+
+                    </div>
+
+                    <div id="headerNotificationList">
+
+                        <div class="dropdown-empty">
+
+                            <i data-lucide="bell-off"></i>
+
+                            <p>You're all caught up.</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PROFILE DROPDOWN -->
+
+                <div class="dashboard-dropdown profile-dropdown"
+                    id="profilePanel"
+                    hidden>
+
+                    <div class="dropdown-heading">
+
+                        <h3 id="dropdownUserName">
+                            Demo User
+                        </h3>
+
+                        <p>Preview account</p>
+
+                    </div>
+
+                    <a href="profile.html">
+
+                        <i data-lucide="user-round"></i>
+                        My Profile
+
+                    </a>
+
+                    <a href="dashboard.html">
+
+                        <i data-lucide="layout-dashboard"></i>
+                        Dashboard
+
+                    </a>
+
+                    <a href="settings.html">
+
+                        <i data-lucide="settings"></i>
+                        Settings
+
+                    </a>
+
+                    <button id="profileLogout">
+
+                        <i data-lucide="log-out"></i>
+                        Log Out
+
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- PAGE CONTENT -->
+
+            <div class="dashboard-content notifications-content">
+
+                <div class="dashboard-demo-notice">
+
+                    <i data-lucide="info"></i>
+
+                    <p>
+                        Notifications are generated from
+                        your local demo activity.
+                        No external alerts are sent.
+                    </p>
+
+                </div>
+
+
+                <!-- NOTIFICATION BANNER -->
+
+                <section class="notifications-banner">
+
+                    <div class="notifications-banner-content">
+
+                        <div class="notifications-badge">
+
+                            <i data-lucide="bell-ring"></i>
+
+                            Your Activity Center
+
+                        </div>
+
+                        <h1>
+                            Stay Connected.
+                            <span>Stay Updated.</span>
+                        </h1>
+
+                        <p>
+                            Keep track of your skill exchanges,
+                            learning sessions and important
+                            workspace updates in one place.
+                        </p>
+
+                        <div class="notifications-banner-actions">
+
+                            <button class="btn btn-primary"
+                                id="markAllRead"
+                                disabled>
+
+                                <i data-lucide="check-check"></i>
+
+                                Mark All as Read
+
+                            </button>
+
+                            <button class="btn btn-outline"
+                                id="refreshNotifications"
+                                disabled>
+
+                                <i data-lucide="refresh-cw"></i>
+
+                                Refresh
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CSS VISUAL -->
+
+                    <div class="notifications-banner-visual"
+                        aria-hidden="true">
+
+                        <div class="notification-orbit orbit-one">
+                        </div>
+
+                        <div class="notification-orbit orbit-two">
+                        </div>
+
+                        <div class="notification-orbit orbit-three">
+                        </div>
+
+                        <div class="notification-visual-center">
+
+                            <i data-lucide="bell-ring"></i>
+
+                        </div>
+
+                        <div class="notification-visual-card visual-message">
+
+                            <i data-lucide="message-circle"></i>
+
+                        </div>
+
+                        <div class="notification-visual-card visual-calendar">
+
+                            <i data-lucide="calendar-check"></i>
+
+                        </div>
+
+                        <div class="notification-visual-card visual-exchange">
+
+                            <i data-lucide="repeat"></i>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- STATISTICS -->
+
+                <section class="notification-statistics"
+                    aria-label="Notification statistics">
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon">
+
+                            <i data-lucide="bell"></i>
+
+                        </div>
+
+                        <div class="stat-info">
+
+                            <h2 id="totalNotificationsCount">0</h2>
+
+                            <p>Total Notifications</p>
+
+                        </div>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon">
+
+                            <i data-lucide="mail"></i>
+
+                        </div>
+
+                        <div class="stat-info">
+
+                            <h2 id="unreadNotificationsCount">0</h2>
+
+                            <p>Unread Notifications</p>
+
+                        </div>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon">
+
+                            <i data-lucide="calendar-clock"></i>
+
+                        </div>
+
+                        <div class="stat-info">
+
+                            <h2 id="sessionNotificationsCount">0</h2>
+
+                            <p>Session Updates</p>
+
+                        </div>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon">
+
+                            <i data-lucide="check-check"></i>
+
+                        </div>
+
+                        <div class="stat-info">
+
+                            <h2 id="readNotificationsCount">0</h2>
+
+                            <p>Read Notifications</p>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                <!-- NOTIFICATION CENTER -->
+
+                <section class="notification-center">
+
+                    <div class="notification-section-heading">
+
+                        <div>
+
+                            <h2>All Activity</h2>
+
+                            <p>
+                                Manage your latest workspace updates.
+                            </p>
+
+                        </div>
+
+                        <button class="btn btn-outline"
+                            id="clearAllNotifications"
+                            disabled>
+
+                            <i data-lucide="trash-2"></i>
+
+                            Clear All
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- FILTER TABS -->
+
+                    <div class="notification-tabs"
+                        role="group"
+                        aria-label="Notification filters">
+
+                        <button class="notification-tab active"
+                            data-notification-filter="all"
+                            aria-pressed="true">
+
+                            <i data-lucide="layout-list"></i>
+
+                            All
+
+                            <span id="allNotificationTabCount">0</span>
+
+                        </button>
+
+                        <button class="notification-tab"
+                            data-notification-filter="unread"
+                            aria-pressed="false">
+
+                            <i data-lucide="mail"></i>
+
+                            Unread
+
+                            <span id="unreadNotificationTabCount">0</span>
+
+                        </button>
+
+                        <button class="notification-tab"
+                            data-notification-filter="exchange"
+                            aria-pressed="false">
+
+                            <i data-lucide="repeat"></i>
+
+                            Exchanges
+
+                        </button>
+
+                        <button class="notification-tab"
+                            data-notification-filter="session"
+                            aria-pressed="false">
+
+                            <i data-lucide="calendar-days"></i>
+
+                            Sessions
+
+                        </button>
+
+                        <button class="notification-tab"
+                            data-notification-filter="message"
+                            aria-pressed="false">
+
+                            <i data-lucide="message-circle"></i>
+
+                            Messages
+
+                        </button>
+
+                        <button class="notification-tab"
+                            data-notification-filter="system"
+                            aria-pressed="false">
+
+                            <i data-lucide="settings"></i>
+
+                            System
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- SEARCH AND SORT -->
+
+                    <div class="notification-toolbar">
+
+                        <div class="notification-search">
+
+                            <i data-lucide="search"></i>
+
+                            <input type="search"
+                                id="notificationSearch"
+                                placeholder="Search notifications..."
+                                aria-label="Search notifications">
+
+                            <button id="clearNotificationSearch"
+                                aria-label="Clear search"
+                                hidden>
+
+                                <i data-lucide="x"></i>
+
+                            </button>
+
+                        </div>
+
+                        <select id="notificationSort"
+                            aria-label="Sort notifications">
+
+                            <option value="newest">
+                                Newest First
+                            </option>
+
+                            <option value="oldest">
+                                Oldest First
+                            </option>
+
+                            <option value="unread">
+                                Unread First
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- RESULTS -->
+
+                    <div class="notification-results-info">
+
+                        <p id="notificationResultsCount"
+                            role="status">
+
+                            Showing 0 notifications
+
+                        </p>
+
+                        <button id="resetNotificationFilters">
+
+                            Reset Filters
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- DYNAMIC NOTIFICATION LIST -->
+
+                    <div class="notification-list"
+                        id="notificationList"
+                        hidden>
+                    </div>
+
+
+                    <!-- EMPTY STATE -->
+
+                    <div class="notification-empty"
+                        id="notificationEmpty">
+
+                        <div class="notification-empty-icon">
+
+                            <i data-lucide="bell-off"></i>
+
+                        </div>
+
+                        <h3 id="notificationEmptyTitle">
+
+                            You're all caught up!
+
+                        </h3>
+
+                        <p id="notificationEmptyMessage">
+
+                            New updates from your skill exchanges
+                            and learning sessions will appear here.
+
+                        </p>
+
+                        <a href="matches.html"
+                            class="btn btn-primary"
+                            id="notificationEmptyAction">
+
+                            <i data-lucide="compass"></i>
+
+                            Explore Skill Matches
+
+                        </a>
+
+                    </div>
+
+                </section>
+
+
+                <!-- NOTIFICATION PREFERENCES -->
+
+                <section class="notification-preferences">
+
+                    <div class="notification-preference-icon">
+
+                        <i data-lucide="sliders-horizontal"></i>
+
+                    </div>
+
+                    <div class="notification-preference-content">
+
+                        <h3>Your notifications, your choice.</h3>
+
+                        <p>
+                            Manage notification preferences
+                            and personalize your learning experience.
+                        </p>
+
+                    </div>
+
+                    <a class="btn btn-outline" href="settings.html">
+
+                        <i data-lucide="settings"></i>
+
+                        Preferences
+
+                    </a>
+
+                </section>
+
+
+                <footer class="dashboard-footer">
+
+                    <span>Learn. Exchange. Elevate.</span>
+
+                    <span>Uprevix</span>
+
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- NOTIFICATION DETAILS MODAL -->
+
+    <dialog class="profile-modal notification-details-modal"
+        id="notificationDetailsModal"
+        aria-labelledby="notificationDetailsTitle">
+
+        <div class="profile-modal-content">
+
+            <button class="dashboard-modal-close"
+                id="closeNotificationDetails"
+                aria-label="Close notification details">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+            <div class="notification-details-icon"
+                id="notificationDetailsIcon">
+
+                <i data-lucide="bell"></i>
+
+            </div>
+
+            <div class="notification-details-heading">
+
+                <span id="notificationDetailsCategory">
+                    Workspace Update
+                </span>
+
+                <h2 id="notificationDetailsTitle">
+                    Notification Details
+                </h2>
+
+                <p id="notificationDetailsTime"></p>
+
+            </div>
+
+            <div class="notification-details-message">
+
+                <p id="notificationDetailsMessage"></p>
+
+            </div>
+
+            <div class="notification-details-note">
+
+                <i data-lucide="info"></i>
+
+                <p>
+                    This notification was generated
+                    from local demo activity.
+                </p>
+
+            </div>
+
+            <div class="profile-modal-actions">
+
+                <button class="btn btn-outline"
+                    id="closeNotificationDetailsBottom">
+
+                    Close
+
+                </button>
+
+                <a href="dashboard.html"
+                    class="btn btn-primary"
+                    id="notificationDetailsLink">
+
+                    View Activity
+
+                    <i data-lucide="arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- CLEAR ALL CONFIRMATION -->
+
+    <dialog class="dashboard-modal"
+        id="clearNotificationsModal"
+        aria-labelledby="clearNotificationsTitle">
+
+        <div class="dashboard-modal-content">
+
+            <div class="dashboard-modal-icon">
+
+                <i data-lucide="trash-2"></i>
+
+            </div>
+
+            <h2 id="clearNotificationsTitle">
+
+                Clear All Notifications?
+
+            </h2>
+
+            <p>
+                This will remove your existing local
+                notifications. Your skills, conversations
+                and sessions will not be deleted.
+            </p>
+
+            <div class="dashboard-modal-actions">
+
+                <button class="btn btn-outline"
+                    id="cancelClearNotifications">
+
+                    Cancel
+
+                </button>
+
+                <button class="btn btn-primary notification-danger-btn"
+                    id="confirmClearNotifications">
+
+                    Clear All
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- UPCOMING FEATURE MODAL -->
+
+    <dialog class="dashboard-modal"
+        id="upcomingModal"
+        aria-labelledby="upcomingTitle">
+
+        <div class="dashboard-modal-content">
+
+            <button class="dashboard-modal-close"
+                id="closeUpcomingModal"
+                aria-label="Close dialog">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+            <div class="dashboard-modal-icon">
+
+                <i data-lucide="construction"></i>
+
+            </div>
+
+            <h2 id="upcomingTitle">Coming Soon</h2>
+
+            <p id="upcomingMessage">
+
+                This feature is under development.
+
+            </p>
+
+            <button class="btn btn-primary"
+                id="upcomingOkay">
+
+                Okay
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- LOGOUT MODAL -->
+
+    <dialog class="dashboard-modal"
+        id="logoutModal"
+        aria-labelledby="logoutTitle">
+
+        <div class="dashboard-modal-content">
+
+            <div class="dashboard-modal-icon">
+
+                <i data-lucide="log-out"></i>
+
+            </div>
+
+            <h2 id="logoutTitle">
+
+                Leave Dashboard?
+
+            </h2>
+
+            <p>
+                Return to the login page.
+                Your local demo data will remain
+                in this browser.
+            </p>
+
+            <div class="dashboard-modal-actions">
+
+                <button class="btn btn-outline"
+                    id="cancelLogout">
+
+                    Cancel
+
+                </button>
+
+                <a href="login.html"
+                    class="btn btn-primary">
+
+                    Continue
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- TOAST -->
+
+    <div class="profile-toast"
+        id="notificationsToast"
+        role="status"
+        aria-live="polite"
+        hidden>
+
+        <i data-lucide="check-circle"></i>
+
+        <span id="notificationsToastMessage">
+
+            Notifications updated.
+
+        </span>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/app.js" defer></script>
+
+    <script src="js/shortcuts.js" defer></script>
+
+    
+
+    
+
+    <script src="js/live-api.js" defer></script>
+<script src="js/workspace-final.js" defer></script>
+<script src="js/notifications.js" defer></script>
+
+</body>
+
+</html>

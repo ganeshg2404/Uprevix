@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | Uprevix</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/about.css">
+    <link rel="stylesheet" href="css/tooltips.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="header">
+        <nav class="navbar">
+
+            <a href="index.html" class="brand">
+                <img src="assets/logo/uprevix-logo.png"
+                     alt="Uprevix">
+            </a>
+
+            <div class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="about.html" class="active">About</a>
+                <a href="services.html">Services</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div class="nav-actions">
+                <a href="login.html"
+                   class="btn btn-outline tooltip"
+                   data-tooltip="Access your account">
+                    Log In
+                </a>
+
+                <a href="register.html"
+                   class="btn btn-primary tooltip"
+                   data-tooltip="Join the Uprevix community">
+                    Sign Up
+                </a>
+            </div>
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Open navigation"
+                    aria-expanded="false"
+                    aria-controls="navLinks">
+                <i data-lucide="menu"></i>
+            </button>
+
+        </nav>
+    </header>
+
+    <main class="about-page">
+
+        <div class="about-background"></div>
+
+        <!-- ABOUT HERO -->
+
+        <section class="about-hero">
+
+            <div class="about-content">
+
+                <div class="hero-badge">
+                    <i data-lucide="sparkles"></i>
+                    The Story Behind Uprevix
+                </div>
+
+                <h1>Who We <span>Are?</span></h1>
+
+                <p class="about-intro">
+                    Learning becomes more meaningful
+                    when we grow together.
+                </p>
+
+                <p>
+                    Uprevix is a peer-to-peer skill exchange
+                    platform designed to connect curious
+                    learners with passionate individuals
+                    who love sharing their knowledge.
+                </p>
+
+                <p>
+                    We believe everyone has something
+                    valuable to teach and something new
+                    to learn. Our goal is to make skill
+                    development collaborative, accessible
+                    and meaningful.
+                </p>
+
+                <a href="explore.html"
+                   class="btn btn-primary">
+                    Discover Uprevix
+                    <i data-lucide="arrow-right"></i>
+                </a>
+
+            </div>
+
+            <!-- ABOUT VISUAL -->
+
+            <div class="about-visual">
+
+                <div class="about-orbit orbit-one"></div>
+                <div class="about-orbit orbit-two"></div>
+
+                <div class="about-image-glow"></div>
+
+                <img src="assets/images/about-target.png"
+                     class="about-image"
+                     alt="Target representing learning and growth">
+
+                <div class="floating-badge badge-learning">
+                    <i data-lucide="book-open"></i>
+                    <span>Learn</span>
+                </div>
+
+                <div class="floating-badge badge-sharing">
+                    <i data-lucide="repeat"></i>
+                    <span>Exchange</span>
+                </div>
+
+                <div class="floating-badge badge-growth">
+                    <i data-lucide="trending-up"></i>
+                    <span>Grow</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- MISSION VISION VALUES -->
+
+        <section class="about-pillars">
+
+            <article class="pillar-card">
+
+                <div class="pillar-icon">
+                    <i data-lucide="target"></i>
+                </div>
+
+                <h2>Our Mission</h2>
+
+                <p>
+                    To make learning accessible through
+                    meaningful skill exchanges and
+                    collaborative experiences.
+                </p>
+
+                <span class="card-number">01</span>
+
+            </article>
+
+            <article class="pillar-card">
+
+                <div class="pillar-icon">
+                    <i data-lucide="eye"></i>
+                </div>
+
+                <h2>Our Vision</h2>
+
+                <p>
+                    To build a connected learning community
+                    where knowledge creates opportunities
+                    for everyone.
+                </p>
+
+                <span class="card-number">02</span>
+
+            </article>
+
+            <article class="pillar-card">
+
+                <div class="pillar-icon">
+                    <i data-lucide="heart-handshake"></i>
+                </div>
+
+                <h2>Our Values</h2>
+
+                <p>
+                    Collaboration, curiosity, respect
+                    and continuous growth are at the
+                    heart of everything we build.
+                </p>
+
+                <span class="card-number">03</span>
+
+            </article>
+
+        </section>
+
+        <div class="about-footer">
+            <p>Learn. Exchange. Elevate.</p>
+            <span>Uprevix</span>
+        </div>
+
+    </main>
+
+    <script src="js/app.js" defer></script>
+    <script src="js/shortcuts.js" defer></script>
+
+</body>
+</html>

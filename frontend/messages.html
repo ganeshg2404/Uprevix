@@ -1,0 +1,1420 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Messages | Uprevix</title>
+
+    <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="css/messages.css">
+    <link rel="stylesheet" href="css/tooltips.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <script src="https://unpkg.com/lucide@latest"
+        defer></script>
+
+</head>
+
+<body class="dashboard-body messages-body">
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="dashboard-sidebar"
+            id="dashboardSidebar">
+
+            <div class="sidebar-header">
+
+                <a href="index.html" class="brand">
+
+                    <img src="assets/logo/uprevix-logo.png"
+                        alt="Uprevix">
+
+                </a>
+
+                <button class="sidebar-close"
+                    id="sidebarClose"
+                    aria-label="Close sidebar">
+
+                    <i data-lucide="x"></i>
+
+                </button>
+
+            </div>
+
+            <nav class="sidebar-navigation">
+
+                <p class="sidebar-label">
+                    WORKSPACE
+                </p>
+
+                <a href="dashboard.html"
+                    class="sidebar-link">
+
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+
+                </a>
+
+                <a href="profile.html"
+                    class="sidebar-link">
+
+                    <i data-lucide="user-round"></i>
+                    <span>My Profile</span>
+
+                </a>
+
+                <a href="skills.html"
+                    class="sidebar-link">
+
+                    <i data-lucide="layers"></i>
+                    <span>My Skills</span>
+
+                </a>
+
+                <a href="explore.html"
+                    class="sidebar-link">
+
+                    <i data-lucide="compass"></i>
+                    <span>Explore Skills</span>
+
+                </a>
+
+                <a href="matches.html"
+                    class="sidebar-link">
+
+                    <i data-lucide="repeat"></i>
+                    <span>Skill Matches</span>
+
+                </a>
+
+                <a href="sessions.html"
+                    class="sidebar-link">
+
+                    <i data-lucide="calendar-days"></i>
+                    <span>Sessions</span>
+
+                </a>
+
+                <a href="messages.html"
+                    class="sidebar-link active"
+                    aria-current="page">
+
+                    <i data-lucide="message-circle"></i>
+                    <span>Messages</span>
+
+                    <span class="sidebar-unread"
+                        id="sidebarUnreadCount"
+                        hidden>0</span>
+
+                </a>
+
+                <a class="sidebar-link" href="notifications.html">
+
+                    <i data-lucide="bell"></i>
+                    <span>Notifications</span>
+
+                </a>
+
+                <div class="sidebar-divider"></div>
+
+                <p class="sidebar-label">
+                    ACCOUNT
+                </p>
+
+                <a class="sidebar-link" href="settings.html">
+
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+
+                </a>
+
+                <a href="contact.html"
+                    class="sidebar-link">
+
+                    <i data-lucide="headphones"></i>
+                    <span>Help & Support</span>
+
+                </a>
+
+                <button class="sidebar-link logout-link"
+                    id="logoutButton">
+
+                    <i data-lucide="log-out"></i>
+                    <span>Log Out</span>
+
+                </button>
+
+            </nav>
+
+            <div class="sidebar-user">
+
+                <div class="user-avatar"
+                    id="sidebarAvatar">
+
+                    DU
+
+                </div>
+
+                <div class="sidebar-user-info">
+
+                    <h4 id="sidebarUserName">
+                        Demo User
+                    </h4>
+
+                    <p>Uprevix Member</p>
+
+                </div>
+
+                <a href="profile.html"
+                    class="user-options"
+                    aria-label="My profile">
+
+                    <i data-lucide="ellipsis-vertical"></i>
+
+                </a>
+
+            </div>
+
+        </aside>
+
+        <div class="sidebar-overlay"
+            id="sidebarOverlay"
+            hidden>
+        </div>
+
+
+        <!-- MAIN WORKSPACE -->
+
+        <main class="dashboard-main">
+
+            <!-- HEADER -->
+
+            <header class="dashboard-header">
+
+                <div class="dashboard-header-left">
+
+                    <button class="dashboard-menu-toggle"
+                        id="dashboardMenuToggle"
+                        aria-label="Open sidebar"
+                        aria-expanded="false"
+                        aria-controls="dashboardSidebar">
+
+                        <i data-lucide="menu"></i>
+
+                    </button>
+
+                    <div>
+
+                        <h2>Messages</h2>
+
+                        <p>Your skill exchange conversations</p>
+
+                    </div>
+
+                </div>
+
+                <div class="dashboard-header-actions">
+
+                    <a href="explore.html?focus=search"
+                        class="dashboard-search tooltip"
+                        data-tooltip="Search skills">
+
+                        <i data-lucide="search"></i>
+
+                        <span>Search skills...</span>
+
+                        <kbd id="dashboardShortcut">
+                            Ctrl K
+                        </kbd>
+
+                    </a>
+
+                    <button class="header-icon-btn tooltip"
+                        id="notificationButton"
+                        data-tooltip="Notifications"
+                        aria-label="Notifications"
+                        aria-expanded="false"
+                        aria-controls="notificationPanel">
+
+                        <i data-lucide="bell"></i>
+
+                    </button>
+
+                    <button class="header-avatar tooltip"
+                        id="profileButton"
+                        data-tooltip="Your profile"
+                        aria-label="Profile menu"
+                        aria-expanded="false"
+                        aria-controls="profilePanel">
+
+                        <span id="headerAvatar">DU</span>
+
+                    </button>
+
+                </div>
+
+
+                <!-- NOTIFICATION DROPDOWN -->
+
+                <div class="dashboard-dropdown"
+                    id="notificationPanel"
+                    hidden>
+
+                    <div class="dropdown-heading">
+
+                        <h3>Notifications</h3>
+
+                    </div>
+
+                    <div class="dropdown-empty">
+
+                        <i data-lucide="bell-off"></i>
+
+                        <p>No new notifications</p>
+
+                        <span>You're all caught up.</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PROFILE DROPDOWN -->
+
+                <div class="dashboard-dropdown profile-dropdown"
+                    id="profilePanel"
+                    hidden>
+
+                    <div class="dropdown-heading">
+
+                        <h3 id="dropdownUserName">
+                            Demo User
+                        </h3>
+
+                        <p>Preview account</p>
+
+                    </div>
+
+                    <a href="profile.html">
+
+                        <i data-lucide="user-round"></i>
+                        My Profile
+
+                    </a>
+
+                    <a href="dashboard.html">
+
+                        <i data-lucide="layout-dashboard"></i>
+                        Dashboard
+
+                    </a>
+
+                    <a href="settings.html">
+
+                        <i data-lucide="settings"></i>
+                        Settings
+
+                    </a>
+
+                    <button id="profileLogout">
+
+                        <i data-lucide="log-out"></i>
+                        Log Out
+
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- MESSAGES CONTENT -->
+
+            <div class="dashboard-content messages-content">
+
+                <div class="dashboard-demo-notice">
+
+                    <i data-lucide="info"></i>
+
+                    <p>
+                        Messaging preview. All conversations
+                        use fictional demo profiles.
+                        Messages are stored locally and
+                        are not delivered to anyone.
+                    </p>
+
+                </div>
+
+
+                <!-- PAGE HEADING -->
+
+                <section class="messages-heading">
+
+                    <div>
+
+                        <div class="messages-badge">
+
+                            <i data-lucide="messages-square"></i>
+
+                            Your Learning Community
+
+                        </div>
+
+                        <h1>
+                            Connect & <span>Collaborate.</span>
+                        </h1>
+
+                        <p>
+                            Organize skill exchanges and
+                            discuss your learning goals.
+                        </p>
+
+                    </div>
+
+                    <button class="btn btn-primary"
+                        id="newConversationButton"
+                        disabled>
+
+                        <i data-lucide="square-pen"></i>
+
+                        New Conversation
+
+                    </button>
+
+                </section>
+
+
+                <!-- MESSAGING WORKSPACE -->
+
+                <section class="messaging-workspace"
+                    id="messagingWorkspace">
+
+
+                    <!-- CONVERSATION SIDEBAR -->
+
+                    <aside class="conversation-sidebar">
+
+                        <div class="conversation-heading">
+
+                            <div>
+
+                                <h2>Inbox</h2>
+
+                                <p id="conversationCount">
+                                    0 conversations
+                                </p>
+
+                            </div>
+
+                            <button class="conversation-icon-btn tooltip"
+                                id="composeButton"
+                                data-tooltip="New conversation"
+                                aria-label="New conversation"
+                                disabled>
+
+                                <i data-lucide="square-pen"></i>
+
+                            </button>
+
+                        </div>
+
+
+                        <!-- SEARCH -->
+
+                        <div class="conversation-search">
+
+                            <i data-lucide="search"></i>
+
+                            <input type="search"
+                                id="conversationSearch"
+                                placeholder="Search conversations..."
+                                aria-label="Search conversations">
+
+                            <button id="clearConversationSearch"
+                                aria-label="Clear search"
+                                hidden>
+
+                                <i data-lucide="x"></i>
+
+                            </button>
+
+                        </div>
+
+
+                        <!-- CONVERSATION FILTERS -->
+
+                        <div class="conversation-filters"
+                            role="group"
+                            aria-label="Conversation filters">
+
+                            <button class="conversation-filter active"
+                                data-conversation-filter="all"
+                                aria-pressed="true">
+
+                                All
+
+                            </button>
+
+                            <button class="conversation-filter"
+                                data-conversation-filter="unread"
+                                aria-pressed="false">
+
+                                Unread
+
+                                <span id="unreadCount">0</span>
+
+                            </button>
+
+                            <button class="conversation-filter"
+                                data-conversation-filter="archived"
+                                aria-pressed="false">
+
+                                Archived
+
+                            </button>
+
+                        </div>
+
+
+                        <!-- DYNAMIC CONVERSATIONS -->
+
+                        <div class="conversation-list"
+                            id="conversationList">
+                        </div>
+
+
+                        <!-- EMPTY INBOX -->
+
+                        <div class="conversation-empty"
+                            id="conversationEmpty" hidden>
+
+                            <i data-lucide="inbox"></i>
+
+                            <h3>No conversations yet</h3>
+
+                            <p>
+                                Create a demo skill exchange
+                                to start a conversation.
+                            </p>
+
+                            <a href="matches.html"
+                                class="btn btn-outline">
+
+                                Find Skill Matches
+
+                            </a>
+
+                        </div>
+
+                        <div class="conversation-sidebar-footer">
+
+                            <i data-lucide="shield-check"></i>
+
+                            <span>Local messaging preview</span>
+
+                        </div>
+
+                    </aside>
+
+
+                    <!-- CHAT WINDOW -->
+
+                    <section class="chat-window">
+
+
+                        <!-- NO CONVERSATION SELECTED -->
+
+                        <div class="chat-empty"
+                            id="chatEmpty">
+
+                            <div class="chat-empty-visual">
+
+                                <div class="chat-empty-orbit orbit-one">
+                                </div>
+
+                                <div class="chat-empty-orbit orbit-two">
+                                </div>
+
+                                <div class="chat-empty-main">
+
+                                    <i data-lucide="messages-square"></i>
+
+                                </div>
+
+                                <div class="chat-empty-small small-one">
+
+                                    <i data-lucide="message-circle"></i>
+
+                                </div>
+
+                                <div class="chat-empty-small small-two">
+
+                                    <i data-lucide="send"></i>
+
+                                </div>
+
+                            </div>
+
+                            <h2>Your conversations start here.</h2>
+
+                            <p>
+                                Select a demo conversation
+                                from your inbox or create
+                                a new one.
+                            </p>
+
+                            <button class="btn btn-primary"
+                                id="emptyChatCompose"
+                                disabled>
+
+                                <i data-lucide="message-circle-plus"></i>
+
+                                Start Conversation
+
+                            </button>
+
+                        </div>
+
+
+                        <!-- ACTIVE CHAT -->
+
+                        <div class="active-chat"
+                            id="activeChat"
+                            hidden>
+
+
+                            <!-- CHAT HEADER -->
+
+                            <header class="chat-header">
+
+                                <button class="chat-back-btn"
+                                    id="chatBackButton"
+                                    aria-label="Back to conversations">
+
+                                    <i data-lucide="arrow-left"></i>
+
+                                </button>
+
+                                <div class="chat-partner-avatar"
+                                    id="chatPartnerAvatar">
+
+                                    DP
+
+                                </div>
+
+                                <div class="chat-partner-info">
+
+                                    <h3 id="chatPartnerName">
+                                        Demo Partner
+                                    </h3>
+
+                                    <p id="chatPartnerStatus">
+                                        Fictional demo profile
+                                    </p>
+
+                                </div>
+
+                                <div class="chat-header-actions">
+
+                                    <button class="chat-icon-btn tooltip"
+                                        id="chatSearchButton"
+                                        data-tooltip="Search messages"
+                                        aria-label="Search messages"
+                                        aria-expanded="false"
+                                        aria-controls="chatSearchPanel">
+
+                                        <i data-lucide="search"></i>
+
+                                    </button>
+
+                                    <a href="sessions.html"
+                                        class="chat-icon-btn tooltip"
+                                        data-tooltip="Manage sessions"
+                                        aria-label="Manage sessions">
+
+                                        <i data-lucide="calendar-days"></i>
+
+                                    </a>
+
+                                    <button class="chat-icon-btn tooltip"
+                                        id="chatInfoButton"
+                                        data-tooltip="Exchange details"
+                                        aria-label="Exchange details">
+
+                                        <i data-lucide="info"></i>
+
+                                    </button>
+
+                                    <button class="chat-icon-btn"
+                                        id="chatOptionsButton"
+                                        aria-label="Conversation options"
+                                        aria-expanded="false"
+                                        aria-controls="chatOptionsMenu">
+
+                                        <i data-lucide="ellipsis-vertical"></i>
+
+                                    </button>
+
+                                </div>
+
+
+                                <!-- CHAT OPTIONS -->
+
+                                <div class="chat-options-menu"
+                                    id="chatOptionsMenu"
+                                    hidden>
+
+                                    <button data-chat-action="unread">
+
+                                        <i data-lucide="mail"></i>
+
+                                        Mark as unread
+
+                                    </button>
+
+                                    <button data-chat-action="archive">
+
+                                        <i data-lucide="archive"></i>
+
+                                        <span id="archiveActionLabel">
+                                            Archive conversation
+                                        </span>
+
+                                    </button>
+
+                                    <button data-chat-action="report">
+
+                                        <i data-lucide="flag"></i>
+
+                                        Report conversation
+
+                                    </button>
+
+                                    <button class="chat-danger-action"
+                                        data-chat-action="block">
+
+                                        <i data-lucide="ban"></i>
+
+                                        <span id="blockActionLabel">
+                                            Block demo profile
+                                        </span>
+
+                                    </button>
+
+                                    <button class="chat-danger-action"
+                                        data-chat-action="clear">
+
+                                        <i data-lucide="trash-2"></i>
+
+                                        Clear local messages
+
+                                    </button>
+
+                                </div>
+
+                            </header>
+
+
+                            <!-- CHAT SEARCH -->
+
+                            <div class="chat-search-panel"
+                                id="chatSearchPanel"
+                                hidden>
+
+                                <i data-lucide="search"></i>
+
+                                <input type="search"
+                                    id="chatMessageSearch"
+                                    placeholder="Search in conversation..."
+                                    aria-label="Search in conversation">
+
+                                <span id="chatSearchResults"
+                                    role="status">
+                                </span>
+
+                                <button id="closeChatSearch"
+                                    aria-label="Close message search">
+
+                                    <i data-lucide="x"></i>
+
+                                </button>
+
+                            </div>
+
+
+                            <!-- EXCHANGE INFORMATION -->
+
+                            <div class="chat-exchange-banner">
+
+                                <i data-lucide="repeat"></i>
+
+                                <div>
+
+                                    <span>Skill Exchange</span>
+
+                                    <p id="chatExchangeSkills">
+                                        Learning and teaching
+                                    </p>
+
+                                </div>
+
+                                <a href="sessions.html">
+
+                                    Sessions
+
+                                    <i data-lucide="arrow-up-right"></i>
+
+                                </a>
+
+                            </div>
+
+
+                            <!-- MESSAGES -->
+
+                            <div class="chat-message-area"
+                                id="chatMessageArea"
+                                role="log"
+                                aria-label="Conversation messages"
+                                aria-live="polite">
+
+                                <div class="chat-system-message">
+
+                                    <i data-lucide="shield-check"></i>
+
+                                    <p>
+                                        This is a local demo conversation.
+                                        No messages are transmitted.
+                                    </p>
+
+                                </div>
+
+                                <div class="chat-message-list"
+                                    id="chatMessageList">
+                                </div>
+
+                                <div class="chat-no-messages"
+                                    id="chatNoMessages">
+
+                                    <i data-lucide="message-circle"></i>
+
+                                    <h3>Start the conversation</h3>
+
+                                    <p>
+                                        Try writing a sample
+                                        learning-related message.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- QUICK REPLIES -->
+
+                            <div class="chat-quick-replies"
+                                id="chatQuickReplies">
+
+                                <button type="button"
+                                    data-quick-reply="What topics should we cover?">
+
+                                    Discuss topics
+
+                                </button>
+
+                                <button type="button"
+                                    data-quick-reply="Let's plan a practice session.">
+
+                                    Plan a session
+
+                                </button>
+
+                                <button type="button"
+                                    data-quick-reply="Thank you for sharing your knowledge!">
+
+                                    Say thanks
+
+                                </button>
+
+                            </div>
+
+
+                            <!-- BLOCKED CONVERSATION NOTICE -->
+
+                            <div class="chat-blocked-notice"
+                                id="chatBlockedNotice"
+                                hidden>
+
+                                <i data-lucide="ban"></i>
+
+                                <p>
+                                    This demo profile is blocked.
+                                    Messaging is disabled.
+                                </p>
+
+                            </div>
+
+
+                            <!-- MESSAGE COMPOSER -->
+
+                            <form class="chat-composer"
+                                id="chatComposer">
+
+                                <div class="chat-composer-input">
+
+                                    <textarea id="messageInput"
+                                        rows="1"
+                                        maxlength="1000"
+                                        placeholder="Write a sample message..."
+                                        aria-label="Write a message"
+                                        required
+                                        disabled></textarea>
+
+                                    <button type="submit"
+                                        class="chat-send-btn tooltip"
+                                        id="sendMessageButton"
+                                        data-tooltip="Save demo message"
+                                        aria-label="Save demo message"
+                                        disabled>
+
+                                        <i data-lucide="send"></i>
+
+                                    </button>
+
+                                </div>
+
+                                <div class="chat-composer-footer">
+
+                                    <span>
+                                        Enter to send · Shift + Enter
+                                        for a new line
+                                    </span>
+
+                                    <span>
+                                        <span id="messageCharacterCount">
+                                            0
+                                        </span>/1000
+                                    </span>
+
+                                </div>
+
+                            </form>
+
+                        </div>
+
+                    </section>
+
+                </section>
+
+
+                <!-- SAFETY INFORMATION -->
+
+                <section class="messaging-safety">
+
+                    <div class="messaging-safety-icon">
+
+                        <i data-lucide="shield-check"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>Learn together, safely.</h3>
+
+                        <p>
+                            Keep conversations focused on learning.
+                            Avoid sharing passwords, personal contact
+                            details or private information.
+                        </p>
+
+                    </div>
+
+                    <a href="contact.html"
+                        class="btn btn-outline">
+
+                        Help & Support
+
+                    </a>
+
+                </section>
+
+                <footer class="dashboard-footer">
+
+                    <span>Learn. Exchange. Elevate.</span>
+
+                    <span>Uprevix</span>
+
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- NEW CONVERSATION MODAL -->
+
+    <dialog class="profile-modal conversation-modal"
+        id="newConversationModal"
+        aria-labelledby="newConversationTitle">
+
+        <div class="profile-modal-content">
+
+            <button class="dashboard-modal-close"
+                id="closeNewConversation"
+                aria-label="Close dialog">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+            <div class="profile-modal-heading">
+
+                <h2 id="newConversationTitle">
+                    New Conversation
+                </h2>
+
+                <p>
+                    Choose one of your saved demo exchanges.
+                </p>
+
+            </div>
+
+            <div class="new-conversation-search">
+
+                <i data-lucide="search"></i>
+
+                <input type="search"
+                    id="newConversationSearch"
+                    placeholder="Search demo exchanges..."
+                    aria-label="Search demo exchanges">
+
+            </div>
+
+            <div class="new-conversation-list"
+                id="newConversationList">
+            </div>
+
+            <div class="new-conversation-empty"
+                id="newConversationEmpty">
+
+                <i data-lucide="users-round"></i>
+
+                <h3>No demo exchanges available</h3>
+
+                <p>
+                    Save an exchange request from
+                    Skill Matches first.
+                </p>
+
+                <a href="matches.html"
+                    class="btn btn-primary">
+
+                    Explore Skill Matches
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- EXCHANGE DETAILS MODAL -->
+
+    <dialog class="profile-modal conversation-modal"
+        id="chatInfoModal"
+        aria-labelledby="chatInfoTitle">
+
+        <div class="profile-modal-content">
+
+            <button class="dashboard-modal-close"
+                id="closeChatInfo"
+                aria-label="Close details">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+            <div class="chat-info-profile">
+
+                <div class="chat-info-avatar"
+                    id="chatInfoAvatar">
+
+                    DP
+
+                </div>
+
+                <h2 id="chatInfoTitle">
+                    Demo Partner
+                </h2>
+
+                <p>Fictional skill exchange profile</p>
+
+            </div>
+
+            <div class="chat-info-skills">
+
+                <div class="chat-info-skill">
+
+                    <i data-lucide="book-open"></i>
+
+                    <div>
+
+                        <span>You are learning</span>
+
+                        <h3 id="chatInfoLearnSkill">—</h3>
+
+                    </div>
+
+                </div>
+
+                <div class="chat-info-skill">
+
+                    <i data-lucide="graduation-cap"></i>
+
+                    <div>
+
+                        <span>You are teaching</span>
+
+                        <h3 id="chatInfoTeachSkill">—</h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="profile-modal-actions">
+
+                <button class="btn btn-outline"
+                    id="closeChatInfoBottom">
+
+                    Close
+
+                </button>
+
+                <a href="sessions.html"
+                    class="btn btn-primary">
+
+                    Manage Sessions
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- REPORT MODAL -->
+
+    <dialog class="profile-modal conversation-modal"
+        id="reportChatModal"
+        aria-labelledby="reportChatTitle">
+
+        <div class="profile-modal-content">
+
+            <button class="dashboard-modal-close"
+                id="closeReportChat"
+                aria-label="Close report dialog">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+            <div class="profile-modal-heading">
+
+                <h2 id="reportChatTitle">
+                    Report Conversation
+                </h2>
+
+                <p>
+                    Preview the conversation reporting feature.
+                </p>
+
+            </div>
+
+            <form id="reportChatForm">
+
+                <fieldset id="reportChatFields" disabled>
+
+                    <div class="profile-form-group">
+
+                        <label for="reportChatReason">
+                            Reason
+                        </label>
+
+                        <select id="reportChatReason" required>
+
+                            <option value="">
+                                Select a reason
+                            </option>
+
+                            <option value="spam">
+                                Spam
+                            </option>
+
+                            <option value="harassment">
+                                Harassment
+                            </option>
+
+                            <option value="inappropriate">
+                                Inappropriate content
+                            </option>
+
+                            <option value="privacy">
+                                Privacy concern
+                            </option>
+
+                            <option value="other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="profile-form-group">
+
+                        <label for="reportChatDetails">
+                            Additional sample details
+                        </label>
+
+                        <textarea id="reportChatDetails"
+                            rows="4"
+                            maxlength="300"
+                            placeholder="Use fictional details only..."></textarea>
+
+                    </div>
+
+                    <div class="chat-report-note">
+
+                        <i data-lucide="info"></i>
+
+                        <p>
+                            This is a demonstration.
+                            No report will be submitted
+                            to a moderation team.
+                        </p>
+
+                    </div>
+
+                    <div class="profile-modal-actions">
+
+                        <button type="button"
+                            class="btn btn-outline"
+                            id="cancelReportChat">
+
+                            Cancel
+
+                        </button>
+
+                        <button type="submit"
+                            class="btn btn-primary">
+
+                            Save Demo Report
+
+                        </button>
+
+                    </div>
+
+                </fieldset>
+
+            </form>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- CONFIRMATION MODAL -->
+
+    <dialog class="dashboard-modal"
+        id="chatConfirmModal"
+        aria-labelledby="chatConfirmTitle">
+
+        <div class="dashboard-modal-content">
+
+            <div class="dashboard-modal-icon">
+
+                <i data-lucide="alert-circle"></i>
+
+            </div>
+
+            <h2 id="chatConfirmTitle">
+                Confirm Action
+            </h2>
+
+            <p id="chatConfirmMessage">
+                Are you sure?
+            </p>
+
+            <div class="dashboard-modal-actions">
+
+                <button class="btn btn-outline"
+                    id="cancelChatAction">
+
+                    Cancel
+
+                </button>
+
+                <button class="btn btn-primary chat-confirm-danger"
+                    id="confirmChatAction">
+
+                    Confirm
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- UPCOMING FEATURE MODAL -->
+
+    <dialog class="dashboard-modal"
+        id="upcomingModal"
+        aria-labelledby="upcomingTitle">
+
+        <div class="dashboard-modal-content">
+
+            <button class="dashboard-modal-close"
+                id="closeUpcomingModal"
+                aria-label="Close dialog">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+            <div class="dashboard-modal-icon">
+
+                <i data-lucide="construction"></i>
+
+            </div>
+
+            <h2 id="upcomingTitle">Coming Soon</h2>
+
+            <p id="upcomingMessage">
+                This feature is under development.
+            </p>
+
+            <button class="btn btn-primary"
+                id="upcomingOkay">
+
+                Okay
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- LOGOUT MODAL -->
+
+    <dialog class="dashboard-modal"
+        id="logoutModal"
+        aria-labelledby="logoutTitle">
+
+        <div class="dashboard-modal-content">
+
+            <div class="dashboard-modal-icon">
+
+                <i data-lucide="log-out"></i>
+
+            </div>
+
+            <h2 id="logoutTitle">
+                Leave Dashboard?
+            </h2>
+
+            <p>
+                Return to the login page.
+                Your local demo data will remain
+                in this browser.
+            </p>
+
+            <div class="dashboard-modal-actions">
+
+                <button class="btn btn-outline"
+                    id="cancelLogout">
+
+                    Cancel
+
+                </button>
+
+                <a href="login.html"
+                    class="btn btn-primary">
+
+                    Continue
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- TOAST NOTIFICATION -->
+
+    <div class="profile-toast"
+        id="messagesToast"
+        role="status"
+        aria-live="polite"
+        hidden>
+
+        <i data-lucide="check-circle"></i>
+
+        <span id="messagesToastMessage">
+            Conversation updated.
+        </span>
+
+    </div>
+
+
+    <!-- JAVASCRIPT FILES -->
+
+    <script src="js/app.js" defer></script>
+
+    <script src="js/shortcuts.js" defer></script>
+
+    
+
+    
+
+    <script src="js/live-api.js" defer></script>
+<script src="js/workspace-final.js" defer></script>
+<script src="js/messages.js" defer></script>
+
+    
+
+</body>
+
+</html>
+

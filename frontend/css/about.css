@@ -1,0 +1,765 @@
+
+/* ========================================
+   UPREVIX - ABOUT PAGE
+======================================== */
+
+.about-page {
+    position: relative;
+    isolation: isolate;
+
+    min-height: calc(100vh - 85px);
+    padding: 65px 5.3% 30px;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 78% 35%,
+            rgba(52, 89, 157, 0.18),
+            transparent 45%
+        ),
+        #0B1019;
+}
+
+/* ========================================
+   BACKGROUND WAVES
+======================================== */
+
+.about-background {
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        url("../assets/backgrounds/hero-waves.webp");
+
+    background-repeat: no-repeat;
+    background-position: center 65%;
+    background-size: 100% auto;
+
+    opacity: 0.35;
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* ========================================
+   ABOUT HERO LAYOUT
+======================================== */
+
+.about-hero {
+    max-width: 1440px;
+    min-height: 490px;
+
+    margin: 0 auto 55px;
+
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 55px;
+}
+
+/* ========================================
+   ABOUT CONTENT
+======================================== */
+
+.about-content {
+    position: relative;
+    z-index: 5;
+
+    animation: aboutFadeUp 0.8s ease both;
+}
+
+.about-content .hero-badge {
+    margin-bottom: 25px;
+}
+
+.about-content h1 {
+    font-size: clamp(42px, 5vw, 76px);
+    font-weight: 800;
+    line-height: 1.15;
+
+    letter-spacing: -2px;
+
+    color: #DCE0E8;
+
+    margin-bottom: 25px;
+}
+
+.about-content h1 span {
+    color: #607BB8;
+
+    background: linear-gradient(
+        120deg,
+        #8BA4D5,
+        #34599D
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.about-content p {
+    max-width: 650px;
+
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.9;
+
+    color: #B9C1CF;
+
+    margin-bottom: 20px;
+}
+
+.about-content .about-intro {
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1.6;
+
+    color: #DCE0E8;
+
+    margin-bottom: 22px;
+}
+
+.about-content .btn {
+    margin-top: 12px;
+    padding: 16px 30px;
+}
+
+/* ========================================
+   ABOUT VISUAL
+======================================== */
+
+.about-visual {
+    position: relative;
+
+    width: 100%;
+    max-width: 620px;
+    aspect-ratio: 1.1;
+
+    margin: auto;
+
+    isolation: isolate;
+    perspective: 1000px;
+
+    animation: aboutFadeIn 1.2s ease both;
+}
+
+/* BACKGROUND GLOW */
+
+.about-image-glow {
+    position: absolute;
+
+    width: 85%;
+    height: 85%;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    background: radial-gradient(
+        ellipse,
+        rgba(52, 89, 157, 0.25),
+        transparent 70%
+    );
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* ========================================
+   COSMIC DOTTED RINGS
+======================================== */
+
+.about-orbit {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+    z-index: 1;
+}
+
+.orbit-one {
+    width: 94%;
+    height: 55%;
+
+    border: 1.5px dashed
+        rgba(112, 145, 204, 0.45);
+
+    transform:
+        translate(-50%, -50%)
+        rotate(-30deg);
+}
+
+.orbit-two {
+    width: 85%;
+    height: 62%;
+
+    border: 1px dotted
+        rgba(112, 145, 204, 0.35);
+
+    transform:
+        translate(-50%, -50%)
+        rotate(35deg);
+}
+
+/* THIRD ORBIT RING */
+
+.about-visual::after {
+    content: "";
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 70%;
+    height: 88%;
+
+    border: 1px dashed
+        rgba(112, 145, 204, 0.15);
+
+    border-radius: 50%;
+
+    transform:
+        translate(-50%, -50%)
+        rotate(-25deg);
+
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ========================================
+   3D TARGET IMAGE
+======================================== */
+
+.about-image {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 72%;
+    height: auto;
+
+    transform: translate(-50%, -50%);
+
+    object-fit: contain;
+
+    z-index: 3;
+
+    filter:
+        drop-shadow(
+            0 25px 30px rgba(0, 0, 0, 0.4)
+        )
+        drop-shadow(
+            0 0 25px rgba(52, 89, 157, 0.15)
+        );
+
+    animation:
+        targetFloat 7s ease-in-out infinite;
+}
+
+@keyframes targetFloat {
+
+    0%, 100% {
+        transform: translate(-50%, -50%);
+    }
+
+    50% {
+        transform:
+            translate(-50%, calc(-50% - 10px));
+    }
+}
+
+/* ========================================
+   FLOATING GLASS BADGES
+======================================== */
+
+.floating-badge {
+    position: absolute;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 15px 20px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(40, 53, 77, 0.96),
+        rgba(21, 28, 40, 0.96)
+    );
+
+    border: 1px solid
+        rgba(139, 164, 213, 0.45);
+
+    border-radius: 15px;
+
+    backdrop-filter: blur(12px);
+
+    color: #DCE0E8;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    box-shadow:
+        0 12px 25px rgba(0, 0, 0, 0.25);
+
+    z-index: 5;
+
+    animation:
+        badgeFloat 6s ease-in-out infinite;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.floating-badge svg {
+    width: 23px;
+    height: 23px;
+
+    color: #8BA4D5;
+
+    stroke-width: 1.7;
+}
+
+.floating-badge:hover {
+    border-color: #8BA4D5;
+
+    box-shadow:
+        0 0 20px rgba(96, 123, 184, 0.2);
+
+    animation-play-state: paused;
+}
+
+/* INDIVIDUAL BADGE POSITIONS */
+
+.badge-learning {
+    top: 13%;
+    left: 3%;
+
+    --badge-rotation: -8deg;
+
+    animation-delay: -1s;
+}
+
+.badge-sharing {
+    bottom: 12%;
+    left: 0;
+
+    --badge-rotation: 5deg;
+
+    animation-delay: -3s;
+}
+
+.badge-growth {
+    top: 53%;
+    right: 0;
+
+    --badge-rotation: 8deg;
+
+    animation-delay: -5s;
+}
+
+@keyframes badgeFloat {
+
+    0%, 100% {
+        transform:
+            translateY(0)
+            rotate(var(--badge-rotation, 0deg));
+    }
+
+    50% {
+        transform:
+            translateY(-13px)
+            rotate(var(--badge-rotation, 0deg));
+    }
+}
+
+/* ========================================
+   MISSION, VISION AND VALUES
+======================================== */
+
+.about-pillars {
+    position: relative;
+
+    max-width: 1440px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+
+    z-index: 5;
+}
+
+/* PILLAR CARDS */
+
+.pillar-card {
+    position: relative;
+
+    min-height: 260px;
+    padding: 32px;
+
+    overflow: hidden;
+
+    background: linear-gradient(
+        145deg,
+        #182130,
+        #111823
+    );
+
+    border: 1px solid #303B4D;
+    border-radius: 23px;
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.12);
+
+    transition:
+        transform 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+
+    animation:
+        aboutFadeUp 0.9s ease both;
+}
+
+.pillar-card:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.pillar-card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+/* CARD HOVER GLOW */
+
+.pillar-card::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: radial-gradient(
+        ellipse at top right,
+        rgba(96, 123, 184, 0.12),
+        transparent 65%
+    );
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition: opacity 0.35s ease;
+}
+
+.pillar-card:hover {
+    transform: translateY(-8px);
+
+    border-color: #607BB8;
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+.pillar-card:hover::before {
+    opacity: 1;
+}
+
+/* CARD ICON */
+
+.pillar-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 62px;
+    height: 62px;
+
+    margin-bottom: 23px;
+
+    background: linear-gradient(
+        145deg,
+        #293A58,
+        #1B2639
+    );
+
+    border: 1px solid #405477;
+    border-radius: 17px;
+
+    color: #9BAFD5;
+
+    transition: transform 0.35s ease;
+}
+
+.pillar-icon svg {
+    width: 30px;
+    height: 30px;
+
+    stroke-width: 1.6;
+}
+
+.pillar-card:hover .pillar-icon {
+    transform: scale(1.08) rotate(-5deg);
+}
+
+/* CARD HEADING */
+
+.pillar-card h2 {
+    position: relative;
+
+    font-size: 25px;
+    font-weight: 600;
+
+    color: #DCE0E8;
+
+    margin-bottom: 13px;
+
+    z-index: 2;
+}
+
+/* CARD DESCRIPTION */
+
+.pillar-card p {
+    position: relative;
+
+    font-size: 14px;
+    line-height: 1.85;
+
+    color: #B9C1CF;
+
+    z-index: 2;
+}
+
+/* DECORATIVE CARD NUMBER */
+
+.card-number {
+    position: absolute;
+
+    top: 15px;
+    right: 22px;
+
+    font-size: 75px;
+    font-weight: 800;
+
+    color: rgba(96, 123, 184, 0.07);
+
+    pointer-events: none;
+}
+
+/* ========================================
+   ABOUT FOOTER
+======================================== */
+
+.about-footer {
+    max-width: 1440px;
+
+    margin: 45px auto 0;
+    padding: 22px 0 0;
+
+    border-top: 1px solid #252F40;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.about-footer p {
+    font-size: 13px;
+    letter-spacing: 1px;
+
+    color: #8995A8;
+}
+
+.about-footer span {
+    font-size: 15px;
+    font-weight: 600;
+
+    color: #B9C1CF;
+}
+
+/* ========================================
+   ENTRANCE ANIMATIONS
+======================================== */
+
+@keyframes aboutFadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes aboutFadeIn {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* ========================================
+   TABLET RESPONSIVE
+======================================== */
+
+@media (max-width: 1100px) {
+
+    .about-hero {
+        gap: 25px;
+        min-height: 430px;
+    }
+
+    .about-content p {
+        font-size: 14px;
+    }
+
+    .about-content .about-intro {
+        font-size: 18px;
+    }
+
+    .floating-badge {
+        padding: 12px 15px;
+        font-size: 12px;
+    }
+
+    .floating-badge svg {
+        width: 19px;
+        height: 19px;
+    }
+
+    .pillar-card {
+        padding: 25px;
+    }
+
+    .pillar-card h2 {
+        font-size: 22px;
+    }
+}
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 800px) {
+
+    .about-page {
+        padding: 45px 6% 25px;
+    }
+
+    .about-hero {
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+        margin-bottom: 30px;
+    }
+
+    .about-content {
+        text-align: center;
+    }
+
+    .about-content h1 {
+        font-size: 48px;
+        letter-spacing: -1px;
+    }
+
+    .about-content p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .about-content .about-intro {
+        font-size: 18px;
+    }
+
+    .about-visual {
+        max-width: 470px;
+        aspect-ratio: 1.1;
+    }
+
+    .about-pillars {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .pillar-card {
+        min-height: 220px;
+        padding: 28px;
+    }
+
+    .about-background {
+        background-size: auto 50%;
+    }
+
+    .about-footer {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .about-content h1 {
+        font-size: 40px;
+    }
+
+    .floating-badge {
+        padding: 9px 12px;
+        font-size: 10px;
+        gap: 6px;
+    }
+
+    .floating-badge svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .badge-learning {
+        left: 0;
+    }
+
+    .badge-sharing {
+        bottom: 8%;
+    }
+
+    .pillar-card h2 {
+        font-size: 23px;
+    }
+
+    .about-footer p {
+        font-size: 10px;
+    }
+}
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .about-content,
+    .about-visual,
+    .about-image,
+    .floating-badge,
+    .pillar-card {
+        animation: none !important;
+    }
+
+    .pillar-card:hover {
+        transform: none;
+    }
+}

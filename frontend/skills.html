@@ -1,0 +1,1126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Skills | Uprevix</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="css/skills.css">
+    <link rel="stylesheet" href="css/tooltips.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    
+    <script src="https://unpkg.com/lucide@latest"
+            defer></script>
+
+</head>
+
+<body class="dashboard-body skills-body">
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="dashboard-sidebar"
+               id="dashboardSidebar">
+
+            <div class="sidebar-header">
+
+                <a href="index.html" class="brand">
+
+                    <img src="assets/logo/uprevix-logo.png"
+                         alt="Uprevix">
+
+                </a>
+
+                <button type="button"
+                        class="sidebar-close"
+                        id="sidebarClose"
+                        aria-label="Close sidebar">
+
+                    <i data-lucide="x"></i>
+
+                </button>
+
+            </div>
+
+            <nav class="sidebar-navigation"
+                 aria-label="Workspace navigation">
+
+                <p class="sidebar-label">WORKSPACE</p>
+
+                <a href="dashboard.html"
+                   class="sidebar-link">
+
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+
+                </a>
+
+                <a href="profile.html"
+                   class="sidebar-link">
+
+                    <i data-lucide="user-round"></i>
+                    <span>My Profile</span>
+
+                </a>
+
+                <a href="skills.html"
+                   class="sidebar-link active"
+                   aria-current="page">
+
+                    <i data-lucide="book-open"></i>
+                    <span>My Skills</span>
+
+                </a>
+
+                <a href="explore.html"
+                   class="sidebar-link">
+
+                    <i data-lucide="compass"></i>
+                    <span>Explore Skills</span>
+
+                </a>
+
+                <button type="button"
+                        class="sidebar-link"
+                        data-upcoming="Skill Matches">
+
+                    <i data-lucide="repeat"></i>
+                    <span>Skill Matches</span>
+
+                </button>
+
+                <a
+                        class="sidebar-link" href="sessions.html">
+
+                    <i data-lucide="calendar-days"></i>
+                    <span>Sessions</span>
+
+                </a>
+
+                <a
+                        class="sidebar-link" href="messages.html">
+
+                    <i data-lucide="message-square"></i>
+                    <span>Messages</span>
+
+                </a>
+
+                <a
+                        class="sidebar-link" href="notifications.html">
+
+                    <i data-lucide="bell"></i>
+                    <span>Notifications</span>
+
+                </a>
+
+                <div class="sidebar-divider"></div>
+
+                <p class="sidebar-label">ACCOUNT</p>
+
+                <a
+                        class="sidebar-link" href="settings.html">
+
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+
+                </a>
+
+                <a href="contact.html"
+                   class="sidebar-link">
+
+                    <i data-lucide="circle-help"></i>
+                    <span>Help & Support</span>
+
+                </a>
+
+                <button type="button"
+                        class="sidebar-link logout-link"
+                        id="logoutButton">
+
+                    <i data-lucide="log-out"></i>
+                    <span>Log Out</span>
+
+                </button>
+
+            </nav>
+
+            <!-- SIDEBAR USER -->
+
+            <div class="sidebar-user">
+
+                <div class="user-avatar"
+                     id="sidebarAvatar">
+
+                    DU
+
+                </div>
+
+                <div class="sidebar-user-info">
+
+                    <h4 id="sidebarUserName">
+                        Loading...
+                    </h4>
+
+                    <p>Uprevix Member</p>
+
+                </div>
+
+                <a href="profile.html"
+                   class="user-options"
+                   aria-label="Open profile">
+
+                    <i data-lucide="ellipsis-vertical"></i>
+
+                </a>
+
+            </div>
+
+        </aside>
+
+        <div class="sidebar-overlay"
+             id="sidebarOverlay"
+             hidden></div>
+
+
+        <!-- MAIN WORKSPACE -->
+
+        <main class="dashboard-main">
+
+            <!-- HEADER -->
+
+            <header class="dashboard-header">
+
+                <div class="dashboard-header-left">
+
+                    <button type="button"
+                            class="dashboard-menu-toggle"
+                            id="dashboardMenuToggle"
+                            aria-label="Open sidebar"
+                            aria-expanded="false"
+                            aria-controls="dashboardSidebar">
+
+                        <i data-lucide="menu"></i>
+
+                    </button>
+
+                    <div>
+
+                        <h2>My Skills</h2>
+
+                        <p>Manage your learning journey</p>
+
+                    </div>
+
+                </div>
+
+                <div class="dashboard-header-actions">
+
+                    <a href="explore.html?focus=search"
+                       class="dashboard-search tooltip"
+                       data-tooltip="Explore available skills">
+
+                        <i data-lucide="search"></i>
+
+                        <span>Explore skills...</span>
+
+                        <kbd id="dashboardShortcut">
+                            Ctrl K
+                        </kbd>
+
+                    </a>
+
+                    <button type="button"
+                            class="header-icon-btn tooltip"
+                            id="notificationButton"
+                            data-tooltip="Notifications"
+                            aria-label="Notifications"
+                            aria-expanded="false"
+                            aria-controls="notificationPanel">
+
+                        <i data-lucide="bell"></i>
+
+                    </button>
+
+                    <button type="button"
+                            class="header-avatar tooltip"
+                            id="profileButton"
+                            data-tooltip="Your profile"
+                            aria-label="Profile menu"
+                            aria-expanded="false"
+                            aria-controls="profilePanel">
+
+                        <span id="headerAvatar">DU</span>
+
+                    </button>
+
+                </div>
+
+
+                <!-- NOTIFICATION DROPDOWN -->
+
+                <div class="dashboard-dropdown"
+                     id="notificationPanel"
+                     hidden>
+
+                    <div class="dropdown-heading">
+
+                        <h3>Notifications</h3>
+
+                    </div>
+
+                    <div class="dropdown-empty">
+
+                        <i data-lucide="bell-off"></i>
+
+                        <p>No new notifications</p>
+
+                        <span>You're all caught up.</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PROFILE DROPDOWN -->
+
+                <div class="dashboard-dropdown profile-dropdown"
+                     id="profilePanel"
+                     hidden>
+
+                    <div class="dropdown-heading">
+
+                        <h3 id="dropdownUserName">
+                            Loading...
+                        </h3>
+
+                        <p>Loading account...</p>
+
+                    </div>
+
+                    <a href="profile.html">
+
+                        <i data-lucide="user-round"></i>
+                        My Profile
+
+                    </a>
+
+                    <a href="dashboard.html">
+
+                        <i data-lucide="layout-dashboard"></i>
+                        Dashboard
+
+                    </a>
+
+                    <a href="settings.html">
+
+                        <i data-lucide="settings"></i>
+                        Settings
+
+                    </a>
+
+                    <button type="button"
+                            id="profileLogout">
+
+                        <i data-lucide="log-out"></i>
+                        Log Out
+
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- SKILLS CONTENT -->
+
+            <div class="dashboard-content skills-content">
+
+                <div class="dashboard-demo-notice">
+
+                    <i data-lucide="info"></i>
+
+                    <p>
+                        Connecting to your skills...
+                    </p>
+
+                </div>
+
+
+                <!-- HERO BANNER -->
+
+                <section class="skills-banner">
+
+                    <div class="skills-banner-content">
+
+                        <div class="skills-banner-badge">
+
+                            <i data-lucide="sparkles"></i>
+
+                            Your Personal Skillset
+
+                        </div>
+
+                        <h1>
+                            Build Your <span>Skillset.</span>
+                        </h1>
+
+                        <p>
+
+                            Learn something new, share what
+                            you know and build meaningful
+                            learning experiences.
+
+                        </p>
+
+                        <div class="skills-banner-actions">
+
+                            <button type="button"
+                                    class="btn btn-primary"
+                                    data-open-skill>
+
+                                <i data-lucide="plus"></i>
+
+                                Add Skill
+
+                            </button>
+
+                            <a href="explore.html"
+                               class="btn btn-outline">
+
+                                Explore Skills
+
+                                <i data-lucide="arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CSS BASED GRAPHICS -->
+
+                    <div class="skills-banner-visual"
+                         aria-hidden="true">
+
+                        <div class="skills-orbit orbit-one"></div>
+
+                        <div class="skills-orbit orbit-two"></div>
+
+                        <div class="skills-orbit orbit-three"></div>
+
+                        <div class="skills-main-icon">
+
+                            <i data-lucide="layers"></i>
+
+                        </div>
+
+                        <div class="skills-floating-icon skill-float-one">
+
+                            <i data-lucide="code-2"></i>
+
+                        </div>
+
+                        <div class="skills-floating-icon skill-float-two">
+
+                            <i data-lucide="book-open"></i>
+
+                        </div>
+
+                        <div class="skills-floating-icon skill-float-three">
+
+                            <i data-lucide="graduation-cap"></i>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- SKILL STATISTICS -->
+
+                <section class="skills-statistics"
+                         aria-label="Skill statistics">
+
+                    <article class="stat-card">
+
+                        <div class="stat-card-top">
+
+                            <div class="stat-icon">
+
+                                <i data-lucide="layers"></i>
+
+                            </div>
+
+                        </div>
+
+                        <h2 id="totalSkillsCount">0</h2>
+
+                        <p>Total Skills</p>
+
+                        <span>All your added skills</span>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-card-top">
+
+                            <div class="stat-icon">
+
+                                <i data-lucide="book-open"></i>
+
+                            </div>
+
+                        </div>
+
+                        <h2 id="learningSkillsCount">0</h2>
+
+                        <p>Learning Skills</p>
+
+                        <span>Skills you want to learn</span>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-card-top">
+
+                            <div class="stat-icon">
+
+                                <i data-lucide="graduation-cap"></i>
+
+                            </div>
+
+                        </div>
+
+                        <h2 id="teachingSkillsCount">0</h2>
+
+                        <p>Teaching Skills</p>
+
+                        <span>Skills you can share</span>
+
+                    </article>
+
+                </section>
+
+
+                <!-- SKILL MANAGEMENT -->
+
+                <section class="skills-management">
+
+                    <div class="skills-section-heading">
+
+                        <div>
+
+                            <h2>Manage Your Skills</h2>
+
+                            <p>
+                                Organize your learning
+                                and teaching skills.
+                            </p>
+
+                        </div>
+
+                        <button type="button"
+                                class="btn btn-primary"
+                                data-open-skill>
+
+                            <i data-lucide="plus"></i>
+
+                            Add New Skill
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- SEARCH AND FILTERS -->
+
+                    <div class="skills-toolbar">
+
+                        <div class="my-skills-search">
+
+                            <i data-lucide="search"></i>
+
+                            <input type="search"
+                                   id="mySkillsSearch"
+                                   data-skill-search
+                                   aria-label="Search your skills"
+                                   placeholder="Search your skills..."
+                                   autocomplete="off">
+
+                            <button type="button"
+                                    id="clearSkillsSearch"
+                                    aria-label="Clear search"
+                                    hidden>
+
+                                <i data-lucide="x"></i>
+
+                            </button>
+
+                        </div>
+
+                        <div class="skills-filter-group">
+
+                            <select id="skillsLevelFilter"
+                                    aria-label="Filter by skill level">
+
+                                <option value="all">
+                                    All Levels
+                                </option>
+
+                                <option value="Beginner">
+                                    Beginner
+                                </option>
+
+                                <option value="Intermediate">
+                                    Intermediate
+                                </option>
+
+                                <option value="Advanced">
+                                    Advanced
+                                </option>
+
+                            </select>
+
+                            <select id="skillsSort"
+                                    aria-label="Sort skills">
+
+                                <option value="default">
+                                    Default Order
+                                </option>
+
+                                <option value="az">
+                                    Name: A-Z
+                                </option>
+
+                                <option value="za">
+                                    Name: Z-A
+                                </option>
+
+                                <option value="level">
+                                    Skill Level
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CATEGORY FILTERS -->
+
+                    <div class="skills-tabs"
+                         role="group"
+                         aria-label="Filter skill category">
+
+                        <button type="button"
+                                class="skills-tab active"
+                                data-skill-filter="all"
+                                aria-pressed="true">
+
+                            <i data-lucide="layers"></i>
+
+                            All Skills
+
+                            <span id="allTabCount">0</span>
+
+                        </button>
+
+                        <button type="button"
+                                class="skills-tab"
+                                data-skill-filter="learning"
+                                aria-pressed="false">
+
+                            <i data-lucide="book-open"></i>
+
+                            Learning
+
+                            <span id="learningTabCount">0</span>
+
+                        </button>
+
+                        <button type="button"
+                                class="skills-tab"
+                                data-skill-filter="teaching"
+                                aria-pressed="false">
+
+                            <i data-lucide="graduation-cap"></i>
+
+                            Teaching
+
+                            <span id="teachingTabCount">0</span>
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- RESULTS COUNT -->
+
+                    <div class="skills-results">
+
+                        <p id="skillsResultsCount"
+                           role="status"
+                           aria-live="polite">
+
+                            Showing 0 skills
+
+                        </p>
+
+                        <button type="button"
+                                class="reset-skills-filters"
+                                id="resetSkillsFilters">
+
+                            <i data-lucide="rotate-ccw"></i>
+
+                            Reset Filters
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- DYNAMIC SKILL CARDS -->
+
+                    <div class="my-skills-grid"
+                         id="mySkillsGrid">
+
+                        <!-- Skill cards rendered by JS -->
+
+                    </div>
+
+
+                    <!-- EMPTY STATE -->
+
+                    <div class="my-skills-empty"
+                         id="mySkillsEmpty">
+
+                        <div class="my-skills-empty-icon">
+
+                            <i data-lucide="book-open"></i>
+
+                        </div>
+
+                        <h3 id="skillsEmptyTitle">
+                            Start Building Your Skillset
+                        </h3>
+
+                        <p id="skillsEmptyMessage">
+
+                            Add your first learning or
+                            teaching skill to get started.
+
+                        </p>
+
+                        <button type="button"
+                                class="btn btn-primary"
+                                id="skillsEmptyAction"
+                                data-open-skill>
+
+                            <i data-lucide="plus"></i>
+
+                            Add Your First Skill
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- EXPLORE CTA -->
+
+                <section class="skills-explore-cta">
+
+                    <div class="skills-cta-icon">
+
+                        <i data-lucide="compass"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>Discover Something New</h3>
+
+                        <p>
+
+                            Explore different skills and
+                            find your next learning interest.
+
+                        </p>
+
+                    </div>
+
+                    <a href="explore.html"
+                       class="btn btn-outline">
+
+                        Explore Skills
+
+                        <i data-lucide="arrow-right"></i>
+
+                    </a>
+
+                </section>
+
+
+                <!-- FOOTER -->
+
+                <footer class="dashboard-footer">
+
+                    <span>Uprevix</span>
+
+                    <p>Learn. Exchange. Elevate.</p>
+
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- ADD / EDIT SKILL MODAL -->
+
+    <dialog class="profile-modal skills-modal"
+            id="manageSkillModal"
+            aria-labelledby="manageSkillTitle">
+
+        <div class="profile-modal-content">
+
+            <div class="profile-modal-heading">
+
+                <div>
+
+                    <h2 id="manageSkillTitle">
+                        Add New Skill
+                    </h2>
+
+                    <p>
+                        Manage your personal skillset.
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        class="profile-icon-button"
+                        id="closeManageSkill"
+                        aria-label="Close skill editor">
+
+                    <i data-lucide="x"></i>
+
+                </button>
+
+            </div>
+
+
+            <form id="manageSkillForm"
+                  method="dialog">
+
+                <fieldset id="manageSkillFields"
+                          disabled>
+
+                    <!-- SKILL NAME -->
+
+                    <div class="profile-form-group">
+
+                        <label for="manageSkillName">
+                            Skill Name
+                        </label>
+
+                        <select id="manageSkillName" required></select>
+
+                    </div>
+
+
+                    <!-- SKILL TYPE -->
+
+                    <div class="profile-form-group">
+
+                        <label for="manageSkillType">
+                            Skill Type
+                        </label>
+
+                        <select id="manageSkillType"
+                                required>
+
+                            <option value="learning">
+                                I Want to Learn
+                            </option>
+
+                            <option value="teaching">
+                                I Can Teach
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- PROFICIENCY LEVEL -->
+
+                    <div class="profile-form-group">
+
+                        <label for="manageSkillLevel">
+                            Current Skill Level
+                        </label>
+
+                        <select id="manageSkillLevel"
+                                required>
+
+                            <option value="Beginner">
+                                Beginner
+                            </option>
+
+                            <option value="Intermediate">
+                                Intermediate
+                            </option>
+
+                            <option value="Advanced">
+                                Advanced
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- ERROR MESSAGE -->
+
+                    <p class="skill-form-error"
+                       id="skillFormError"
+                       role="alert"
+                       hidden></p>
+
+
+                    <!-- ACTION BUTTONS -->
+
+                    <div class="profile-modal-actions">
+
+                        <button type="button"
+                                class="btn btn-outline"
+                                id="cancelManageSkill">
+
+                            Cancel
+
+                        </button>
+
+                        <button type="submit"
+                                class="btn btn-primary"
+                                id="saveManageSkill">
+
+                            <i data-lucide="save"></i>
+
+                            <span id="saveSkillLabel">
+                                Add Skill
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                </fieldset>
+
+            </form>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- DELETE CONFIRMATION -->
+
+    <dialog class="dashboard-modal"
+            id="deleteSkillModal"
+            aria-labelledby="deleteSkillTitle">
+
+        <div class="dashboard-modal-content">
+
+            <div class="dashboard-modal-icon delete-skill-icon">
+
+                <i data-lucide="trash-2"></i>
+
+            </div>
+
+            <h2 id="deleteSkillTitle">
+                Remove Skill?
+            </h2>
+
+            <p id="deleteSkillMessage">
+
+                Are you sure you want to remove
+                this skill from your profile?
+
+            </p>
+
+            <div class="dashboard-modal-actions">
+
+                <button type="button"
+                        class="btn btn-outline"
+                        id="cancelDeleteSkill">
+
+                    Cancel
+
+                </button>
+
+                <button type="button"
+                        class="btn delete-skill-confirm"
+                        id="confirmDeleteSkill">
+
+                    Remove Skill
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- UPCOMING FEATURE MODAL -->
+
+    <dialog class="dashboard-modal"
+            id="upcomingModal"
+            aria-labelledby="upcomingTitle">
+
+        <div class="dashboard-modal-content">
+
+            <button type="button"
+                    class="dashboard-modal-close"
+                    id="closeUpcomingModal"
+                    aria-label="Close dialog">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+            <div class="dashboard-modal-icon">
+
+                <i data-lucide="construction"></i>
+
+            </div>
+
+            <h2 id="upcomingTitle">
+                Coming Soon
+            </h2>
+
+            <p id="upcomingMessage">
+
+                This feature is under development.
+
+            </p>
+
+            <button type="button"
+                    class="btn btn-primary"
+                    id="upcomingOkay">
+
+                Okay
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- LOGOUT MODAL -->
+
+    <dialog class="dashboard-modal"
+            id="logoutModal"
+            aria-labelledby="logoutTitle">
+
+        <div class="dashboard-modal-content">
+
+            <div class="dashboard-modal-icon">
+
+                <i data-lucide="log-out"></i>
+
+            </div>
+
+            <h2 id="logoutTitle">
+                Leave Workspace?
+            </h2>
+
+            <p>
+
+                Return to the login page?
+                Your locally saved demo skills
+                will remain in this browser.
+
+            </p>
+
+            <div class="dashboard-modal-actions">
+
+                <button type="button"
+                        class="btn btn-outline"
+                        id="cancelLogout">
+
+                    Cancel
+
+                </button>
+
+                <a href="login.html"
+                   class="btn btn-primary">
+
+                    Continue
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- TOAST NOTIFICATION -->
+
+    <div class="profile-toast"
+         id="skillsToast"
+         role="status"
+         aria-live="polite"
+         hidden>
+
+        <i data-lucide="check-circle"></i>
+
+        <span id="skillsToastMessage">
+            Skill updated successfully.
+        </span>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/app.js" defer></script>
+
+    <script src="js/shortcuts.js" defer></script>
+
+    
+
+    
+
+    <script src="js/live-api.js" defer></script>
+<script src="js/skills.js" defer></script>
+
+</body>
+
+</html>

@@ -1,0 +1,1557 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Settings | Uprevix</title>
+
+    <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="css/settings.css">
+    <link rel="stylesheet" href="css/tooltips.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    
+    <script src="https://unpkg.com/lucide@latest"
+        defer></script>
+
+</head>
+
+<body class="dashboard-body settings-body">
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="dashboard-sidebar"
+            id="dashboardSidebar">
+
+            <div class="sidebar-header">
+
+                <a href="index.html" class="brand">
+
+                    <img src="assets/logo/uprevix-logo.png"
+                        alt="Uprevix">
+
+                </a>
+
+                <button class="sidebar-close"
+                    id="sidebarClose"
+                    aria-label="Close sidebar">
+
+                    <i data-lucide="x"></i>
+
+                </button>
+
+            </div>
+
+            <nav class="sidebar-navigation">
+
+                <p class="sidebar-label">WORKSPACE</p>
+
+                <a href="dashboard.html"
+                    class="sidebar-link">
+
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+
+                </a>
+
+                <a href="profile.html"
+                    class="sidebar-link">
+
+                    <i data-lucide="user-round"></i>
+                    <span>My Profile</span>
+
+                </a>
+
+                <a href="skills.html"
+                    class="sidebar-link">
+
+                    <i data-lucide="layers"></i>
+                    <span>My Skills</span>
+
+                </a>
+
+                <a href="explore.html"
+                    class="sidebar-link">
+
+                    <i data-lucide="compass"></i>
+                    <span>Explore Skills</span>
+
+                </a>
+
+                <a href="matches.html"
+                    class="sidebar-link">
+
+                    <i data-lucide="repeat"></i>
+                    <span>Skill Matches</span>
+
+                </a>
+
+                <a href="sessions.html"
+                    class="sidebar-link">
+
+                    <i data-lucide="calendar-days"></i>
+                    <span>Sessions</span>
+
+                </a>
+
+                <a href="messages.html"
+                    class="sidebar-link">
+
+                    <i data-lucide="message-circle"></i>
+                    <span>Messages</span>
+
+                </a>
+
+                <a href="notifications.html"
+                    class="sidebar-link">
+
+                    <i data-lucide="bell"></i>
+                    <span>Notifications</span>
+
+                </a>
+
+                <div class="sidebar-divider"></div>
+
+                <p class="sidebar-label">ACCOUNT</p>
+
+                <a href="settings.html"
+                    class="sidebar-link active"
+                    aria-current="page">
+
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+
+                </a>
+
+                <a href="contact.html"
+                    class="sidebar-link">
+
+                    <i data-lucide="headphones"></i>
+                    <span>Help & Support</span>
+
+                </a>
+
+                <button class="sidebar-link logout-link"
+                    id="logoutButton">
+
+                    <i data-lucide="log-out"></i>
+                    <span>Log Out</span>
+
+                </button>
+
+            </nav>
+
+            <div class="sidebar-user">
+
+                <div class="user-avatar"
+                    id="sidebarAvatar">DU</div>
+
+                <div class="sidebar-user-info">
+
+                    <h4 id="sidebarUserName">
+                        Demo User
+                    </h4>
+
+                    <p>Uprevix Member</p>
+
+                </div>
+
+                <a href="profile.html"
+                    class="user-options"
+                    aria-label="My profile">
+
+                    <i data-lucide="ellipsis-vertical"></i>
+
+                </a>
+
+            </div>
+
+        </aside>
+
+        <div class="sidebar-overlay"
+            id="sidebarOverlay"
+            hidden>
+        </div>
+
+
+        <!-- MAIN WORKSPACE -->
+
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+
+                <div class="dashboard-header-left">
+
+                    <button class="dashboard-menu-toggle"
+                        id="dashboardMenuToggle"
+                        aria-label="Open sidebar"
+                        aria-expanded="false"
+                        aria-controls="dashboardSidebar">
+
+                        <i data-lucide="menu"></i>
+
+                    </button>
+
+                    <div>
+
+                        <h2>Settings</h2>
+
+                        <p>Manage your workspace preferences</p>
+
+                    </div>
+
+                </div>
+
+                <div class="dashboard-header-actions">
+
+                    <a href="explore.html?focus=search"
+                        class="dashboard-search tooltip"
+                        data-tooltip="Search skills">
+
+                        <i data-lucide="search"></i>
+
+                        <span>Search skills...</span>
+
+                        <kbd id="dashboardShortcut">
+                            Ctrl K
+                        </kbd>
+
+                    </a>
+
+                    <button class="header-icon-btn tooltip"
+                        id="notificationButton"
+                        data-tooltip="Notifications"
+                        aria-label="Notifications"
+                        aria-expanded="false"
+                        aria-controls="notificationPanel">
+
+                        <i data-lucide="bell"></i>
+
+                    </button>
+
+                    <button class="header-avatar tooltip"
+                        id="profileButton"
+                        data-tooltip="Your profile"
+                        aria-label="Profile menu"
+                        aria-expanded="false"
+                        aria-controls="profilePanel">
+
+                        <span id="headerAvatar">DU</span>
+
+                    </button>
+
+                </div>
+
+
+                <!-- NOTIFICATION DROPDOWN -->
+
+                <div class="dashboard-dropdown"
+                    id="notificationPanel"
+                    hidden>
+
+                    <div class="dropdown-heading">
+
+                        <h3>Notifications</h3>
+
+                        <p>View your workspace activity</p>
+
+                    </div>
+
+                    <a href="notifications.html">
+
+                        <i data-lucide="bell"></i>
+
+                        Open Notification Center
+
+                    </a>
+
+                </div>
+
+
+                <!-- PROFILE DROPDOWN -->
+
+                <div class="dashboard-dropdown profile-dropdown"
+                    id="profilePanel"
+                    hidden>
+
+                    <div class="dropdown-heading">
+
+                        <h3 id="dropdownUserName">
+                            Demo User
+                        </h3>
+
+                        <p>Preview account</p>
+
+                    </div>
+
+                    <a href="profile.html">
+
+                        <i data-lucide="user-round"></i>
+
+                        My Profile
+
+                    </a>
+
+                    <a href="dashboard.html">
+
+                        <i data-lucide="layout-dashboard"></i>
+
+                        Dashboard
+
+                    </a>
+
+                    <a href="settings.html">
+
+                        <i data-lucide="settings"></i>
+
+                        Settings
+
+                    </a>
+
+                    <button id="profileLogout">
+
+                        <i data-lucide="log-out"></i>
+
+                        Log Out
+
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- PAGE CONTENT -->
+
+            <div class="dashboard-content settings-content">
+
+                <div class="dashboard-demo-notice">
+
+                    <i data-lucide="info"></i>
+
+                    <p>
+                        You are using a local demo workspace.
+                        Preferences are stored in this browser.
+                        Account security and server-side controls
+                        require backend integration.
+                    </p>
+
+                </div>
+
+
+                <!-- SETTINGS BANNER -->
+
+                <section class="settings-banner">
+
+                    <div class="settings-banner-content">
+
+                        <div class="settings-banner-badge">
+
+                            <i data-lucide="sliders-horizontal"></i>
+
+                            Your Personal Workspace
+
+                        </div>
+
+                        <h1>
+                            Your Workspace.
+                            <span>Your Preferences.</span>
+                        </h1>
+
+                        <p>
+                            Personalize your learning experience,
+                            manage your preferences and stay in
+                            control of your workspace data.
+                        </p>
+
+                        <a href="profile.html"
+                            class="btn btn-primary">
+
+                            <i data-lucide="user-round"></i>
+
+                            Manage Profile
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- CSS VISUAL -->
+
+                    <div class="settings-banner-visual"
+                        aria-hidden="true">
+
+                        <div class="settings-orbit orbit-one">
+                        </div>
+
+                        <div class="settings-orbit orbit-two">
+                        </div>
+
+                        <div class="settings-orbit orbit-three">
+                        </div>
+
+                        <div class="settings-visual-center">
+
+                            <i data-lucide="settings"></i>
+
+                        </div>
+
+                        <div class="settings-visual-card visual-shield">
+
+                            <i data-lucide="shield-check"></i>
+
+                        </div>
+
+                        <div class="settings-visual-card visual-user">
+
+                            <i data-lucide="user-round"></i>
+
+                        </div>
+
+                        <div class="settings-visual-card visual-bell">
+
+                            <i data-lucide="bell"></i>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- SETTINGS LAYOUT -->
+
+                <div class="settings-layout">
+
+
+                    <!-- SETTINGS NAVIGATION -->
+
+                    <nav class="settings-navigation"
+                        aria-label="Settings sections">
+
+                        <h3>Preferences</h3>
+
+                        <a href="#accountSettings"
+                            class="settings-nav-link active">
+
+                            <i data-lucide="user-round"></i>
+
+                            <span>Account</span>
+
+                            <i data-lucide="chevron-right"></i>
+
+                        </a>
+
+                        <a href="#notificationSettings"
+                            class="settings-nav-link">
+
+                            <i data-lucide="bell"></i>
+
+                            <span>Notifications</span>
+
+                            <i data-lucide="chevron-right"></i>
+
+                        </a>
+
+                        <a href="#privacySettings"
+                            class="settings-nav-link">
+
+                            <i data-lucide="shield-check"></i>
+
+                            <span>Privacy & Safety</span>
+
+                            <i data-lucide="chevron-right"></i>
+
+                        </a>
+
+                        <a href="#appearanceSettings"
+                            class="settings-nav-link">
+
+                            <i data-lucide="palette"></i>
+
+                            <span>Appearance</span>
+
+                            <i data-lucide="chevron-right"></i>
+
+                        </a>
+
+                        <a href="#dataSettings"
+                            class="settings-nav-link">
+
+                            <i data-lucide="database"></i>
+
+                            <span>Data Management</span>
+
+                            <i data-lucide="chevron-right"></i>
+
+                        </a>
+
+                        <a href="#supportSettings"
+                            class="settings-nav-link">
+
+                            <i data-lucide="headphones"></i>
+
+                            <span>Help & Support</span>
+
+                            <i data-lucide="chevron-right"></i>
+
+                        </a>
+
+                    </nav>
+
+
+                    <!-- SETTINGS PANELS -->
+
+                    <div class="settings-panels">
+
+
+                        <!-- ACCOUNT SETTINGS -->
+
+                        <section class="settings-panel"
+                            id="accountSettings">
+
+                            <div class="settings-panel-heading">
+
+                                <div class="settings-panel-icon">
+
+                                    <i data-lucide="user-round"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <h2>Account Preferences</h2>
+
+                                    <p>
+                                        Manage your personal information.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <div class="settings-account-card">
+
+                                <div class="settings-account-avatar"
+                                    id="settingsAvatar">
+
+                                    DU
+
+                                </div>
+
+                                <div class="settings-account-info">
+
+                                    <h3 id="settingsUserName">
+                                        Demo User
+                                    </h3>
+
+                                    <p>Uprevix Member</p>
+
+                                    <span class="settings-account-badge">
+
+                                        Signed-in Account
+
+                                    </span>
+
+                                </div>
+
+                                <a href="profile.html"
+                                    class="btn btn-outline">
+
+                                    <i data-lucide="pencil"></i>
+
+                                    Edit Profile
+
+                                </a>
+
+                            </div>
+
+                            <div class="settings-row">
+
+                                <div class="settings-row-info">
+
+                                    <h3>Learning Goal</h3>
+
+                                    <p>
+                                        Your current learning objective.
+                                    </p>
+
+                                </div>
+
+                                <span class="settings-value"
+                                    id="settingsLearningGoal">
+
+                                    Not selected
+
+                                </span>
+
+                            </div>
+
+                            <div class="settings-row">
+
+                                <div class="settings-row-info">
+
+                                    <h3>Account Security</h3>
+
+                                    <p>
+                                        Password management and account
+                                        authentication require a backend.
+                                    </p>
+
+                                </div>
+
+                                <button class="btn btn-outline"
+                                    disabled>
+
+                                    <i data-lucide="lock"></i>
+
+                                    Coming Soon
+
+                                </button>
+
+                            </div>
+
+                        </section>
+
+
+                        <!-- NOTIFICATION SETTINGS -->
+
+                        <section class="settings-panel"
+                            id="notificationSettings">
+
+                            <div class="settings-panel-heading">
+
+                                <div class="settings-panel-icon">
+
+                                    <i data-lucide="bell-ring"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <h2>Notification Preferences</h2>
+
+                                    <p>
+                                        Choose which local updates you receive.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <div class="settings-row">
+
+                                <div class="settings-row-info">
+
+                                    <h3>Skill Exchange Updates</h3>
+
+                                    <p>
+                                        Updates about your saved exchange requests.
+                                    </p>
+
+                                </div>
+
+                                <label class="settings-switch">
+
+                                    <input type="checkbox"
+                                        id="exchangeNotifications"
+                                        aria-label="Skill exchange updates"
+                                        checked disabled>
+
+                                    <span class="switch-slider"></span>
+
+                                </label>
+
+                            </div>
+
+                            <div class="settings-row">
+
+                                <div class="settings-row-info">
+
+                                    <h3>Session Updates</h3>
+
+                                    <p>
+                                        Session bookings, completions
+                                        and cancellations.
+                                    </p>
+
+                                </div>
+
+                                <label class="settings-switch">
+
+                                    <input type="checkbox"
+                                        id="sessionNotifications"
+                                        aria-label="Session updates"
+                                        checked disabled>
+
+                                    <span class="switch-slider"></span>
+
+                                </label>
+
+                            </div>
+
+                            <div class="settings-row">
+
+                                <div class="settings-row-info">
+
+                                    <h3>Session Reminders</h3>
+
+                                    <p>
+                                        Local reminders for upcoming sessions.
+                                    </p>
+
+                                </div>
+
+                                <label class="settings-switch">
+
+                                    <input type="checkbox"
+                                        id="sessionReminders"
+                                        aria-label="Session reminders"
+                                        checked disabled>
+
+                                    <span class="switch-slider"></span>
+
+                                </label>
+
+                            </div>
+
+                            <div class="settings-row">
+
+                                <div class="settings-row-info">
+
+                                    <h3>Message Notifications</h3>
+
+                                    <p>
+                                        Updates from local demo conversations.
+                                    </p>
+
+                                </div>
+
+                                <label class="settings-switch">
+
+                                    <input type="checkbox"
+                                        id="messageNotifications"
+                                        aria-label="Message notifications"
+                                        checked disabled>
+
+                                    <span class="switch-slider"></span>
+
+                                </label>
+
+                            </div>
+
+                            <div class="settings-row">
+
+                                <div class="settings-row-info">
+
+                                    <h3>System Updates</h3>
+
+                                    <p>
+                                        General workspace announcements.
+                                    </p>
+
+                                </div>
+
+                                <label class="settings-switch">
+
+                                    <input type="checkbox"
+                                        id="systemNotifications"
+                                        aria-label="System updates"
+                                        checked disabled>
+
+                                    <span class="switch-slider"></span>
+
+                                </label>
+
+                            </div>
+
+                            <div class="settings-panel-footer">
+
+                                <button class="btn btn-primary"
+                                    id="saveNotificationPreferences"
+                                    disabled>
+
+                                    <i data-lucide="save"></i>
+
+                                    Save Preferences
+
+                                </button>
+
+                            </div>
+
+                        </section>
+
+
+                        <!-- PRIVACY AND SAFETY -->
+
+                        <section class="settings-panel"
+                            id="privacySettings">
+
+                            <div class="settings-panel-heading">
+
+                                <div class="settings-panel-icon">
+
+                                    <i data-lucide="shield-check"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <h2>Privacy & Safety</h2>
+
+                                    <p>
+                                        Manage your local workspace privacy.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <div class="settings-row">
+
+                                <div class="settings-row-info">
+
+                                    <h3>Profile Visibility</h3>
+
+                                    <p>
+                                        Your demo profile is stored locally.
+                                        It is not published to other users.
+                                    </p>
+
+                                </div>
+
+                                <span class="settings-value">
+
+                                    <i data-lucide="lock"></i>
+
+                                    Local Only
+
+                                </span>
+
+                            </div>
+
+                            <div class="settings-row">
+
+                                <div class="settings-row-info">
+
+                                    <h3>Hidden Profiles</h3>
+
+                                    <p>
+                                        Manage fictional profiles you have
+                                        hidden from your skill matches.
+                                    </p>
+
+                                </div>
+
+                                <button class="btn btn-outline"
+                                    id="manageHiddenProfiles"
+                                    disabled>
+
+                                    Manage
+
+                                    <span id="hiddenProfilesCount">0</span>
+
+                                </button>
+
+                            </div>
+
+                            <div class="settings-row">
+
+                                <div class="settings-row-info">
+
+                                    <h3>Conversation Safety</h3>
+
+                                    <p>
+                                        Manage your local conversations
+                                        and available safety controls.
+                                    </p>
+
+                                </div>
+
+                                <a href="messages.html"
+                                    class="btn btn-outline">
+
+                                    Manage Chats
+
+                                </a>
+
+                            </div>
+
+                            <div class="settings-info-note">
+
+                                <i data-lucide="shield"></i>
+
+                                <p>
+                                    Avoid sharing passwords, addresses,
+                                    financial information or other private
+                                    details in your profile and messages.
+                                    Real reporting and moderation will
+                                    require backend services.
+                                </p>
+
+                            </div>
+
+                        </section>
+
+
+                        <!-- APPEARANCE -->
+
+                        <section class="settings-panel"
+                            id="appearanceSettings">
+
+                            <div class="settings-panel-heading">
+
+                                <div class="settings-panel-icon">
+
+                                    <i data-lucide="palette"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <h2>Appearance</h2>
+
+                                    <p>
+                                        Customize your workspace experience.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <div class="settings-theme-card">
+
+                                <div class="settings-theme-preview">
+
+                                    <div class="theme-preview-sidebar">
+                                    </div>
+
+                                    <div class="theme-preview-content">
+
+                                        <div class="theme-preview-header">
+                                        </div>
+
+                                        <div class="theme-preview-banner">
+                                        </div>
+
+                                        <div class="theme-preview-cards">
+
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="settings-theme-info">
+
+                                    <h3>Uprevix Dark</h3>
+
+                                    <p>
+                                        Signature grayish navy theme
+                                    </p>
+
+                                    <span class="settings-theme-active">
+
+                                        <i data-lucide="check-circle"></i>
+
+                                        Current Theme
+
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="settings-row">
+
+                                <div class="settings-row-info">
+
+                                    <h3>Reduce Motion</h3>
+
+                                    <p>
+                                        Minimize decorative animations
+                                        and transitions.
+                                    </p>
+
+                                </div>
+
+                                <label class="settings-switch">
+
+                                    <input type="checkbox"
+                                        id="reduceMotion"
+                                        aria-label="Reduce motion"
+                                        disabled>
+
+                                    <span class="switch-slider"></span>
+
+                                </label>
+
+                            </div>
+
+                            <div class="settings-panel-footer">
+
+                                <button class="btn btn-primary"
+                                    id="saveAppearancePreferences"
+                                    disabled>
+
+                                    <i data-lucide="save"></i>
+
+                                    Save Appearance
+
+                                </button>
+
+                            </div>
+
+                        </section>
+
+
+                        <!-- DATA MANAGEMENT -->
+
+                        <section class="settings-panel"
+                            id="dataSettings">
+
+                            <div class="settings-panel-heading">
+
+                                <div class="settings-panel-icon">
+
+                                    <i data-lucide="database"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <h2>Data Management</h2>
+
+                                    <p>
+                                        Manage information saved in this browser.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <div class="settings-storage-card">
+
+                                <div class="settings-storage-icon">
+
+                                    <i data-lucide="hard-drive"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <p>Estimated Uprevix Local Data</p>
+
+                                    <h3 id="localStorageSize">0 KB</h3>
+
+                                    <span id="localStorageItems">
+
+                                        0 stored records
+
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="settings-row">
+
+                                <div class="settings-row-info">
+
+                                    <h3>Export Demo Data</h3>
+
+                                    <p>
+                                        Download supported local workspace
+                                        records as a JSON file. Keep the
+                                        exported file private.
+                                    </p>
+
+                                </div>
+
+                                <button class="btn btn-outline"
+                                    id="exportDemoData"
+                                    disabled>
+
+                                    <i data-lucide="download"></i>
+
+                                    Export Data
+
+                                </button>
+
+                            </div>
+
+                            <div class="settings-danger-zone">
+
+                                <div class="settings-danger-heading">
+
+                                    <i data-lucide="alert-triangle"></i>
+
+                                    <h3>Danger Zone</h3>
+
+                                </div>
+
+                                <div class="settings-row">
+
+                                    <div class="settings-row-info">
+
+                                        <h3>Reset Demo Data</h3>
+
+                                        <p>
+                                            Permanently remove supported
+                                            Uprevix demo records from this
+                                            browser, including profile,
+                                            skills, sessions and preferences.
+                                        </p>
+
+                                    </div>
+
+                                    <button class="settings-danger-btn"
+                                        id="resetDemoData"
+                                        disabled>
+
+                                        <i data-lucide="trash-2"></i>
+
+                                        Reset Data
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </section>
+
+
+                        <!-- HELP AND SUPPORT -->
+
+                        <section class="settings-panel"
+                            id="supportSettings">
+
+                            <div class="settings-panel-heading">
+
+                                <div class="settings-panel-icon">
+
+                                    <i data-lucide="headphones"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <h2>Help & Support</h2>
+
+                                    <p>
+                                        Find information about Uprevix.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <a href="contact.html"
+                                class="settings-support-link">
+
+                                <i data-lucide="message-circle"></i>
+
+                                <div>
+
+                                    <h3>Contact Support</h3>
+
+                                    <p>
+                                        Questions, feedback and technical help.
+                                    </p>
+
+                                </div>
+
+                                <i data-lucide="chevron-right"></i>
+
+                            </a>
+
+                            <a href="about.html"
+                                class="settings-support-link">
+
+                                <i data-lucide="info"></i>
+
+                                <div>
+
+                                    <h3>About Uprevix</h3>
+
+                                    <p>
+                                        Discover our mission and vision.
+                                    </p>
+
+                                </div>
+
+                                <i data-lucide="chevron-right"></i>
+
+                            </a>
+
+                            <a href="services.html"
+                                class="settings-support-link">
+
+                                <i data-lucide="book-open"></i>
+
+                                <div>
+
+                                    <h3>Explore Our Services</h3>
+
+                                    <p>
+                                        Learn how the platform works.
+                                    </p>
+
+                                </div>
+
+                                <i data-lucide="chevron-right"></i>
+
+                            </a>
+
+                            <div class="settings-version">
+
+                                <span>Uprevix</span>
+
+                                <span>Frontend Preview v1.0</span>
+
+                            </div>
+
+                        </section>
+
+                    </div>
+
+                </div>
+
+                <footer class="dashboard-footer">
+
+                    <span>Learn. Exchange. Elevate.</span>
+
+                    <span>Uprevix</span>
+
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- HIDDEN PROFILES MODAL -->
+
+    <dialog class="profile-modal settings-hidden-modal"
+        id="hiddenProfilesModal"
+        aria-labelledby="hiddenProfilesTitle">
+
+        <div class="profile-modal-content">
+
+            <div class="profile-modal-heading">
+
+                <div>
+
+                    <h2 id="hiddenProfilesTitle">
+
+                        Hidden Profiles
+
+                    </h2>
+
+                    <p>
+                        Manage your hidden fictional skill partners.
+                    </p>
+
+                </div>
+
+                <button class="profile-icon-button"
+                    id="closeHiddenProfiles"
+                    aria-label="Close hidden profiles">
+
+                    <i data-lucide="x"></i>
+
+                </button>
+
+            </div>
+
+            <div class="settings-hidden-list"
+                id="settingsHiddenProfilesList">
+
+                <div class="settings-hidden-empty">
+
+                    <i data-lucide="shield-check"></i>
+
+                    <h3>No hidden profiles</h3>
+
+                    <p>
+                        Hidden demo profiles will appear here.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="profile-modal-actions">
+
+                <button class="btn btn-outline"
+                    id="closeHiddenProfilesBottom">
+
+                    Close
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- RESET DATA CONFIRMATION -->
+
+    <dialog class="profile-modal settings-reset-modal"
+        id="resetDataModal"
+        aria-labelledby="resetDataTitle">
+
+        <div class="profile-modal-content">
+
+            <div class="settings-reset-icon">
+
+                <i data-lucide="alert-triangle"></i>
+
+            </div>
+
+            <h2 id="resetDataTitle">
+
+                Reset Uprevix Demo Data?
+
+            </h2>
+
+            <p class="settings-reset-description">
+
+                This action cannot be undone.
+                Your supported local Uprevix demo data
+                will be permanently removed from this browser.
+                Export your data first if you want a copy.
+
+            </p>
+
+            <form id="resetDataForm"
+                method="dialog">
+
+                <fieldset id="resetDataFields" disabled>
+
+                    <div class="profile-form-group">
+
+                        <label for="resetConfirmation">
+
+                            Type RESET to confirm
+
+                        </label>
+
+                        <input type="text"
+                            id="resetConfirmation"
+                            placeholder="RESET"
+                            autocomplete="off"
+                            required>
+
+                    </div>
+
+                    <label class="settings-reset-checkbox">
+
+                        <input type="checkbox"
+                            id="resetAcknowledgement"
+                            required>
+
+                        <span>
+                            I understand that my local demo
+                            data will be removed.
+                        </span>
+
+                    </label>
+
+                    <p class="settings-form-error"
+                        id="resetDataError"
+                        role="alert"
+                        hidden>
+                    </p>
+
+                    <div class="profile-modal-actions">
+
+                        <button type="button"
+                            class="btn btn-outline"
+                            id="cancelResetData">
+
+                            Cancel
+
+                        </button>
+
+                        <button type="submit"
+                            class="settings-danger-btn"
+                            id="confirmResetData"
+                            disabled>
+
+                            <i data-lucide="trash-2"></i>
+
+                            Reset Permanently
+
+                        </button>
+
+                    </div>
+
+                </fieldset>
+
+            </form>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- UPCOMING FEATURE MODAL -->
+
+    <dialog class="dashboard-modal"
+        id="upcomingModal"
+        aria-labelledby="upcomingTitle">
+
+        <div class="dashboard-modal-content">
+
+            <button class="dashboard-modal-close"
+                id="closeUpcomingModal"
+                aria-label="Close dialog">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+            <div class="dashboard-modal-icon">
+
+                <i data-lucide="construction"></i>
+
+            </div>
+
+            <h2 id="upcomingTitle">
+
+                Coming Soon
+
+            </h2>
+
+            <p id="upcomingMessage">
+
+                This feature is under development.
+
+            </p>
+
+            <button class="btn btn-primary"
+                id="upcomingOkay">
+
+                Okay
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- LOGOUT MODAL -->
+
+    <dialog class="dashboard-modal"
+        id="logoutModal"
+        aria-labelledby="logoutTitle">
+
+        <div class="dashboard-modal-content">
+
+            <div class="dashboard-modal-icon">
+
+                <i data-lucide="log-out"></i>
+
+            </div>
+
+            <h2 id="logoutTitle">
+
+                Leave Dashboard?
+
+            </h2>
+
+            <p>
+                Return to the login page.
+                Your local demo data will remain
+                in this browser.
+            </p>
+
+            <div class="dashboard-modal-actions">
+
+                <button class="btn btn-outline"
+                    id="cancelLogout">
+
+                    Cancel
+
+                </button>
+
+                <a href="login.html"
+                    class="btn btn-primary">
+
+                    Continue
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- TOAST -->
+
+    <div class="profile-toast"
+        id="settingsToast"
+        role="status"
+        aria-live="polite"
+        hidden>
+
+        <i data-lucide="check-circle"></i>
+
+        <span id="settingsToastMessage">
+
+            Preferences saved.
+
+        </span>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/app.js" defer></script>
+
+    <script src="js/shortcuts.js" defer></script>
+
+    
+
+    
+
+    <script src="js/live-api.js" defer></script>
+<script src="js/workspace-final.js" defer></script>
+<script src="js/settings.js" defer></script>
+
+</body>
+
+</html>

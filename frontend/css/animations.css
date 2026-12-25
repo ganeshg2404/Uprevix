@@ -1,0 +1,332 @@
+
+/* ========================================
+   UPREVIX - 3D COSMIC ORBIT
+======================================== */
+
+.orbit-system {
+    position: relative;
+    width: 100%;
+    max-width: 680px;
+    aspect-ratio: 1.1;
+    perspective: 1000px;
+    isolation: isolate;
+    overflow: visible;
+    container-type: inline-size;
+}
+
+/* COSMIC BACKGROUND GLOW */
+
+.orbit-system::before {
+    content: "";
+    position: absolute;
+    inset: -8%;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(52, 89, 157, 0.20),
+        transparent 68%
+    );
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* STATIONARY GRADUATION IMAGE */
+
+.graduation-books {
+    width: 64%;
+    top: 54%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+
+    filter:
+        drop-shadow(0 25px 30px rgba(0, 0, 0, 0.5))
+        drop-shadow(0 0 22px rgba(52, 89, 157, 0.16));
+}
+
+/* ========================================
+   THREE COSMIC ORBIT RINGS
+======================================== */
+
+.orbit-ring,
+.orbit-ring::before,
+.orbit-ring::after {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.orbit-ring {
+    top: 50%;
+    left: 50%;
+    width: 94%;
+    height: 48%;
+    aspect-ratio: auto;
+
+    border: 1.5px dashed rgba(112, 145, 204, 0.45);
+
+    transform:
+        translate(-50%, -50%)
+        rotate(-28deg);
+
+    box-shadow:
+        0 0 20px rgba(52, 89, 157, 0.07);
+
+    z-index: 1;
+}
+
+.orbit-ring::before {
+    content: "";
+    inset: -22% 4%;
+
+    border: 1px dashed rgba(112, 145, 204, 0.28);
+
+    transform: rotate(53deg);
+}
+
+.orbit-ring::after {
+    content: "";
+    inset: 8% -2%;
+
+    border: 1px dotted rgba(112, 145, 204, 0.35);
+
+    transform: rotate(-20deg);
+}
+
+/* ========================================
+   ORBITING ICONS
+======================================== */
+
+.orbit-item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+
+    animation: none;
+    transform: none;
+
+    will-change: transform;
+}
+
+.orbit-item .skill-icon {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: clamp(52px, 19cqw, 122px);
+    aspect-ratio: 1;
+
+    transform: translate(-50%, -50%);
+    animation: none;
+
+    transition: filter 0.3s ease;
+}
+
+.skill-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+
+    filter: drop-shadow(
+        0 10px 14px rgba(0, 0, 0, 0.4)
+    );
+
+    transition: transform 0.3s ease;
+}
+
+.skill-icon:hover img {
+    transform: scale(1.12);
+
+    filter: drop-shadow(
+        0 0 18px rgba(96, 123, 184, 0.45)
+    );
+}
+
+.orbit-item:hover,
+.orbit-item:focus-within {
+    z-index: 30 !important;
+}
+
+/* ========================================
+   COSMIC PARTICLES
+======================================== */
+
+.cosmic-particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.cosmic-particle {
+    position: absolute;
+    width: var(--size);
+    height: var(--size);
+
+    border-radius: 50%;
+    background: #8BA4D5;
+
+    box-shadow: 0 0 8px #607BB8;
+
+    animation:
+        cosmicTwinkle var(--duration)
+        ease-in-out infinite alternate;
+
+    animation-delay: var(--delay);
+}
+
+@keyframes cosmicTwinkle {
+    from {
+        opacity: 0.08;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0.65;
+        transform: translateY(-8px);
+    }
+}
+
+/* ========================================
+   PAUSE BUTTON
+======================================== */
+
+.orbit-control {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(21, 28, 40, 0.85);
+    color: #B9C1CF;
+
+    border: 1px solid #303B4D;
+    border-radius: 12px;
+
+    cursor: pointer;
+    z-index: 40;
+}
+
+.orbit-control:hover {
+    background: #1B2C49;
+    border-color: #607BB8;
+}
+
+.orbit-control svg {
+    width: 17px;
+    height: 17px;
+}
+
+.orbit-control[hidden] {
+    display: none;
+}
+
+/* ========================================
+   PAGE ENTRANCE ANIMATION
+======================================== */
+
+.hero-content {
+    animation: heroEntrance 0.9s ease both;
+}
+
+.hero-visual {
+    animation: visualEntrance 1.3s ease both;
+}
+
+.stats-container {
+    animation: heroEntrance 1s ease 0.2s both;
+}
+
+@keyframes heroEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes visualEntrance {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+    .orbit-system {
+        max-width: 470px;
+        aspect-ratio: 1;
+    }
+
+    .orbit-item .skill-icon {
+        width: 19cqw;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cosmic-particle,
+    .hero-content,
+    .hero-visual,
+    .stats-container {
+        animation: none !important;
+    }
+}
+/* REFINED COSMIC ORBIT */
+
+.orbit-item .skill-icon {
+    width: clamp(42px, 14cqw, 96px);
+}
+
+.orbit-ring {
+    width: 86%;
+    height: 68%;
+
+    transform:
+        translate(-50%, -50%)
+        rotate(-28deg);
+
+    border: 1.5px dashed rgba(112, 145, 204, 0.55);
+}
+
+.orbit-ring::before {
+    inset: 12% -5%;
+    transform: rotate(55deg);
+    opacity: 0.65;
+}
+
+.orbit-ring::after {
+    inset: -8% 10%;
+    transform: rotate(-35deg);
+    opacity: 0.45;
+}
+
+.graduation-books {
+    width: 56%;
+}
+
+@media (max-width: 800px) {
+    .orbit-item .skill-icon {
+        width: 14cqw;
+    }
+}
+/* Hide animation pause/resume button */
+
+.orbit-control {
+    display: none !important;
+}

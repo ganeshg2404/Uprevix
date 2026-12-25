@@ -1,0 +1,1416 @@
+
+/* =========================================
+   UPREVIX — MOBILE RESPONSIVE DESIGN
+   Theme: Grayish Navy
+   Font: Poppins
+========================================= */
+
+@media screen and (max-width: 768px) {
+
+    /* 01. GLOBAL MOBILE THEME */
+
+    :root {
+        --mobile-bg: #0e131d;
+        --mobile-card: #192230;
+        --mobile-border: #2c3749;
+        --mobile-accent: #718bbd;
+        --mobile-text: #e2e6ee;
+        --mobile-muted: #a5afc0;
+        --mobile-radius: 16px;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    html {
+        width: 100%;
+        scroll-padding-top: 80px;
+    }
+
+    body {
+        width: 100%;
+        margin: 0;
+        background-color: var(--mobile-bg);
+        font-family: 'Poppins', sans-serif;
+        color: var(--mobile-text);
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+        font-family: inherit;
+    }
+
+    input,
+    select,
+    textarea {
+        max-width: 100%;
+        font-size: 16px;
+    }
+
+    button {
+        touch-action: manipulation;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 100%;
+        padding-inline: 20px;
+    }
+
+    [hidden] {
+        display: none !important;
+    }
+
+
+    /* 02. PUBLIC NAVBAR */
+
+    .header {
+        width: 100%;
+        min-height: 68px;
+        background: rgba(14, 19, 29, 0.96);
+        backdrop-filter: blur(18px);
+        border-bottom: 1px solid var(--mobile-border);
+    }
+
+    .navbar,
+    .nav-container {
+        min-height: 68px;
+        padding-inline: 18px;
+        gap: 12px;
+    }
+
+    .brand img {
+        width: 150px;
+        height: 44px;
+        object-fit: contain;
+        object-position: left center;
+    }
+
+    #menuToggle {
+        min-width: 44px;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .nav-links.show {
+        background: #151d2a;
+        border: 1px solid var(--mobile-border);
+        border-radius: 14px;
+        padding: 18px;
+        gap: 16px;
+        max-width: calc(100vw - 24px);
+    }
+
+    .nav-links a {
+        font-size: 14px;
+    }
+
+
+    /* 03. HOMEPAGE */
+
+    .hero {
+        min-height: auto;
+        padding: 40px 20px 28px;
+    }
+
+    .hero-container,
+    .hero-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+        width: 100%;
+        padding-inline: 0;
+    }
+
+    .hero-content {
+        width: 100%;
+        max-width: 100%;
+        text-align: left;
+    }
+
+    .hero-badge {
+        font-size: 11px;
+        padding: 8px 12px;
+        border-radius: 30px;
+        background: rgba(96, 123, 184, 0.10);
+        border: 1px solid rgba(113, 139, 189, 0.25);
+    }
+
+    .hero-content h1 {
+        font-size: clamp(32px, 8.5vw, 44px);
+        line-height: 1.17;
+        letter-spacing: -1.4px;
+        margin: 20px 0 16px;
+    }
+
+    .hero-content h1 span {
+        color: var(--mobile-accent);
+    }
+
+    .hero-content p {
+        font-size: 13px;
+        line-height: 1.85;
+        color: var(--mobile-muted);
+        max-width: 100%;
+    }
+
+    .hero-buttons,
+    .hero-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 24px;
+        width: 100%;
+    }
+
+    .hero-buttons a,
+    .hero-actions a {
+        min-height: 48px;
+        padding: 12px 10px;
+        font-size: 12px;
+        border-radius: 12px;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .hero-visual {
+        width: 100%;
+        max-width: 390px;
+        min-width: 0;
+        min-height: 0;
+        margin: 0 auto;
+    }
+
+    .orbit-system {
+        width: 100%;
+        max-width: 390px;
+        aspect-ratio: 1.1;
+        margin: auto;
+    }
+
+    .graduation-books {
+        width: 55%;
+    }
+
+    .skill-icon {
+        width: clamp(34px, 12vw, 52px);
+        height: clamp(34px, 12vw, 52px);
+    }
+
+    .orbit-control {
+        display: none;
+    }
+
+    .stats-section,
+    .hero-stats {
+        width: 100%;
+        margin: 16px auto;
+        padding: 18px 10px;
+        border: 1px solid var(--mobile-border);
+        border-radius: var(--mobile-radius);
+        background: linear-gradient(
+            145deg,
+            #1c2635,
+            #151c28
+        );
+    }
+
+    .stats-container,
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .stat-item {
+        min-width: 0;
+        text-align: center;
+        padding: 8px 4px;
+    }
+
+    .stat-item h2,
+    .stat-item h3 {
+        font-size: 21px;
+    }
+
+    .stat-item p {
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    .features-grid,
+    .categories-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .feature-card,
+    .category-card {
+        padding: 16px;
+        border-radius: var(--mobile-radius);
+        min-width: 0;
+    }
+
+
+    /* 04. ABOUT PAGE */
+
+    .about-page {
+        padding-inline: 20px;
+    }
+
+    .about-hero {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        padding: 32px 0;
+        min-height: auto;
+    }
+
+    .about-content {
+        width: 100%;
+        text-align: left;
+    }
+
+    .about-content h1 {
+        font-size: 36px;
+        line-height: 1.2;
+    }
+
+    .about-content p {
+        font-size: 13px;
+        line-height: 1.85;
+    }
+
+    .about-visual {
+        width: 100%;
+        max-width: 330px;
+        min-height: 280px;
+        margin: auto;
+    }
+
+    .about-image {
+        max-width: 75%;
+    }
+
+    .floating-badge {
+        padding: 8px 10px;
+        font-size: 10px;
+    }
+
+    .about-pillars {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .pillar-card {
+        padding: 20px;
+        border-radius: var(--mobile-radius);
+        background: var(--mobile-card);
+    }
+
+
+    /* 05. SERVICES PAGE */
+
+    .services-page {
+        padding-inline: 20px;
+    }
+
+    .services-heading {
+        padding-top: 28px;
+        margin-bottom: 24px;
+    }
+
+    .services-heading h1 {
+        font-size: 30px;
+        line-height: 1.25;
+    }
+
+    .services-heading p {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .services-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .service-card {
+        min-width: 0;
+        padding: 22px;
+        border-radius: var(--mobile-radius);
+        background: var(--mobile-card);
+    }
+
+    .service-card h2 {
+        font-size: 20px;
+    }
+
+    .service-card p,
+    .service-features {
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    .services-cta {
+        padding: 24px 18px;
+        border-radius: var(--mobile-radius);
+    }
+
+
+    /* 06. EXPLORE SKILLS */
+
+    .explore-page {
+        padding-inline: 16px;
+    }
+
+    .explore-heading h1 {
+        font-size: 30px;
+        line-height: 1.25;
+    }
+
+    #skillSearch {
+        min-height: 48px;
+        border-radius: 12px;
+    }
+
+    .category-filters,
+    .category-tabs {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 8px;
+        padding-bottom: 10px;
+        scrollbar-width: none;
+    }
+
+    .category-btn {
+        flex-shrink: 0;
+        font-size: 11px;
+        padding: 10px 14px;
+        border-radius: 30px;
+    }
+
+    .explore-filters,
+    .filter-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    #levelFilter,
+    #sortFilter {
+        flex: 1;
+        min-width: 120px;
+        min-height: 44px;
+    }
+
+    #skillsGrid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    #skillsGrid .skill-card {
+        min-width: 0;
+        padding: 14px;
+        border-radius: 14px;
+        background: var(--mobile-card);
+    }
+
+    #skillsGrid h3 {
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    #skillsGrid p {
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    #skillsGrid button,
+    #skillsGrid a {
+        font-size: 11px;
+    }
+
+
+    /* 07. CONTACT PAGE */
+
+    .contact-page {
+        padding-inline: 20px;
+    }
+
+    .contact-heading h1 {
+        font-size: 32px;
+    }
+
+    .contact-layout,
+    .contact-grid,
+    .contact-hero {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .contact-visual {
+        width: 100%;
+        max-width: 280px;
+        margin: auto;
+    }
+
+    .contact-form-card,
+    .contact-form-container {
+        padding: 20px;
+        border-radius: var(--mobile-radius);
+    }
+
+    #contactForm input,
+    #contactForm select,
+    #contactForm textarea {
+        width: 100%;
+        min-height: 46px;
+    }
+
+    #contactForm textarea {
+        min-height: 130px;
+    }
+
+    #contactSubmit {
+        width: 100%;
+        min-height: 48px;
+    }
+
+    .faq-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* 08. LOGIN AND REGISTER */
+
+    .auth-body {
+        min-height: 100dvh;
+        background: var(--mobile-bg);
+    }
+
+    .auth-layout,
+    .auth-container,
+    .auth-main {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        min-height: auto;
+        gap: 20px;
+    }
+
+    .auth-showcase {
+        display: none;
+    }
+
+    .auth-header {
+        padding: 12px 20px;
+    }
+
+    .auth-form-section,
+    .auth-form-wrapper {
+        width: 100%;
+        max-width: 440px;
+        margin: 0 auto;
+        padding: 24px 20px;
+    }
+
+    .auth-card,
+    .auth-form-card {
+        width: 100%;
+        padding: 24px 20px;
+        background: var(--mobile-card);
+        border: 1px solid var(--mobile-border);
+        border-radius: 20px;
+    }
+
+    .auth-body h1 {
+        font-size: 30px;
+        line-height: 1.25;
+    }
+
+    .auth-body form input:not([type="checkbox"]) {
+        width: 100%;
+        min-height: 48px;
+    }
+
+    #loginSubmit,
+    #registerSubmit {
+        width: 100%;
+        min-height: 48px;
+        border-radius: 12px;
+    }
+
+
+    /* 09. COMMON WORKSPACE LAYOUT */
+
+    .dashboard-body {
+        background: var(--mobile-bg);
+    }
+
+    .dashboard-layout {
+        display: block;
+        width: 100%;
+        min-height: 100dvh;
+    }
+
+    .dashboard-main {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .dashboard-sidebar {
+        width: min(290px, 85vw);
+        max-height: 100dvh;
+        overflow-y: auto;
+        background: #141c29;
+    }
+
+    .dashboard-header {
+        position: sticky;
+        top: 0;
+        min-height: 68px;
+        padding: 12px 16px;
+        gap: 10px;
+        background: rgba(14, 19, 29, 0.96);
+        backdrop-filter: blur(18px);
+        border-bottom: 1px solid var(--mobile-border);
+    }
+
+    .dashboard-header-left {
+        min-width: 0;
+        gap: 10px;
+    }
+
+    .dashboard-header-left h2 {
+        font-size: 17px;
+    }
+
+    .dashboard-header-left p {
+        font-size: 10px;
+    }
+
+    .dashboard-header-actions {
+        gap: 8px;
+    }
+
+    .dashboard-header-actions kbd {
+        display: none;
+    }
+
+    #dashboardMenuToggle,
+    #notificationButton,
+    #profileButton {
+        min-width: 40px;
+        min-height: 40px;
+    }
+
+    .dashboard-content {
+        width: 100%;
+        min-width: 0;
+        padding: 18px 16px 30px;
+    }
+
+    .dashboard-demo-notice {
+        font-size: 10px;
+        line-height: 1.6;
+        padding: 10px 12px;
+        border-radius: 10px;
+    }
+
+    .dashboard-dropdown {
+        position: absolute;
+        right: 12px;
+        max-width: calc(100vw - 24px);
+    }
+
+    .dashboard-footer {
+        font-size: 11px;
+        text-align: center;
+    }
+
+
+    /* 10. DASHBOARD PAGE */
+
+    .welcome-banner {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px 20px;
+        min-height: auto;
+        gap: 14px;
+        border-radius: 20px;
+        background: linear-gradient(
+            135deg,
+            #25344c,
+            #192332
+        );
+    }
+
+    .welcome-content {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .welcome-content h1 {
+        font-size: 26px;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+
+    .welcome-content p {
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .welcome-visual {
+        display: none;
+    }
+
+    .dashboard-stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .dashboard-stats > * {
+        min-width: 0;
+        padding: 16px;
+        border-radius: 14px;
+        background: var(--mobile-card);
+        border: 1px solid var(--mobile-border);
+    }
+
+    .dashboard-stats h3 {
+        font-size: 24px;
+    }
+
+    .dashboard-stats p {
+        font-size: 11px;
+    }
+
+    .dashboard-bottom-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .dashboard-section {
+        padding: 18px;
+        border-radius: var(--mobile-radius);
+    }
+
+    .dashboard-section h2 {
+        font-size: 17px;
+    }
+
+
+    /* 11. MY PROFILE */
+
+    .profile-content {
+        padding: 16px;
+    }
+
+    .profile-card {
+        border-radius: 18px;
+        min-width: 0;
+    }
+
+    .profile-cover {
+        height: 110px;
+    }
+
+    #profileAvatar {
+        width: 76px;
+        height: 76px;
+        font-size: 25px;
+    }
+
+    #profileName {
+        font-size: 23px;
+        overflow-wrap: anywhere;
+    }
+
+    #profileHeadline {
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .profile-grid,
+    .profile-details-grid,
+    .profile-skills-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .profile-card [data-edit-profile] {
+        min-height: 42px;
+        font-size: 12px;
+    }
+
+    #profileBio {
+        font-size: 13px;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+    }
+
+    #profileInterests {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+
+    /* 12. MY SKILLS */
+
+    .skills-banner {
+        padding: 22px 18px;
+        min-height: auto;
+        border-radius: 18px;
+    }
+
+    .skills-banner h1 {
+        font-size: 26px;
+        line-height: 1.3;
+    }
+
+    .skills-banner p {
+        font-size: 12px;
+    }
+
+    .skills-banner-visual {
+        display: none;
+    }
+
+    .skills-stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .skills-tabs {
+        display: flex;
+        overflow-x: auto;
+        gap: 8px;
+        scrollbar-width: none;
+    }
+
+    .skills-tab {
+        flex-shrink: 0;
+        font-size: 11px;
+    }
+
+    #mySkillsSearch {
+        min-height: 46px;
+        width: 100%;
+    }
+
+    #mySkillsGrid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .my-skill-card,
+    .add-skill-card {
+        min-width: 0;
+        padding: 15px;
+        border-radius: 14px;
+    }
+
+    .my-skill-card h3 {
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    .skill-type-tag {
+        font-size: 10px;
+    }
+
+    .skill-action-btn {
+        min-width: 40px;
+        min-height: 40px;
+    }
+
+
+    /* 13. SKILL MATCHES */
+
+    .matches-banner {
+        padding: 22px 18px;
+        min-height: auto;
+        border-radius: 18px;
+    }
+
+    .matches-banner h1 {
+        font-size: 26px;
+        line-height: 1.3;
+    }
+
+    .matches-banner-visual {
+        display: none;
+    }
+
+    .matches-stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .matching-tabs {
+        display: flex;
+        overflow-x: auto;
+        gap: 8px;
+        scrollbar-width: none;
+    }
+
+    .matching-tab {
+        flex-shrink: 0;
+        font-size: 11px;
+    }
+
+    #matchSearch {
+        width: 100%;
+        min-height: 46px;
+    }
+
+    #matchesGrid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    #matchesGrid > * {
+        min-width: 0;
+        border-radius: var(--mobile-radius);
+    }
+
+    .matching-preferences {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+
+    /* 14. SESSIONS */
+
+    .sessions-banner {
+        padding: 22px 18px;
+        min-height: auto;
+        border-radius: 18px;
+    }
+
+    .sessions-banner h1 {
+        font-size: 26px;
+        line-height: 1.3;
+    }
+
+    .sessions-banner-visual {
+        display: none;
+    }
+
+    .sessions-stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .sessions-layout,
+    .calendar-layout {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    #calendarDays {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 4px;
+    }
+
+    #calendarDays button {
+        min-width: 0;
+        min-height: 36px;
+        padding: 4px;
+        font-size: 11px;
+    }
+
+    .session-tabs {
+        display: flex;
+        overflow-x: auto;
+        gap: 8px;
+        scrollbar-width: none;
+    }
+
+    .session-tab {
+        flex-shrink: 0;
+        font-size: 11px;
+    }
+
+    #sessionsGrid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    #bookSessionButton {
+        min-height: 44px;
+    }
+
+
+    /* 15. MESSAGES AND CHAT */
+
+    .messages-content {
+        padding: 12px;
+    }
+
+    .messages-heading h1 {
+        font-size: 25px;
+    }
+
+    .messaging-workspace {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        border-radius: 16px;
+    }
+
+    .conversation-sidebar {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .conversation-item {
+        padding: 14px 12px;
+        gap: 10px;
+    }
+
+    .conversation-avatar {
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+    }
+
+    .conversation-info {
+        min-width: 0;
+    }
+
+    .conversation-info h3 {
+        font-size: 13px;
+    }
+
+    .conversation-info p {
+        font-size: 11px;
+    }
+
+    .messaging-workspace:not(.chat-open) .chat-window {
+        display: none;
+    }
+
+    .messaging-workspace.chat-open .conversation-sidebar {
+        display: none;
+    }
+
+    .messaging-workspace.chat-open .chat-window {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        min-width: 0;
+        min-height: 65dvh;
+    }
+
+    #activeChat {
+        min-width: 0;
+    }
+
+    #chatBackButton {
+        display: inline-flex;
+        min-width: 40px;
+        min-height: 40px;
+    }
+
+    #chatMessageArea {
+        min-height: 280px;
+        max-height: 55dvh;
+        overflow-y: auto;
+    }
+
+    .message-bubble {
+        max-width: 100%;
+        font-size: 13px;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+    }
+
+    #chatComposer {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    #messageInput {
+        min-width: 0;
+        font-size: 16px;
+    }
+
+    #sendMessageButton {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    #chatQuickReplies {
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+
+    /* 16. NOTIFICATIONS */
+
+    .notifications-banner {
+        padding: 22px 18px;
+        min-height: auto;
+        border-radius: 18px;
+    }
+
+    .notifications-banner h1 {
+        font-size: 26px;
+        line-height: 1.3;
+    }
+
+    .notifications-banner-visual {
+        display: none;
+    }
+
+    .notifications-stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .notification-center {
+        padding: 14px;
+        border-radius: var(--mobile-radius);
+    }
+
+    .notification-tabs {
+        display: flex;
+        overflow-x: auto;
+        gap: 8px;
+        scrollbar-width: none;
+    }
+
+    .notification-tab {
+        flex-shrink: 0;
+        font-size: 11px;
+    }
+
+    .notification-item,
+    .notification-card {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 15px;
+        border-radius: 12px;
+    }
+
+    .notification-info,
+    .notification-item-content,
+    .notification-card-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .notification-info h3 {
+        font-size: 13px;
+    }
+
+    .notification-info p {
+        font-size: 11px;
+        overflow-wrap: anywhere;
+    }
+
+    .notification-actions {
+        display: flex;
+        justify-content: flex-end;
+        width: 100%;
+        gap: 8px;
+    }
+
+    .notification-action-btn {
+        min-width: 40px;
+        min-height: 40px;
+    }
+
+
+    /* 17. SETTINGS */
+
+    .settings-banner {
+        padding: 22px 18px;
+        min-height: auto;
+        border-radius: 18px;
+    }
+
+    .settings-banner-content h1 {
+        font-size: 26px;
+        line-height: 1.3;
+    }
+
+    .settings-banner-visual {
+        display: none;
+    }
+
+    .settings-layout {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .settings-navigation {
+        position: static;
+        display: flex;
+        overflow-x: auto;
+        gap: 8px;
+        padding: 10px;
+        scrollbar-width: none;
+        border-radius: 12px;
+    }
+
+    .settings-nav-link {
+        flex-shrink: 0;
+        font-size: 11px;
+        padding: 10px 12px;
+        border-radius: 10px;
+    }
+
+    .settings-panel {
+        padding: 18px;
+        border-radius: var(--mobile-radius);
+    }
+
+    .settings-panel-heading h2 {
+        font-size: 17px;
+    }
+
+    .settings-row {
+        gap: 12px;
+        padding: 16px 0;
+    }
+
+    .settings-row-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .settings-row-info h3 {
+        font-size: 13px;
+    }
+
+    .settings-row-info p {
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    .settings-switch {
+        flex-shrink: 0;
+    }
+
+    .settings-account-card,
+    .settings-storage-card,
+    .settings-theme-card {
+        padding: 16px;
+        border-radius: 14px;
+    }
+
+    #saveNotificationPreferences,
+    #saveAppearancePreferences {
+        width: 100%;
+        min-height: 44px;
+    }
+
+
+    /* 18. COMMON POPUPS AND FORMS */
+
+    dialog {
+        max-width: calc(100vw - 28px);
+        max-height: 88dvh;
+        margin: auto;
+        border-radius: 18px;
+        overflow-y: auto;
+    }
+
+    .dashboard-modal,
+    .profile-modal {
+        width: calc(100% - 28px);
+        max-width: 480px;
+    }
+
+    .profile-modal-content {
+        padding: 20px;
+    }
+
+    .profile-modal-heading h2 {
+        font-size: 20px;
+    }
+
+    .profile-form-group input,
+    .profile-form-group select,
+    .profile-form-group textarea {
+        width: 100%;
+        min-height: 46px;
+        font-size: 16px;
+    }
+
+    .profile-modal-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .profile-modal-actions button {
+        flex: 1;
+        min-height: 44px;
+    }
+
+    .profile-toast,
+    #skillsToast,
+    #matchesToast,
+    #sessionsToast,
+    #messagesToast,
+    #notificationsToast,
+    #settingsToast,
+    #exploreToast {
+        left: 14px;
+        right: 14px;
+        bottom: 18px;
+        width: auto;
+        max-width: none;
+        font-size: 12px;
+        border-radius: 12px;
+    }
+
+
+    /* 19. TOUCH DEVICE ADJUSTMENTS */
+
+    @media (hover: none) {
+
+        .feature-card:hover,
+        .service-card:hover,
+        .skill-card:hover,
+        .my-skill-card:hover,
+        .pillar-card:hover {
+            transform: none;
+        }
+
+    }
+
+
+    /* 20. FOOTER */
+
+    footer {
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE SCREENS
+========================================= */
+
+@media screen and (max-width: 380px) {
+
+    .hero {
+        padding-inline: 16px;
+    }
+
+    .hero-content h1 {
+        font-size: 30px;
+    }
+
+    .hero-content p {
+        font-size: 12px;
+    }
+
+    .hero-buttons,
+    .hero-actions {
+        gap: 8px;
+    }
+
+    .hero-buttons a,
+    .hero-actions a {
+        font-size: 11px;
+    }
+
+    .brand img {
+        width: 132px;
+    }
+
+    .dashboard-content {
+        padding-inline: 12px;
+    }
+
+    .dashboard-header {
+        padding-inline: 10px;
+    }
+
+    .dashboard-header-actions {
+        gap: 5px;
+    }
+
+    .dashboard-header-left h2 {
+        font-size: 15px;
+    }
+
+    .dashboard-stats {
+        gap: 10px;
+    }
+
+    .dashboard-stats > * {
+        padding: 12px;
+    }
+
+    #skillsGrid,
+    #mySkillsGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-content h1 {
+        font-size: 23px;
+    }
+
+    .settings-panel {
+        padding: 14px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE REDUCED MOTION
+========================================= */
+
+@media screen and (max-width: 768px)
+and (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}

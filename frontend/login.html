@@ -1,0 +1,586 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Uprevix</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet" href="css/auth.css">
+
+    <link rel="stylesheet" href="css/tooltips.css">
+
+    <script src="https://unpkg.com/lucide@latest"
+            defer></script>
+    <link rel="stylesheet" href="css/mobile.css">
+</head>
+
+<body class="auth-body">
+
+    <!-- BACKGROUND -->
+
+    <div class="auth-background"
+         aria-hidden="true"></div>
+
+    <div class="auth-background-glow"
+         aria-hidden="true"></div>
+
+
+    <!-- AUTH NAVBAR -->
+
+    <header class="auth-header">
+
+        <a href="index.html"
+           class="brand">
+
+            <img src="assets/logo/uprevix-logo.png"
+                 alt="Uprevix">
+
+        </a>
+
+        <a href="index.html"
+           class="back-home tooltip"
+           data-tooltip="Return to homepage">
+
+            <i data-lucide="arrow-left"></i>
+
+            <span>Back to Home</span>
+
+        </a>
+
+    </header>
+
+
+    <!-- MAIN AUTH LAYOUT -->
+
+    <main class="auth-layout">
+
+
+        <!-- LEFT SIDE -->
+
+        <section class="auth-showcase">
+
+            <div class="auth-showcase-content">
+
+                <div class="hero-badge">
+
+                    <i data-lucide="sparkles"></i>
+
+                    Your Learning Journey
+
+                </div>
+
+                <h1>
+
+                    Unlock Your
+
+                    <span>Potential.</span>
+
+                </h1>
+
+                <p>
+
+                    Learn new skills, share your knowledge
+                    and grow together with a community
+                    that believes in continuous learning.
+
+                </p>
+
+            </div>
+
+
+            <!-- ANIMATED 3D VISUAL -->
+
+            <div class="auth-visual"
+                 aria-hidden="true">
+
+                <div class="auth-visual-glow"></div>
+
+                <div class="auth-orbit orbit-one"></div>
+
+                <div class="auth-orbit orbit-two"></div>
+
+                <div class="auth-orbit orbit-three"></div>
+
+
+                <!-- MAIN SHIELD IMAGE -->
+
+                <img src="assets/images/auth-shield.png"
+                     class="auth-main-image"
+                     alt="">
+
+
+                <!-- FLOATING ICONS -->
+
+                <div class="auth-floating-icon float-security">
+
+                    <i data-lucide="shield-check"></i>
+
+                </div>
+
+                <div class="auth-floating-icon float-learning">
+
+                    <i data-lucide="graduation-cap"></i>
+
+                </div>
+
+                <div class="auth-floating-icon float-user">
+
+                    <i data-lucide="user-round"></i>
+
+                </div>
+
+                <div class="auth-floating-icon float-growth">
+
+                    <i data-lucide="trending-up"></i>
+
+                </div>
+
+                <span class="auth-particle particle-one"></span>
+
+                <span class="auth-particle particle-two"></span>
+
+                <span class="auth-particle particle-three"></span>
+
+                <span class="auth-particle particle-four"></span>
+
+            </div>
+
+
+            <!-- BRAND FEATURES -->
+
+            <div class="auth-brand-features">
+
+                <div class="auth-feature">
+
+                    <i data-lucide="graduation-cap"></i>
+
+                    <span>Learn</span>
+
+                </div>
+
+                <span class="feature-dot"></span>
+
+                <div class="auth-feature">
+
+                    <i data-lucide="repeat"></i>
+
+                    <span>Exchange</span>
+
+                </div>
+
+                <span class="feature-dot"></span>
+
+                <div class="auth-feature">
+
+                    <i data-lucide="trending-up"></i>
+
+                    <span>Elevate</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT SIDE LOGIN FORM -->
+
+        <section class="auth-form-section">
+
+            <div class="auth-card login-card">
+
+
+                <!-- FORM HEADING -->
+
+                <div class="auth-form-heading">
+
+                    <div class="auth-heading-icon">
+
+                        <i data-lucide="log-in"></i>
+
+                    </div>
+
+                    <h2>Welcome Back!</h2>
+
+                    <p>
+
+                        Log in to continue your
+                        learning journey.
+
+                    </p>
+
+                </div>
+
+
+                <!-- LOGIN FORM -->
+
+                <form id="loginForm"
+                      method="post"
+                      data-shortcut-submit>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="auth-form-group">
+
+                        <label for="email">
+
+                            Email Address
+
+                        </label>
+
+                        <div class="auth-input">
+
+                            <i data-lucide="mail"
+                               class="input-icon"></i>
+
+                            <input type="email"
+                                   id="email"
+                                   name="email"
+                                   placeholder="Enter your email"
+                                   autocomplete="email"
+                                   maxlength="254"
+                                   required>
+
+                        </div>
+
+                        <span class="field-error"
+                              id="emailError"
+                              aria-live="polite"></span>
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="auth-form-group">
+
+                        <label for="password">
+
+                            Password
+
+                        </label>
+
+                        <div class="auth-input">
+
+                            <i data-lucide="lock-keyhole"
+                               class="input-icon"></i>
+
+                            <input type="password"
+                                   id="password"
+                                   name="password"
+                                   placeholder="Enter your password"
+                                   autocomplete="current-password"
+                                   required>
+
+                            <button type="button"
+                                    class="toggle-password tooltip"
+                                    data-target="password"
+                                    data-tooltip="Show password"
+                                    aria-label="Show password"
+                                    aria-pressed="false">
+
+                                <i data-lucide="eye"></i>
+
+                            </button>
+
+                        </div>
+
+                        <span class="field-error"
+                              id="passwordError"
+                              aria-live="polite"></span>
+
+                        <span class="caps-lock-warning"
+                              id="capsLockWarning"
+                              hidden>
+
+                            <i data-lucide="alert-circle"></i>
+
+                            Caps Lock is on
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- REMEMBER ME AND FORGOT PASSWORD -->
+
+                    <div class="auth-form-options">
+
+                        <label class="remember-me">
+
+                            <input type="checkbox"
+                                   id="rememberMe"
+                                   name="rememberMe">
+
+                            <span>Remember me</span>
+
+                        </label>
+
+                        <button type="button"
+                                id="forgotPasswordBtn"
+                                class="auth-text-link">
+
+                            Forgot password?
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- LOGIN BUTTON -->
+
+                    <button type="submit"
+                            class="btn btn-primary auth-submit"
+                            id="loginSubmit"
+                            disabled>
+
+                        <span>Log In</span>
+
+                        <i data-lucide="arrow-right"></i>
+
+                    </button>
+
+
+                    <!-- STATUS MESSAGE -->
+
+                    <div class="auth-status"
+                         id="loginStatus"
+                         role="status"
+                         aria-live="polite"
+                         hidden>
+
+                    </div>
+
+
+                    <!-- KEYBOARD SHORTCUT -->
+
+                    <div class="auth-shortcut">
+
+                        <i data-lucide="keyboard"></i>
+
+                        <span class="auth-shortcut-text">
+
+                            Ctrl + Enter to submit
+
+                        </span>
+
+                    </div>
+
+                </form>
+
+
+                <!-- DIVIDER -->
+
+                <div class="auth-divider">
+
+                    <span></span>
+
+                    <p>OR</p>
+
+                    <span></span>
+
+                </div>
+
+
+                <!-- GOOGLE LOGIN -->
+
+                <button type="button"
+                        class="google-auth-btn"
+                        id="googleLoginBtn"
+                        disabled>
+
+                    <svg width="20"
+                         height="20"
+                         viewBox="0 0 48 48"
+                         aria-hidden="true">
+
+                        <path fill="#4285F4"
+                              d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11c-.5 2.5-1.9 4.7-4.1 6.1v5.1h6.6c3.9-3.6 6.1-8.8 6.1-14.9z"/>
+
+                        <path fill="#34A853"
+                              d="M24 44c5.5 0 10.1-1.8 13.5-4.6l-6.6-5.1c-1.8 1.2-4.1 1.9-6.9 1.9-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3C9.2 39.6 16 44 24 44z"/>
+
+                        <path fill="#FBBC05"
+                              d="M12.6 27.8c-.4-1.2-.6-2.5-.6-3.8s.2-2.6.6-3.8v-5.3H5.8C4.6 17.6 4 20.7 4 24s.6 6.4 1.8 9.1l6.8-5.3z"/>
+
+                        <path fill="#EA4335"
+                              d="M24 11.8c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 5.9 29.5 4 24 4 16 4 9.2 8.4 5.8 14.9l6.8 5.3c1.6-4.8 6.1-8.4 11.4-8.4z"/>
+
+                    </svg>
+
+                    <span>Continue with Google</span>
+
+                </button>
+
+                <p class="auth-provider-note">
+
+                    Google sign-in coming soon.
+
+                </p>
+
+
+                <!-- REGISTER LINK -->
+
+                <div class="auth-switch">
+
+                    <p>
+
+                        Don't have an account?
+
+                        <a href="register.html">
+
+                            Sign Up
+
+                        </a>
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRIVACY MESSAGE -->
+
+            <div class="auth-privacy-note">
+
+                <i data-lucide="shield-check"></i>
+
+                <span>
+
+                    Your privacy matters to us.
+
+                </span>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FORGOT PASSWORD DIALOG -->
+
+    <dialog class="auth-modal"
+            id="forgotPasswordModal"
+            aria-labelledby="forgotPasswordTitle">
+
+        <div class="auth-modal-content">
+
+            <button type="button"
+                    class="auth-modal-close tooltip"
+                    id="closeForgotPassword"
+                    data-tooltip="Close — Esc"
+                    aria-label="Close password reset">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+            <div class="auth-heading-icon">
+
+                <i data-lucide="key-round"></i>
+
+            </div>
+
+            <h2 id="forgotPasswordTitle">
+
+                Reset Password
+
+            </h2>
+
+            <p>
+
+                Enter your registered email address
+                to request a password reset.
+
+            </p>
+
+            <form id="forgotPasswordForm"
+                  method="post">
+
+                <div class="auth-form-group">
+
+                    <label for="resetEmail">
+
+                        Email Address
+
+                    </label>
+
+                    <div class="auth-input">
+
+                        <i data-lucide="mail"
+                           class="input-icon"></i>
+
+                        <input type="email"
+                               id="resetEmail"
+                               name="email"
+                               placeholder="Enter your email"
+                               autocomplete="email"
+                               maxlength="254"
+                               required>
+
+                    </div>
+
+                </div>
+
+                <button type="submit"
+                        class="btn btn-primary auth-submit"
+                        id="resetSubmit"
+                        disabled>
+
+                    Request Reset Link
+
+                    <i data-lucide="arrow-right"></i>
+
+                </button>
+
+                <div class="auth-status"
+                     id="resetStatus"
+                     role="status"
+                     aria-live="polite"
+                     hidden>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- FOOTER -->
+
+    <footer class="auth-footer">
+
+        <span>Uprevix</span>
+
+        <p>Learn. Exchange. Elevate.</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/app.js" defer></script>
+
+    <script src="js/shortcuts.js" defer></script>
+
+    <script src="js/auth.js" defer></script>
+
+</body>
+
+</html>

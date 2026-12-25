@@ -1,0 +1,792 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Contact | Uprevix</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/contact.css">
+    <link rel="stylesheet" href="css/tooltips.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    
+    <script src="https://unpkg.com/lucide@latest"
+            defer></script>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="header">
+
+        <nav class="navbar">
+
+            <a href="index.html" class="brand">
+
+                <img src="assets/logo/uprevix-logo.png"
+                     alt="Uprevix">
+
+            </a>
+
+            <div class="nav-links" id="navLinks">
+
+                <a href="index.html">Home</a>
+
+                <a href="about.html">About</a>
+
+                <a href="services.html">Services</a>
+
+                <a href="contact.html"
+                   class="active">Contact</a>
+
+            </div>
+
+            <div class="nav-actions">
+
+                <a href="login.html"
+                   class="btn btn-outline tooltip"
+                   data-tooltip="Access your account">
+
+                    Log In
+
+                </a>
+
+                <a href="register.html"
+                   class="btn btn-primary tooltip"
+                   data-tooltip="Join Uprevix">
+
+                    Sign Up
+
+                </a>
+
+            </div>
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Open navigation"
+                    aria-expanded="false"
+                    aria-controls="navLinks">
+
+                <i data-lucide="menu"></i>
+
+            </button>
+
+        </nav>
+
+    </header>
+
+
+    <!-- CONTACT MAIN PAGE -->
+
+    <main class="contact-page">
+
+        <div class="contact-background"></div>
+
+        <div class="contact-glow"></div>
+
+
+        <!-- PAGE HEADING -->
+
+        <section class="contact-heading">
+
+            <div class="hero-badge">
+
+                <i data-lucide="message-circle"></i>
+
+                We're Here to Help
+
+            </div>
+
+            <h1>
+
+                Let's <span>Connect.</span>
+
+            </h1>
+
+            <p>
+
+                Have a question, suggestion or idea?
+                We'd love to hear from you.
+                Together, we can make learning better.
+
+            </p>
+
+        </section>
+
+
+        <!-- CONTACT SECTION -->
+
+        <section class="contact-layout">
+
+
+            <!-- LEFT SIDE -->
+
+            <div class="contact-information">
+
+                <div class="contact-intro">
+
+                    <h2>Get in Touch</h2>
+
+                    <p>
+
+                        Whether you need help using Uprevix
+                        or want to share your feedback,
+                        this is the right place to start.
+
+                    </p>
+
+                </div>
+
+
+                <!-- GENERAL ENQUIRIES -->
+
+                <button type="button"
+                        class="contact-option"
+                        data-subject="general">
+
+                    <div class="contact-option-icon">
+
+                        <i data-lucide="mail"></i>
+
+                    </div>
+
+                    <div class="contact-option-text">
+
+                        <h3>General Enquiries</h3>
+
+                        <p>Questions about Uprevix</p>
+
+                    </div>
+
+                    <i data-lucide="arrow-up-right"
+                       class="option-arrow"></i>
+
+                </button>
+
+
+                <!-- TECHNICAL SUPPORT -->
+
+                <button type="button"
+                        class="contact-option"
+                        data-subject="technical">
+
+                    <div class="contact-option-icon">
+
+                        <i data-lucide="headphones"></i>
+
+                    </div>
+
+                    <div class="contact-option-text">
+
+                        <h3>Technical Support</h3>
+
+                        <p>Get help with platform issues</p>
+
+                    </div>
+
+                    <i data-lucide="arrow-up-right"
+                       class="option-arrow"></i>
+
+                </button>
+
+
+                <!-- FEEDBACK -->
+
+                <button type="button"
+                        class="contact-option"
+                        data-subject="feedback">
+
+                    <div class="contact-option-icon">
+
+                        <i data-lucide="lightbulb"></i>
+
+                    </div>
+
+                    <div class="contact-option-text">
+
+                        <h3>Share Your Ideas</h3>
+
+                        <p>Help us improve Uprevix</p>
+
+                    </div>
+
+                    <i data-lucide="arrow-up-right"
+                       class="option-arrow"></i>
+
+                </button>
+
+
+                <!-- SAFETY AND REPORTING -->
+
+                <button type="button"
+                        class="contact-option"
+                        data-subject="report">
+
+                    <div class="contact-option-icon">
+
+                        <i data-lucide="shield-check"></i>
+
+                    </div>
+
+                    <div class="contact-option-text">
+
+                        <h3>Safety & Reporting</h3>
+
+                        <p>Report inappropriate activity</p>
+
+                    </div>
+
+                    <i data-lucide="arrow-up-right"
+                       class="option-arrow"></i>
+
+                </button>
+
+
+                <!-- ANIMATED CONTACT VISUAL -->
+
+                <div class="contact-visual"
+                     aria-hidden="true">
+
+                    <div class="contact-orbit orbit-one"></div>
+
+                    <div class="contact-orbit orbit-two"></div>
+
+                    <div class="contact-image-glow"></div>
+
+                    <img src="assets/images/contact-envelope.png"
+                         alt=""
+                         class="contact-image">
+
+                    <div class="contact-floating-icon float-mail">
+
+                        <i data-lucide="mail"></i>
+
+                    </div>
+
+                    <div class="contact-floating-icon float-message">
+
+                        <i data-lucide="message-circle"></i>
+
+                    </div>
+
+                    <div class="contact-floating-icon float-send">
+
+                        <i data-lucide="send"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT SIDE CONTACT FORM -->
+
+            <div class="contact-form-card">
+
+                <div class="form-heading">
+
+                    <div class="form-heading-icon">
+
+                        <i data-lucide="send"></i>
+
+                    </div>
+
+                    <h2>Send a Message</h2>
+
+                    <p>
+
+                        Fill out the form below
+                        to prepare your message.
+
+                    </p>
+
+                </div>
+
+
+                <form id="contactForm"
+                      data-shortcut-submit>
+
+
+                    <!-- FULL NAME -->
+
+                    <div class="contact-form-group">
+
+                        <label for="contactName">
+
+                            Full Name
+
+                        </label>
+
+                        <div class="contact-input">
+
+                            <i data-lucide="user"></i>
+
+                            <input type="text"
+                                   id="contactName"
+                                   name="name"
+                                   placeholder="Enter your name"
+                                   autocomplete="name"
+                                   minlength="2"
+                                   maxlength="80"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- EMAIL ADDRESS -->
+
+                    <div class="contact-form-group">
+
+                        <label for="contactEmail">
+
+                            Email Address
+
+                        </label>
+
+                        <div class="contact-input">
+
+                            <i data-lucide="mail"></i>
+
+                            <input type="email"
+                                   id="contactEmail"
+                                   name="email"
+                                   placeholder="Enter your email"
+                                   autocomplete="email"
+                                   maxlength="254"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SUBJECT -->
+
+                    <div class="contact-form-group">
+
+                        <label for="contactSubject">
+
+                            Subject
+
+                        </label>
+
+                        <div class="contact-input">
+
+                            <i data-lucide="tag"></i>
+
+                            <select id="contactSubject"
+                                    name="subject"
+                                    required>
+
+                                <option value=""
+                                        disabled
+                                        selected>
+
+                                    Select a subject
+
+                                </option>
+
+                                <option value="general">
+
+                                    General Enquiry
+
+                                </option>
+
+                                <option value="technical">
+
+                                    Technical Support
+
+                                </option>
+
+                                <option value="feedback">
+
+                                    Feedback & Suggestions
+
+                                </option>
+
+                                <option value="report">
+
+                                    Safety & Reporting
+
+                                </option>
+
+                                <option value="account">
+
+                                    Account Related
+
+                                </option>
+
+                                <option value="other">
+
+                                    Other
+
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- MESSAGE -->
+
+                    <div class="contact-form-group">
+
+                        <label for="contactMessage">
+
+                            Your Message
+
+                        </label>
+
+                        <div class="contact-textarea">
+
+                            <textarea id="contactMessage"
+                                      name="message"
+                                      placeholder="How can we help you?"
+                                      rows="6"
+                                      minlength="10"
+                                      maxlength="1000"
+                                      required></textarea>
+
+                            <div class="character-counter">
+
+                                <span id="messageCount">0</span>
+                                / 1000
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PRIVACY NOTE -->
+
+                    <div class="contact-privacy">
+
+                        <i data-lucide="lock-keyhole"></i>
+
+                        <p>
+
+                            Please do not include passwords,
+                            financial details or other
+                            sensitive personal information.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- SUBMIT BUTTON -->
+                <button type="submit"
+                    id="contactSubmit"
+                    class="btn btn-primary contact-submit"
+                    disabled>
+                    <span>Send Message</span>
+                    <i data-lucide="send"></i>
+                </button>
+
+
+
+                    <div class="form-shortcut">
+
+                        <i data-lucide="keyboard"></i>
+
+                        <span id="contactShortcut">
+
+                            Ctrl + Enter to submit
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- FORM STATUS -->
+
+                    <div id="contactStatus"
+                         class="contact-status"
+                         role="status"
+                         aria-live="polite"
+                         hidden>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- FAQ SECTION -->
+
+        <section class="faq-section">
+
+            <div class="faq-heading">
+
+                <div class="hero-badge">
+
+                    <i data-lucide="circle-help"></i>
+
+                    Common Questions
+
+                </div>
+
+                <h2>
+
+                    Frequently Asked <span>Questions</span>
+
+                </h2>
+
+                <p>
+
+                    Find quick answers to common
+                    questions about Uprevix.
+
+                </p>
+
+            </div>
+
+
+            <div class="faq-list">
+
+
+                <!-- FAQ 1 -->
+
+                <details class="faq-item">
+
+                    <summary>
+
+                        <span>What is Uprevix?</span>
+
+                        <i data-lucide="plus"></i>
+
+                    </summary>
+
+                    <div class="faq-answer">
+
+                        <p>
+
+                            Uprevix is a peer-to-peer
+                            skill exchange platform designed
+                            to help people learn, teach and
+                            grow through shared knowledge.
+
+                        </p>
+
+                    </div>
+
+                </details>
+
+
+                <!-- FAQ 2 -->
+
+                <details class="faq-item">
+
+                    <summary>
+
+                        <span>
+
+                            How does skill exchange work?
+
+                        </span>
+
+                        <i data-lucide="plus"></i>
+
+                    </summary>
+
+                    <div class="faq-answer">
+
+                        <p>
+
+                            The planned exchange system
+                            will allow users to list the
+                            skills they can teach and the
+                            skills they want to learn,
+                            then find suitable learning
+                            matches.
+
+                        </p>
+
+                    </div>
+
+                </details>
+
+
+                <!-- FAQ 3 -->
+
+                <details class="faq-item">
+
+                    <summary>
+
+                        <span>
+
+                            How can I share my skills?
+
+                        </span>
+
+                        <i data-lucide="plus"></i>
+
+                    </summary>
+
+                    <div class="faq-answer">
+
+                        <p>
+
+                            Once account and profile
+                            features are available,
+                            you will be able to create
+                            a profile and add the skills
+                            you want to share.
+
+                        </p>
+
+                    </div>
+
+                </details>
+
+
+                <!-- FAQ 4 -->
+
+                <details class="faq-item">
+
+                    <summary>
+
+                        <span>
+
+                            Can I save skills for later?
+
+                        </span>
+
+                        <i data-lucide="plus"></i>
+
+                    </summary>
+
+                    <div class="faq-answer">
+
+                        <p>
+
+                            Yes. Open the Explore Skills
+                            page and click the bookmark
+                            icon on any skill card.
+                            Your saved skills are currently
+                            stored in your browser.
+
+                        </p>
+
+                    </div>
+
+                </details>
+
+
+                <!-- FAQ 5 -->
+
+                <details class="faq-item">
+
+                    <summary>
+
+                        <span>
+
+                            How can I report a problem?
+
+                        </span>
+
+                        <i data-lucide="plus"></i>
+
+                    </summary>
+
+                    <div class="faq-answer">
+
+                        <p>
+
+                            The contact form includes
+                            a Safety & Reporting category.
+                            Message delivery and moderation
+                            features are currently under
+                            development.
+
+                        </p>
+
+                    </div>
+
+                </details>
+
+
+                <!-- FAQ 6 -->
+
+                <details class="faq-item">
+
+                    <summary>
+
+                        <span>
+
+                            Is Uprevix fully operational?
+
+                        </span>
+
+                        <i data-lucide="plus"></i>
+
+                    </summary>
+
+                    <div class="faq-answer">
+
+                        <p>
+
+                            Uprevix is currently under
+                            development. Skill exploration
+                            and local bookmarks are
+                            available in the frontend
+                            prototype. Account features,
+                            messaging and booking will
+                            require backend integration.
+
+                        </p>
+
+                    </div>
+
+                </details>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="contact-footer">
+
+            <p>Learn. Exchange. Elevate.</p>
+
+            <span>Uprevix</span>
+
+        </footer>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/app.js" defer></script>
+
+    <script src="js/shortcuts.js" defer></script>
+
+    <script src="js/contact.js" defer></script>
+
+</body>
+
+</html>

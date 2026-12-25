@@ -1,0 +1,245 @@
+
+/* ========================================
+   UPREVIX - SMART TOOLTIPS
+======================================== */
+
+.tooltip {
+    position: relative;
+}
+
+/* TOOLTIP BOX */
+
+.tooltip[data-tooltip]::after {
+    content: attr(data-tooltip);
+
+    position: absolute;
+    bottom: calc(100% + 13px);
+    left: 50%;
+
+    transform: translate(-50%, 6px);
+
+    width: max-content;
+    max-width: 240px;
+
+    padding: 11px 16px;
+
+    background: #151C28;
+    color: #DCE0E8;
+
+    border: 1px solid #3B485F;
+    border-radius: 9px;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.6;
+
+    text-align: center;
+    white-space: normal;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    z-index: 9999;
+
+    transition:
+        opacity 0.2s ease,
+        visibility 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* TOOLTIP ARROW */
+
+.tooltip[data-tooltip]::before {
+    content: "";
+
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+
+    width: 10px;
+    height: 10px;
+
+    background: #151C28;
+
+    border-right: 1px solid #3B485F;
+    border-bottom: 1px solid #3B485F;
+
+    transform: translateX(-50%) rotate(45deg);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    z-index: 10000;
+
+    transition: opacity 0.2s ease;
+}
+
+/* SHOW TOOLTIP ON HOVER OR KEYBOARD FOCUS */
+
+.tooltip[data-tooltip]:hover::after,
+.tooltip[data-tooltip]:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translate(-50%, 0);
+
+    transition-delay: 0.25s;
+}
+
+.tooltip[data-tooltip]:hover::before,
+.tooltip[data-tooltip]:focus-visible::before {
+    opacity: 1;
+    visibility: visible;
+
+    transition-delay: 0.25s;
+}
+
+/* ========================================
+   NAVBAR TOOLTIPS - SHOW BELOW
+======================================== */
+
+.nav-actions .tooltip::after,
+.tooltip-bottom::after {
+    bottom: auto;
+    top: calc(100% + 13px);
+
+    transform: translate(-50%, -6px);
+}
+
+.nav-actions .tooltip::before,
+.tooltip-bottom::before {
+    bottom: auto;
+    top: calc(100% + 8px);
+
+    border-right: none;
+    border-bottom: none;
+
+    border-left: 1px solid #3B485F;
+    border-top: 1px solid #3B485F;
+}
+
+/* ALIGN RIGHT NAVBAR TOOLTIPS */
+
+.nav-actions .tooltip:last-child::after {
+    left: auto;
+    right: 0;
+    transform: translateY(-6px);
+}
+
+.nav-actions .tooltip:last-child:hover::after,
+.nav-actions .tooltip:last-child:focus-visible::after {
+    transform: translateY(0);
+}
+
+/* ========================================
+   ORBITAL ICON TOOLTIPS
+======================================== */
+
+.skill-icon.tooltip::after {
+    font-size: 11px;
+    padding: 9px 14px;
+    max-width: 180px;
+
+    background: #151C28;
+    border-color: #607BB8;
+}
+
+.orbit-item:hover,
+.orbit-item:focus-within {
+    z-index: 20;
+}
+
+/* ========================================
+   KEYBOARD SHORTCUT BADGES
+======================================== */
+
+.shortcut-key,
+kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 24px;
+    min-height: 24px;
+
+    padding: 3px 7px;
+
+    background: #1B2433;
+    color: #B9C1CF;
+
+    border: 1px solid #3B485F;
+    border-bottom: 2px solid #3B485F;
+    border-radius: 5px;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+
+    white-space: nowrap;
+}
+
+.shortcut-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* ========================================
+   INFORMATION ICON
+======================================== */
+
+.info-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 22px;
+    height: 22px;
+
+    background: rgba(96, 123, 184, 0.1);
+    color: #8BA4D5;
+
+    border: 1px solid #3B485F;
+    border-radius: 50%;
+
+    cursor: help;
+}
+
+.info-icon svg {
+    width: 13px;
+    height: 13px;
+}
+
+/* ========================================
+   TOUCHSCREEN SUPPORT
+======================================== */
+
+@media (hover: none) {
+
+    .tooltip[data-tooltip]:hover::after,
+    .tooltip[data-tooltip]:hover::before {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    .tooltip[data-tooltip]:focus-visible::after,
+    .tooltip[data-tooltip]:focus-visible::before {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tooltip::before,
+    .tooltip::after {
+        transition: none;
+    }
+}

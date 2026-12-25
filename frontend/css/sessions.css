@@ -1,0 +1,1978 @@
+
+/* ========================================
+   UPREVIX - SESSION BOOKING SYSTEM
+======================================== */
+
+.sessions-body {
+    --session-bg: #0B1019;
+    --session-card: #151C28;
+    --session-border: #303B4D;
+    --session-blue: #34599D;
+    --session-accent: #607BB8;
+    --session-text: #DCE0E8;
+    --session-muted: #8995A8;
+}
+
+.sessions-content {
+    min-width: 0;
+}
+
+.sessions-body [hidden] {
+    display: none !important;
+}
+
+
+/* ========================================
+   HERO BANNER
+======================================== */
+
+.sessions-banner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    align-items: center;
+    min-height: 290px;
+    padding: 35px;
+    gap: 25px;
+    overflow: hidden;
+    border: 1px solid #40516C;
+    border-radius: 24px;
+    background:
+        radial-gradient(
+            ellipse at 85% 50%,
+            rgba(96, 123, 184, 0.15),
+            transparent 55%
+        ),
+        linear-gradient(
+            120deg,
+            #202B3D,
+            #151C28
+        );
+}
+
+.sessions-banner-content {
+    position: relative;
+    z-index: 2;
+}
+
+.sessions-banner-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border: 1px solid #40516C;
+    border-radius: 30px;
+    background: rgba(96, 123, 184, 0.1);
+    color: #A4B6D8;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.sessions-banner-badge svg {
+    width: 15px;
+    height: 15px;
+}
+
+.sessions-banner h1 {
+    margin: 18px 0 12px;
+    font-size: clamp(28px, 3.2vw, 48px);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -1.5px;
+    color: #DCE0E8;
+}
+
+.sessions-banner h1 span {
+    color: #8DA5D1;
+}
+
+.sessions-banner-content > p {
+    max-width: 550px;
+    color: #B9C1CF;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.sessions-banner-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.sessions-banner-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 19px;
+    font-size: 12px;
+}
+
+.sessions-banner-actions svg {
+    width: 17px;
+    height: 17px;
+}
+
+
+/* ========================================
+   CSS CALENDAR GRAPHICS
+======================================== */
+
+.sessions-banner-visual {
+    position: relative;
+    width: 100%;
+    max-width: 350px;
+    aspect-ratio: 1.2;
+    margin: auto;
+    pointer-events: none;
+}
+
+.session-orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 94%;
+    height: 65%;
+    border: 1px dashed rgba(141, 165, 209, 0.3);
+    border-radius: 50%;
+}
+
+.session-orbit.orbit-one {
+    transform: translate(-50%, -50%) rotate(-35deg);
+}
+
+.session-orbit.orbit-two {
+    transform: translate(-50%, -50%) rotate(35deg);
+}
+
+.session-orbit.orbit-three {
+    width: 82%;
+    height: 83%;
+    border-style: solid;
+    border-color: rgba(141, 165, 209, 0.12);
+    transform: translate(-50%, -50%) rotate(-15deg);
+}
+
+.session-visual-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 145px;
+    height: 145px;
+    border: 1px solid #72829E;
+    border-radius: 30px;
+    background: linear-gradient(
+        145deg,
+        #53647F,
+        #29374C 55%,
+        #182130
+    );
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.16),
+        8px 12px 0 #182130,
+        0 25px 45px rgba(0, 0, 0, 0.3);
+    transform: translate(-50%, -50%) rotate(-8deg);
+    z-index: 2;
+}
+
+.session-visual-center svg {
+    width: 82px;
+    height: 82px;
+    color: #DCE0E8;
+    stroke-width: 1.3;
+}
+
+.session-visual-card {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 65px;
+    height: 65px;
+    border: 1px solid #52627D;
+    border-radius: 17px;
+    background: linear-gradient(
+        145deg,
+        #40516C,
+        #202B3D
+    );
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    z-index: 3;
+}
+
+.session-visual-card svg {
+    width: 32px;
+    height: 32px;
+    color: #B9C1CF;
+    stroke-width: 1.5;
+}
+
+.visual-clock {
+    right: 5%;
+    bottom: 10%;
+    transform: rotate(9deg);
+}
+
+.visual-check {
+    top: 8%;
+    left: 5%;
+    transform: rotate(-10deg);
+}
+
+
+/* ========================================
+   SESSION STATISTICS
+======================================== */
+
+.session-statistics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin: 24px 0;
+}
+
+.session-statistics .stat-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+    min-height: 115px;
+    padding: 20px;
+    border: 1px solid #303B4D;
+    border-radius: 17px;
+    background: linear-gradient(
+        145deg,
+        #1A2331,
+        #111823
+    );
+    transition: border-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.session-statistics .stat-card:hover {
+    border-color: #52627D;
+    transform: translateY(-3px);
+}
+
+.session-statistics .stat-icon {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    border: 1px solid #40516C;
+    border-radius: 13px;
+    background: linear-gradient(
+        145deg,
+        #35445C,
+        #202B3D
+    );
+}
+
+.session-statistics .stat-icon svg {
+    width: 23px;
+    height: 23px;
+    color: #A4B6D8;
+}
+
+.session-statistics .stat-info {
+    min-width: 0;
+}
+
+.session-statistics h3 {
+    margin: 0 0 4px;
+    color: #DCE0E8;
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.session-statistics p {
+    margin: 0;
+    color: #8995A8;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* ========================================
+   SHARED SECTION STYLES
+======================================== */
+
+.session-calendar-section,
+.session-management,
+.session-exchanges {
+    margin-bottom: 24px;
+    padding: 26px;
+    border: 1px solid #303B4D;
+    border-radius: 21px;
+    background: #151C28;
+}
+
+.session-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.session-section-heading h2 {
+    margin: 0 0 5px;
+    color: #DCE0E8;
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.session-section-heading p {
+    margin: 0;
+    color: #8995A8;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.session-section-heading .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 10px 16px;
+    font-size: 11px;
+}
+
+.session-section-heading .btn svg {
+    width: 15px;
+    height: 15px;
+}
+
+
+/* ========================================
+   SESSION CALENDAR
+======================================== */
+
+.session-calendar-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr)
+                           minmax(0, 0.65fr);
+    gap: 22px;
+}
+
+.session-calendar {
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid #303B4D;
+    border-radius: 17px;
+    background: #101722;
+}
+
+.calendar-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 23px;
+}
+
+.calendar-navigation h3 {
+    margin: 0;
+    color: #DCE0E8;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.calendar-nav-btn {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 35px;
+    height: 35px;
+    border: 1px solid #303B4D;
+    border-radius: 9px;
+    background: #202B3D;
+    color: #B9C1CF;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.calendar-nav-btn:hover {
+    border-color: #607BB8;
+    background: #35445C;
+}
+
+.calendar-nav-btn svg {
+    width: 17px;
+    height: 17px;
+}
+
+.calendar-weekdays,
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.calendar-weekdays {
+    margin-bottom: 12px;
+}
+
+.calendar-weekdays span {
+    color: #8995A8;
+    font-size: 11px;
+    font-weight: 500;
+    text-align: center;
+}
+
+
+/* Calendar dates generated by sessions.js */
+
+.calendar-day {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+    min-height: 48px;
+    aspect-ratio: 1.15;
+    padding: 5px 2px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: #192230;
+    color: #DCE0E8;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.calendar-day:hover {
+    border-color: #52627D;
+    background: #293B56;
+}
+
+.calendar-day.other-month {
+    color: #647084;
+    background: transparent;
+}
+
+.calendar-day.today {
+    border-color: #607BB8;
+    color: #A4B6D8;
+}
+
+.calendar-day.has-session {
+    background: #293B56;
+}
+
+.calendar-day.selected {
+    border-color: #8DA5D1;
+    background: #34599D;
+    color: #FFFFFF;
+}
+
+.calendar-day-number {
+    font-weight: 500;
+}
+
+.calendar-session-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+}
+
+.calendar-session-indicator span,
+.calendar-day-dot {
+    display: block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #A4B6D8;
+}
+
+.calendar-day.selected .calendar-day-dot {
+    background: #FFFFFF;
+}
+
+.calendar-legend {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 22px;
+    padding-top: 17px;
+    border-top: 1px solid #303B4D;
+}
+
+.calendar-legend > span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #8995A8;
+    font-size: 10px;
+}
+
+.calendar-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+}
+
+.today-dot {
+    border: 1px solid #607BB8;
+    background: transparent;
+}
+
+.session-dot {
+    background: #607BB8;
+}
+
+.selected-dot {
+    background: #34599D;
+    border: 1px solid #8DA5D1;
+}
+
+
+/* ========================================
+   DAILY SCHEDULE
+======================================== */
+
+.calendar-agenda {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #303B4D;
+    border-radius: 17px;
+    background: #101722;
+}
+
+.agenda-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #303B4D;
+}
+
+.agenda-heading > svg {
+    flex-shrink: 0;
+    width: 25px;
+    height: 25px;
+    color: #8DA5D1;
+}
+
+.agenda-heading h3 {
+    margin: 0 0 4px;
+    color: #DCE0E8;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.agenda-heading p {
+    margin: 0;
+    color: #8995A8;
+    font-size: 11px;
+}
+
+.daily-sessions-list {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 400px;
+    overflow-y: auto;
+    padding: 16px 0;
+}
+
+.agenda-empty {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 190px;
+    padding: 20px 8px;
+    text-align: center;
+}
+
+.agenda-empty > svg {
+    width: 42px;
+    height: 42px;
+    margin-bottom: 15px;
+    color: #52627D;
+    stroke-width: 1.4;
+}
+
+.agenda-empty h4 {
+    margin: 0 0 7px;
+    color: #B9C1CF;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.agenda-empty p {
+    margin: 0;
+    color: #8995A8;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.calendar-agenda > .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    padding: 11px;
+    font-size: 11px;
+}
+
+.calendar-agenda > .btn svg {
+    width: 15px;
+    height: 15px;
+}
+
+
+/* Dynamic agenda items */
+
+.agenda-session {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #303B4D;
+    border-left: 3px solid #607BB8;
+    border-radius: 9px;
+    background: #1A2331;
+    color: #DCE0E8;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.agenda-session:hover {
+    border-color: #607BB8;
+}
+
+.agenda-session > svg {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    color: #8DA5D1;
+}
+
+.agenda-session-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.agenda-session h4 {
+    margin: 0 0 4px;
+    font-size: 12px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.agenda-session p {
+    margin: 0 0 4px;
+    color: #8995A8;
+    font-size: 10px;
+}
+
+.agenda-session-time {
+    color: #A4B6D8;
+    font-size: 11px;
+}
+
+
+/* ========================================
+   SESSION FILTER TABS
+======================================== */
+
+.session-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #303B4D;
+}
+
+.session-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 15px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: #8995A8;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.session-tab svg {
+    width: 16px;
+    height: 16px;
+}
+
+.session-tab:hover {
+    color: #DCE0E8;
+    background: #202B3D;
+}
+
+.session-tab.active {
+    border-color: #526F9F;
+    background: #293B56;
+    color: #DCE0E8;
+}
+
+
+/* ========================================
+   SEARCH AND FILTERS
+======================================== */
+
+.session-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.session-search {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 10px;
+    min-width: 190px;
+    min-height: 44px;
+    padding: 0 13px;
+    border: 1px solid #303B4D;
+    border-radius: 10px;
+    background: #101722;
+    transition: border-color 0.2s ease;
+}
+
+.session-search:focus-within {
+    border-color: #607BB8;
+    box-shadow: 0 0 0 3px rgba(96, 123, 184, 0.1);
+}
+
+.session-search > svg {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    color: #8995A8;
+}
+
+.session-search input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 12px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #DCE0E8;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.session-search input::placeholder {
+    color: #748196;
+}
+
+.session-search input::-webkit-search-cancel-button {
+    display: none;
+}
+
+#clearSessionSearch {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 25px;
+    height: 25px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #8995A8;
+    cursor: pointer;
+}
+
+#clearSessionSearch:hover {
+    background: #29374C;
+    color: #DCE0E8;
+}
+
+#clearSessionSearch svg {
+    width: 15px;
+    height: 15px;
+}
+
+.session-toolbar select {
+    min-height: 44px;
+    padding: 10px 30px 10px 13px;
+    border: 1px solid #303B4D;
+    border-radius: 10px;
+    background: #101722;
+    color: #B9C1CF;
+    font-family: inherit;
+    font-size: 11px;
+    color-scheme: dark;
+    cursor: pointer;
+}
+
+.session-toolbar select:focus {
+    outline: none;
+    border-color: #607BB8;
+}
+
+.session-results-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 20px 0 16px;
+}
+
+.session-results-info p {
+    margin: 0;
+    color: #8995A8;
+    font-size: 11px;
+}
+
+#resetSessionFilters {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px;
+    border: none;
+    background: transparent;
+    color: #8DA5D1;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+#resetSessionFilters:hover {
+    color: #DCE0E8;
+}
+
+#resetSessionFilters svg {
+    width: 13px;
+    height: 13px;
+}
+
+
+/* ========================================
+   SESSION CARDS
+======================================== */
+
+.sessions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.session-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 21px;
+    border: 1px solid #303B4D;
+    border-radius: 17px;
+    background: linear-gradient(
+        145deg,
+        #1B2534,
+        #111823
+    );
+    transition: border-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.session-card:hover {
+    border-color: #52627D;
+    transform: translateY(-3px);
+}
+
+.session-card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+}
+
+.session-date-box {
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 59px;
+    min-height: 65px;
+    padding: 8px;
+    border: 1px solid #40516C;
+    border-radius: 12px;
+    background: linear-gradient(
+        145deg,
+        #35445C,
+        #202B3D
+    );
+}
+
+.session-date-box strong {
+    color: #DCE0E8;
+    font-size: 23px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.session-date-box span {
+    margin-top: 4px;
+    color: #A4B6D8;
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+.session-card-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.session-card-info h3 {
+    margin: 0 0 5px;
+    color: #DCE0E8;
+    font-size: 16px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.session-card-info p {
+    margin: 0;
+    color: #8995A8;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.session-status {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    width: fit-content;
+    padding: 5px 9px;
+    border: 1px solid #40516C;
+    border-radius: 20px;
+    background: #293B56;
+    color: #A4B6D8;
+    font-size: 9px;
+    font-weight: 500;
+    text-transform: capitalize;
+}
+
+.session-status.upcoming {
+    background: #293B56;
+    color: #A4B6D8;
+}
+
+.session-status.completed {
+    border-color: #36554B;
+    background: #203A32;
+    color: #A1C7B5;
+}
+
+.session-status.cancelled {
+    border-color: #4B3A40;
+    background: #30252B;
+    color: #C6A3AB;
+}
+
+.session-type {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    margin-top: 9px;
+    padding: 5px 9px;
+    border-radius: 6px;
+    background: #29374C;
+    color: #A4B6D8;
+    font-size: 10px;
+}
+
+.session-type svg {
+    width: 13px;
+    height: 13px;
+}
+
+.session-type.teaching {
+    background: #30394A;
+    color: #C0C9DA;
+}
+
+.session-card-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin: 20px 0;
+}
+
+.session-card-meta > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #B9C1CF;
+    font-size: 11px;
+}
+
+.session-card-meta svg {
+    width: 15px;
+    height: 15px;
+    color: #8995A8;
+}
+
+.session-card-notes {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    margin: 0 0 16px;
+    color: #8995A8;
+    font-size: 11px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.session-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid #303B4D;
+}
+
+.session-card-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 12px;
+    font-size: 10px;
+}
+
+.session-card-actions svg {
+    width: 14px;
+    height: 14px;
+}
+
+.session-cancel-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 10px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: #C6A3AB;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.session-cancel-btn:hover {
+    border-color: #63434B;
+    background: #30252B;
+}
+
+
+/* ========================================
+   EMPTY SESSION STATE
+======================================== */
+
+.sessions-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 290px;
+    padding: 35px 20px;
+    border: 1px dashed #40516C;
+    border-radius: 16px;
+    background: #101722;
+    text-align: center;
+}
+
+.sessions-empty-icon {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    margin-bottom: 19px;
+    border: 1px solid #40516C;
+    border-radius: 22px;
+    background: linear-gradient(
+        145deg,
+        #35445C,
+        #202B3D
+    );
+}
+
+.sessions-empty-icon svg {
+    width: 36px;
+    height: 36px;
+    color: #A4B6D8;
+    stroke-width: 1.5;
+}
+
+.sessions-empty h3 {
+    margin: 0 0 9px;
+    color: #DCE0E8;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.sessions-empty p {
+    max-width: 380px;
+    margin: 0 0 22px;
+    color: #8995A8;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.sessions-empty .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 17px;
+    font-size: 11px;
+}
+
+.sessions-empty .btn svg {
+    width: 15px;
+    height: 15px;
+}
+
+
+/* ========================================
+   EXCHANGE REQUESTS
+======================================== */
+
+.session-exchange-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.session-exchange-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+    padding: 25px;
+    border: 1px dashed #303B4D;
+    border-radius: 13px;
+    background: #101722;
+    text-align: center;
+}
+
+.session-exchange-empty > svg {
+    width: 33px;
+    height: 33px;
+    margin-bottom: 13px;
+    color: #607BB8;
+}
+
+.session-exchange-empty h3 {
+    margin: 0 0 7px;
+    color: #B9C1CF;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.session-exchange-empty p {
+    margin: 0;
+    color: #8995A8;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+
+/* Dynamic exchange request items */
+
+.session-exchange-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    border: 1px solid #303B4D;
+    border-radius: 13px;
+    background: #101722;
+}
+
+.exchange-avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    border: 1px solid #52627D;
+    border-radius: 13px;
+    background: linear-gradient(
+        145deg,
+        #40516C,
+        #202B3D
+    );
+    color: #DCE0E8;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.exchange-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.exchange-info h3 {
+    margin: 0 0 5px;
+    color: #DCE0E8;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.exchange-info p {
+    margin: 0;
+    color: #8995A8;
+    font-size: 11px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.exchange-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 9px;
+}
+
+.exchange-skill-tag {
+    padding: 5px 9px;
+    border: 1px solid #40516C;
+    border-radius: 6px;
+    background: #202B3D;
+    color: #B9C1CF;
+    font-size: 10px;
+    overflow-wrap: anywhere;
+}
+
+.session-exchange-item .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+    padding: 10px 15px;
+    font-size: 11px;
+}
+
+.session-exchange-item .btn svg {
+    width: 15px;
+    height: 15px;
+}
+
+
+/* ========================================
+   SESSION SAFETY SECTION
+======================================== */
+
+.session-safety {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 24px;
+    padding: 23px;
+    border: 1px solid #303B4D;
+    border-radius: 17px;
+    background: linear-gradient(
+        120deg,
+        #202B3D,
+        #151C28
+    );
+}
+
+.session-safety-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 54px;
+    height: 54px;
+    border: 1px solid #40516C;
+    border-radius: 14px;
+    background: #29374C;
+}
+
+.session-safety-icon svg {
+    width: 27px;
+    height: 27px;
+    color: #A4B6D8;
+}
+
+.session-safety > div:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+}
+
+.session-safety h3 {
+    margin: 0 0 6px;
+    color: #DCE0E8;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.session-safety p {
+    margin: 0;
+    color: #8995A8;
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.session-safety .btn {
+    flex-shrink: 0;
+    padding: 10px 14px;
+    font-size: 11px;
+}
+
+
+/* ========================================
+   BOOKING MODAL
+======================================== */
+
+.session-booking-modal,
+.session-details-modal {
+    width: min(590px, calc(100% - 30px));
+    max-height: 88dvh;
+    overflow-y: auto;
+    border: 1px solid #40516C;
+    border-radius: 22px;
+    background: #151C28;
+    color: #DCE0E8;
+    color-scheme: dark;
+}
+
+.session-booking-modal fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.booking-date-time {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.session-booking-modal input,
+.session-booking-modal select,
+.session-booking-modal textarea {
+    width: 100%;
+    min-width: 0;
+    color-scheme: dark;
+}
+
+.session-booking-modal input[readonly] {
+    background: #202B3D;
+    color: #A4B6D8;
+    cursor: default;
+}
+
+.session-booking-modal textarea {
+    resize: vertical;
+    min-height: 85px;
+}
+
+.session-booking-modal input[type="date"],
+.session-booking-modal input[type="time"] {
+    min-height: 45px;
+}
+
+.booking-demo-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 15px 0;
+    padding: 13px;
+    border: 1px solid #40516C;
+    border-radius: 10px;
+    background: #202B3D;
+}
+
+.booking-demo-note > svg {
+    flex-shrink: 0;
+    width: 17px;
+    height: 17px;
+    margin-top: 2px;
+    color: #8DA5D1;
+}
+
+.booking-demo-note p {
+    margin: 0;
+    color: #B9C1CF;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.booking-error {
+    margin: 13px 0;
+    padding: 11px 13px;
+    border: 1px solid #63434B;
+    border-radius: 9px;
+    background: #30252B;
+    color: #E0B4BC;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.session-booking-modal .profile-modal-actions,
+.session-details-modal .profile-modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.session-booking-modal .profile-modal-actions .btn,
+.session-details-modal .profile-modal-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 11px 15px;
+    font-size: 11px;
+}
+
+.session-booking-modal .btn svg,
+.session-details-modal .btn svg {
+    width: 15px;
+    height: 15px;
+}
+
+
+/* ========================================
+   SESSION DETAILS MODAL
+======================================== */
+
+.session-details-summary {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+    padding: 18px;
+    border: 1px solid #303B4D;
+    border-radius: 14px;
+    background: #101722;
+}
+
+.session-details-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 55px;
+    height: 55px;
+    border: 1px solid #40516C;
+    border-radius: 14px;
+    background: linear-gradient(
+        145deg,
+        #40516C,
+        #202B3D
+    );
+}
+
+.session-details-icon svg {
+    width: 27px;
+    height: 27px;
+    color: #A4B6D8;
+}
+
+.session-details-summary > div:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+}
+
+.session-details-summary h3 {
+    margin: 0 0 5px;
+    color: #DCE0E8;
+    font-size: 17px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.session-details-summary p {
+    margin: 0;
+    color: #8995A8;
+    font-size: 11px;
+}
+
+.session-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.session-detail-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 15px;
+    border: 1px solid #303B4D;
+    border-radius: 12px;
+    background: #101722;
+}
+
+.session-detail-item > svg {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    color: #8DA5D1;
+}
+
+.session-detail-item span {
+    color: #8995A8;
+    font-size: 10px;
+}
+
+.session-detail-item h4 {
+    margin: 4px 0 0;
+    color: #DCE0E8;
+    font-size: 12px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.session-details-notes {
+    padding: 17px;
+    border: 1px solid #303B4D;
+    border-radius: 12px;
+    background: #101722;
+}
+
+.session-details-notes h3 {
+    margin: 0 0 8px;
+    color: #DCE0E8;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.session-details-notes p {
+    margin: 0;
+    color: #8995A8;
+    font-size: 12px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   CANCELLATION MODAL
+======================================== */
+
+#cancelSessionModal .dashboard-modal-icon {
+    border-color: #63434B;
+    background: #30252B;
+    color: #D2A3AD;
+}
+
+#confirmCancelSession {
+    border-color: #79515B;
+    background: #63434B;
+    color: #F1DCE1;
+}
+
+#confirmCancelSession:hover {
+    background: #79515B;
+}
+
+#cancelSelectedSession {
+    border-color: #63434B;
+    color: #D2A3AD;
+}
+
+#cancelSelectedSession:hover {
+    background: #30252B;
+}
+
+
+/* ========================================
+   BUTTON STATES AND ACCESSIBILITY
+======================================== */
+
+.sessions-body button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.sessions-body button:focus-visible,
+.sessions-body a:focus-visible,
+.sessions-body select:focus-visible,
+.sessions-body input:focus-visible,
+.sessions-body textarea:focus-visible {
+    outline: 2px solid #8DA5D1;
+    outline-offset: 3px;
+}
+
+.sessions-body .session-search input:focus-visible {
+    outline: none;
+}
+
+.sessions-body dialog::backdrop {
+    background: rgba(5, 9, 16, 0.78);
+    backdrop-filter: blur(5px);
+}
+
+
+/* ========================================
+   SCROLLBAR
+======================================== */
+
+.daily-sessions-list,
+.session-booking-modal,
+.session-details-modal {
+    scrollbar-width: thin;
+    scrollbar-color: #40516C #101722;
+}
+
+.daily-sessions-list::-webkit-scrollbar,
+.session-booking-modal::-webkit-scrollbar,
+.session-details-modal::-webkit-scrollbar {
+    width: 6px;
+}
+
+.daily-sessions-list::-webkit-scrollbar-thumb,
+.session-booking-modal::-webkit-scrollbar-thumb,
+.session-details-modal::-webkit-scrollbar-thumb {
+    background: #40516C;
+    border-radius: 10px;
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN - LAPTOP
+======================================== */
+
+@media (max-width: 1300px) {
+
+    .session-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .session-calendar-layout {
+        grid-template-columns: minmax(0, 1.2fr)
+                               minmax(0, 0.8fr);
+        gap: 15px;
+    }
+
+    .session-calendar {
+        padding: 17px;
+    }
+
+    .calendar-agenda {
+        padding: 17px;
+    }
+
+    .session-card-header {
+        flex-wrap: wrap;
+    }
+
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN - TABLET
+======================================== */
+
+@media (max-width: 1100px) {
+
+    .session-calendar-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .calendar-agenda {
+        min-height: 260px;
+    }
+
+    .calendar-day {
+        aspect-ratio: auto;
+        min-height: 55px;
+    }
+
+    .sessions-banner {
+        padding: 28px;
+    }
+
+    .session-visual-center {
+        width: 120px;
+        height: 120px;
+    }
+
+    .session-visual-center svg {
+        width: 65px;
+        height: 65px;
+    }
+
+    .session-visual-card {
+        width: 50px;
+        height: 50px;
+    }
+
+    .session-visual-card svg {
+        width: 25px;
+        height: 25px;
+    }
+
+    .session-safety {
+        flex-wrap: wrap;
+    }
+
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN - MOBILE
+======================================== */
+
+@media (max-width: 700px) {
+
+    .sessions-banner {
+        grid-template-columns: 1fr;
+        padding: 25px;
+    }
+
+    .sessions-banner-visual {
+        max-width: 230px;
+        aspect-ratio: 1.3;
+    }
+
+    .sessions-banner h1 {
+        font-size: 33px;
+    }
+
+    .session-statistics {
+        gap: 12px;
+    }
+
+    .session-statistics .stat-card {
+        padding: 15px;
+        min-height: 100px;
+    }
+
+    .session-statistics .stat-icon {
+        width: 39px;
+        height: 39px;
+    }
+
+    .session-statistics h3 {
+        font-size: 24px;
+    }
+
+    .session-statistics p {
+        font-size: 10px;
+    }
+
+    .session-calendar-section,
+    .session-management,
+    .session-exchanges {
+        padding: 18px;
+    }
+
+    .session-section-heading {
+        flex-wrap: wrap;
+    }
+
+    .session-section-heading h2 {
+        font-size: 19px;
+    }
+
+    .sessions-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .session-toolbar {
+        gap: 9px;
+    }
+
+    .session-search {
+        flex-basis: 100%;
+    }
+
+    .session-toolbar select {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .session-tab {
+        padding: 9px 11px;
+        font-size: 11px;
+    }
+
+    .session-exchange-item {
+        flex-wrap: wrap;
+    }
+
+    .session-exchange-item .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+}
+
+
+/* ========================================
+   SMALL MOBILE DEVICES
+======================================== */
+
+@media (max-width: 450px) {
+
+    .sessions-banner {
+        padding: 21px;
+        border-radius: 18px;
+    }
+
+    .sessions-banner h1 {
+        font-size: 28px;
+    }
+
+    .sessions-banner-content > p {
+        font-size: 12px;
+    }
+
+    .sessions-banner-actions .btn {
+        flex: 1;
+        padding: 10px 12px;
+        font-size: 10px;
+    }
+
+    .session-statistics .stat-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .session-calendar-section,
+    .session-management,
+    .session-exchanges {
+        padding: 13px;
+        border-radius: 16px;
+    }
+
+    .session-calendar {
+        padding: 12px;
+    }
+
+    .calendar-weekdays,
+    .calendar-days {
+        gap: 4px;
+    }
+
+    .calendar-weekdays span {
+        font-size: 9px;
+    }
+
+    .calendar-day {
+        min-height: 38px;
+        border-radius: 7px;
+        font-size: 11px;
+    }
+
+    .calendar-navigation h3 {
+        font-size: 14px;
+    }
+
+    .calendar-legend {
+        gap: 10px;
+    }
+
+    .calendar-legend > span {
+        font-size: 9px;
+    }
+
+    .session-tabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .session-card {
+        padding: 16px;
+    }
+
+    .session-card-info h3 {
+        font-size: 14px;
+    }
+
+    .session-card-actions .btn {
+        flex: 1;
+    }
+
+    .session-safety {
+        padding: 18px;
+    }
+
+    .session-safety .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .booking-date-time,
+    .session-details-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .session-details-summary {
+        flex-wrap: wrap;
+    }
+
+    .session-booking-modal .profile-modal-actions .btn,
+    .session-details-modal .profile-modal-actions .btn {
+        flex: 1;
+    }
+
+}
+
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sessions-body *,
+    .sessions-body *::before,
+    .sessions-body *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+}

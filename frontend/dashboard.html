@@ -1,0 +1,1118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Uprevix</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/tooltips.css">
+    <link rel="stylesheet" href="css/mobile.css">
+
+    <script src="https://unpkg.com/lucide@latest"
+            defer></script>
+
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="dashboard-sidebar"
+               id="dashboardSidebar">
+
+            <div class="sidebar-header">
+
+                <a href="index.html" class="brand">
+
+                    <img src="assets/logo/uprevix-logo.png"
+                         alt="Uprevix">
+
+                </a>
+
+                <button type="button"
+                        class="sidebar-close"
+                        id="sidebarClose"
+                        aria-label="Close sidebar">
+
+                    <i data-lucide="x"></i>
+
+                </button>
+
+            </div>
+
+
+            <!-- SIDEBAR NAVIGATION -->
+
+            <nav class="sidebar-navigation"
+                 aria-label="Dashboard navigation">
+
+                <p class="sidebar-label">
+
+                    WORKSPACE
+
+                </p>
+
+                <a href="dashboard.html"
+                   class="sidebar-link active"
+                   aria-current="page">
+
+                    <i data-lucide="layout-dashboard"></i>
+
+                    <span>Dashboard</span>
+
+                </a>
+
+                <a class="sidebar-link"
+                        href="profile.html">
+
+                    <i data-lucide="user-round"></i>
+
+                    <span>My Profile</span>
+
+                </a>
+
+                <a class="sidebar-link"
+                        href="skills.html">
+
+                    <i data-lucide="book-open"></i>
+
+                    <span>My Skills</span>
+
+                </a>
+
+                <a href="explore.html"
+                   class="sidebar-link">
+
+                    <i data-lucide="compass"></i>
+
+                    <span>Explore Skills</span>
+
+                </a>
+
+                <button type="button"
+                        class="sidebar-link"
+                        data-upcoming="Skill Matches">
+
+                    <i data-lucide="repeat"></i>
+
+                    <span>Skill Matches</span>
+
+                </button>
+
+                <a
+                        class="sidebar-link" href="sessions.html">
+
+                    <i data-lucide="calendar-days"></i>
+
+                    <span>Sessions</span>
+
+                </a>
+
+                <a
+                        class="sidebar-link" href="messages.html">
+
+                    <i data-lucide="message-square"></i>
+
+                    <span>Messages</span>
+
+                </a>
+
+                <a
+                        class="sidebar-link" href="notifications.html">
+
+                    <i data-lucide="bell"></i>
+
+                    <span>Notifications</span>
+
+                </a>
+
+
+                <div class="sidebar-divider"></div>
+
+
+                <p class="sidebar-label">
+
+                    ACCOUNT
+
+                </p>
+
+                <a
+                        class="sidebar-link" href="settings.html">
+
+                    <i data-lucide="settings"></i>
+
+                    <span>Settings</span>
+
+                </a>
+
+                <a href="contact.html"
+                   class="sidebar-link">
+
+                    <i data-lucide="circle-help"></i>
+
+                    <span>Help & Support</span>
+
+                </a>
+
+                <button type="button"
+                        class="sidebar-link logout-link"
+                        id="logoutButton">
+
+                    <i data-lucide="log-out"></i>
+
+                    <span>Log Out</span>
+
+                </button>
+
+            </nav>
+
+
+            <!-- SIDEBAR USER -->
+
+            <div class="sidebar-user">
+
+                <div class="user-avatar">
+
+                    <i data-lucide="user-round"></i>
+
+                </div>
+
+                <div class="sidebar-user-info">
+
+                    <h4 id="sidebarUserName">
+
+                        Loading...
+
+                    </h4>
+
+                    <p>Uprevix Member</p>
+
+                </div>
+
+                <a class="user-options"
+                        href="profile.html"
+                        aria-label="Profile options">
+
+                    <i data-lucide="ellipsis-vertical"></i>
+
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MOBILE SIDEBAR OVERLAY -->
+
+        <div class="sidebar-overlay"
+             id="sidebarOverlay"
+             hidden></div>
+
+
+        <!-- MAIN DASHBOARD -->
+
+        <main class="dashboard-main">
+
+
+            <!-- TOP NAVIGATION -->
+
+            <header class="dashboard-header">
+
+                <div class="dashboard-header-left">
+
+                    <button type="button"
+                            class="dashboard-menu-toggle"
+                            id="dashboardMenuToggle"
+                            aria-label="Open sidebar"
+                            aria-expanded="false"
+                            aria-controls="dashboardSidebar">
+
+                        <i data-lucide="menu"></i>
+
+                    </button>
+
+                    <div>
+
+                        <h2>Dashboard</h2>
+
+                        <p id="dashboardDate">
+
+                            Your learning workspace
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="dashboard-header-actions">
+
+
+                    <!-- SEARCH -->
+
+                    <a href="explore.html?focus=search"
+                       class="dashboard-search tooltip"
+                       data-tooltip="Search skills — Ctrl / Cmd + K">
+
+                        <i data-lucide="search"></i>
+
+                        <span>Search skills...</span>
+
+                        <kbd id="dashboardShortcut">
+
+                            Ctrl K
+
+                        </kbd>
+
+                    </a>
+
+
+                    <!-- NOTIFICATIONS -->
+
+                    <button type="button"
+                            class="header-icon-btn tooltip"
+                            data-tooltip="Notifications"
+                            id="notificationButton"
+                            aria-label="Notifications"
+                            aria-expanded="false"
+                            aria-controls="notificationPanel">
+
+                        <i data-lucide="bell"></i>
+
+                    </button>
+
+
+                    <!-- PROFILE -->
+
+                    <button type="button"
+                            class="header-avatar tooltip"
+                            data-tooltip="Your profile"
+                            id="profileButton"
+                            aria-label="Profile menu"
+                            aria-expanded="false"
+                            aria-controls="profilePanel">
+
+                        <i data-lucide="user-round"></i>
+
+                    </button>
+
+                </div>
+
+
+                <!-- NOTIFICATION PANEL -->
+
+                <div class="dashboard-dropdown"
+                     id="notificationPanel"
+                     hidden>
+
+                    <div class="dropdown-heading">
+
+                        <h3>Notifications</h3>
+
+                    </div>
+
+                    <div class="dropdown-empty">
+
+                        <i data-lucide="bell-off"></i>
+
+                        <p>No new notifications</p>
+
+                        <span>
+                            You're all caught up.
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PROFILE DROPDOWN -->
+
+                <div class="dashboard-dropdown profile-dropdown"
+                     id="profilePanel"
+                     hidden>
+
+                    <div class="dropdown-heading">
+
+                        <h3>Loading...</h3>
+
+                        <p>Loading account...</p>
+
+                    </div>
+
+                    <a href="profile.html">
+
+                        <i data-lucide="user-round"></i>
+
+                        My Profile
+
+                    </a>
+
+                    <a href="settings.html">
+
+                        <i data-lucide="settings"></i>
+
+                        Settings
+
+                    </a>
+
+                    <a href="index.html">
+
+                        <i data-lucide="house"></i>
+
+                        Homepage
+
+                    </a>
+
+                    <button type="button"
+                            id="profileLogout">
+
+                        <i data-lucide="log-out"></i>
+
+                        Log Out
+
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- DASHBOARD CONTENT -->
+
+            <div class="dashboard-content">
+
+
+                <!-- DEMO NOTICE -->
+
+                <div class="dashboard-demo-notice">
+
+                    <i data-lucide="info"></i>
+
+                    <p>
+                        Connecting to your account...
+                    </p>
+
+                </div>
+
+
+                <!-- WELCOME BANNER -->
+
+                <section class="welcome-banner">
+
+                    <div class="welcome-content">
+
+                        <div class="welcome-badge">
+
+                            <i data-lucide="sparkles"></i>
+
+                            Your Learning Workspace
+
+                        </div>
+
+                        <h1>
+
+                            Welcome,
+
+                            <span>Uprevix!</span>
+
+                        </h1>
+
+                        <p>
+
+                            Learn something new,
+                            share your knowledge and
+                            take the next step towards
+                            your goals.
+
+                        </p>
+
+                        <a href="explore.html"
+                           class="btn btn-primary">
+
+                            Explore Skills
+
+                            <i data-lucide="arrow-right"></i>
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- CSS BASED GRAPHIC -->
+
+                    <div class="welcome-visual"
+                         aria-hidden="true">
+
+                        <div class="welcome-ring ring-one"></div>
+
+                        <div class="welcome-ring ring-two"></div>
+
+                        <div class="welcome-ring ring-three"></div>
+
+                        <div class="welcome-main-icon">
+
+                            <i data-lucide="graduation-cap"></i>
+
+                        </div>
+
+                        <div class="welcome-small-icon small-code">
+
+                            <i data-lucide="code-2"></i>
+
+                        </div>
+
+                        <div class="welcome-small-icon small-book">
+
+                            <i data-lucide="book-open"></i>
+
+                        </div>
+
+                        <div class="welcome-small-icon small-growth">
+
+                            <i data-lucide="trending-up"></i>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- STATISTICS -->
+
+                <section class="dashboard-stats"
+                         aria-label="Learning statistics">
+
+
+                    <article class="stat-card">
+
+                        <div class="stat-card-top">
+
+                            <div class="stat-icon">
+
+                                <i data-lucide="book-open"></i>
+
+                            </div>
+
+                            <i data-lucide="arrow-up-right"
+                               class="stat-arrow"></i>
+
+                        </div>
+
+                        <h2 id="learningCount">0</h2>
+
+                        <p>Skills Learning</p>
+
+                        <span>Start your first skill</span>
+
+                    </article>
+
+
+                    <article class="stat-card">
+
+                        <div class="stat-card-top">
+
+                            <div class="stat-icon">
+
+                                <i data-lucide="graduation-cap"></i>
+
+                            </div>
+
+                            <i data-lucide="arrow-up-right"
+                               class="stat-arrow"></i>
+
+                        </div>
+
+                        <h2 id="teachingCount">0</h2>
+
+                        <p>Skills Teaching</p>
+
+                        <span>Share what you know</span>
+
+                    </article>
+
+
+                    <article class="stat-card">
+
+                        <div class="stat-card-top">
+
+                            <div class="stat-icon">
+
+                                <i data-lucide="calendar-check"></i>
+
+                            </div>
+
+                            <i data-lucide="arrow-up-right"
+                               class="stat-arrow"></i>
+
+                        </div>
+
+                        <h2 id="sessionCount">0</h2>
+
+                        <p>Completed Sessions</p>
+
+                        <span>Your learning milestones</span>
+
+                    </article>
+
+
+                    <article class="stat-card">
+
+                        <div class="stat-card-top">
+
+                            <div class="stat-icon">
+
+                                <i data-lucide="repeat"></i>
+
+                            </div>
+
+                            <i data-lucide="arrow-up-right"
+                               class="stat-arrow"></i>
+
+                        </div>
+
+                        <h2 id="matchCount">0</h2>
+
+                        <p>Skill Matches</p>
+
+                        <span>Discover new connections</span>
+
+                    </article>
+
+                </section>
+
+
+                <!-- DISCOVER SKILLS -->
+
+                <section class="dashboard-section">
+
+                    <div class="dashboard-section-heading">
+
+                        <div>
+
+                            <h2>Discover New Skills</h2>
+
+                            <p>
+
+                                Explore different learning
+                                opportunities.
+
+                            </p>
+
+                        </div>
+
+                        <a href="explore.html"
+                           class="section-link">
+
+                            View All
+
+                            <i data-lucide="arrow-right"></i>
+
+                        </a>
+
+                    </div>
+
+
+                    <div class="dashboard-skill-grid">
+
+
+                        <!-- SKILL 1 -->
+
+                        <article class="dashboard-skill-card">
+
+                            <div class="dashboard-skill-icon">
+
+                                <i data-lucide="code-2"></i>
+
+                            </div>
+
+                            <span class="dashboard-skill-category">
+
+                                Programming
+
+                            </span>
+
+                            <h3>Web Development</h3>
+
+                            <p>
+
+                                Build responsive websites
+                                and modern web applications.
+
+                            </p>
+
+                            <div class="dashboard-skill-bottom">
+
+                                <span class="dashboard-level">
+
+                                    Beginner
+
+                                </span>
+
+                                <a href="explore.html?category=programming"
+                                   aria-label="Explore programming skills">
+
+                                    <i data-lucide="arrow-up-right"></i>
+
+                                </a>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- SKILL 2 -->
+
+                        <article class="dashboard-skill-card">
+
+                            <div class="dashboard-skill-icon">
+
+                                <i data-lucide="palette"></i>
+
+                            </div>
+
+                            <span class="dashboard-skill-category">
+
+                                Design
+
+                            </span>
+
+                            <h3>UI/UX Design</h3>
+
+                            <p>
+
+                                Create meaningful and
+                                user-friendly digital experiences.
+
+                            </p>
+
+                            <div class="dashboard-skill-bottom">
+
+                                <span class="dashboard-level">
+
+                                    Beginner
+
+                                </span>
+
+                                <a href="explore.html?category=design"
+                                   aria-label="Explore design skills">
+
+                                    <i data-lucide="arrow-up-right"></i>
+
+                                </a>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- SKILL 3 -->
+
+                        <article class="dashboard-skill-card">
+
+                            <div class="dashboard-skill-icon">
+
+                                <i data-lucide="brain-circuit"></i>
+
+                            </div>
+
+                            <span class="dashboard-skill-category">
+
+                                Technology
+
+                            </span>
+
+                            <h3>AI & Machine Learning</h3>
+
+                            <p>
+
+                                Discover intelligent systems
+                                and machine learning concepts.
+
+                            </p>
+
+                            <div class="dashboard-skill-bottom">
+
+                                <span class="dashboard-level">
+
+                                    Intermediate
+
+                                </span>
+
+                                <a href="explore.html?category=technology"
+                                   aria-label="Explore technology skills">
+
+                                    <i data-lucide="arrow-up-right"></i>
+
+                                </a>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- DASHBOARD LOWER SECTION -->
+
+                <div class="dashboard-bottom-grid">
+
+
+                    <!-- LEARNING PROGRESS -->
+
+                    <section class="dashboard-panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+
+                                <h2>Learning Progress</h2>
+
+                                <p>Track your skill journey.</p>
+
+                            </div>
+
+                            <i data-lucide="chart-no-axes-combined"></i>
+
+                        </div>
+
+                        <div class="progress-content">
+
+                            <div class="progress-circle"
+                                 id="learningProgress"
+                                 role="progressbar"
+                                 aria-label="Learning progress"
+                                 aria-valuemin="0"
+                                 aria-valuemax="100"
+                                 aria-valuenow="0">
+
+                                <div class="progress-circle-inner">
+
+                                    <strong id="progressValue">
+
+                                        0%
+
+                                    </strong>
+
+                                    <span>Progress</span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="progress-description">
+
+                                <h3>Your journey starts here.</h3>
+
+                                <p>
+
+                                    Add your first learning skill
+                                    to start tracking your progress.
+
+                                </p>
+
+                                <a href="explore.html"
+                                   class="section-link">
+
+                                    Find a Skill
+
+                                    <i data-lucide="arrow-right"></i>
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- UPCOMING SESSIONS -->
+
+                    <section class="dashboard-panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+
+                                <h2>Upcoming Sessions</h2>
+
+                                <p>Your scheduled learning sessions.</p>
+
+                            </div>
+
+                            <i data-lucide="calendar-days"></i>
+
+                        </div>
+
+                        <div class="dashboard-empty-state">
+
+                            <div class="empty-state-icon">
+
+                                <i data-lucide="calendar-days"></i>
+
+                            </div>
+
+                            <h3>No upcoming sessions</h3>
+
+                            <p>
+
+                                Your scheduled sessions
+                                will appear here.
+
+                            </p>
+
+                            <button type="button"
+                                    class="btn btn-outline"
+                                    data-upcoming="Session Booking">
+
+                                <i data-lucide="calendar-plus"></i>
+
+                                Find a Session
+
+                            </button>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- SAVED SKILLS -->
+
+                    <section class="dashboard-panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+
+                                <h2>Saved Skills</h2>
+
+                                <p>Your bookmarked interests.</p>
+
+                            </div>
+
+                            <i data-lucide="bookmark"></i>
+
+                        </div>
+
+                        <div class="saved-skills-summary">
+
+                            <div class="saved-summary-icon">
+
+                                <i data-lucide="bookmark"></i>
+
+                            </div>
+
+                            <strong id="dashboardSavedCount">
+
+                                0
+
+                            </strong>
+
+                            <p>Bookmarked Skills</p>
+
+                            <a href="explore.html"
+                               class="section-link">
+
+                                Explore Saved Skills
+
+                                <i data-lucide="arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- RECENT ACTIVITY -->
+
+                    <section class="dashboard-panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+
+                                <h2>Recent Activity</h2>
+
+                                <p>Keep track of your updates.</p>
+
+                            </div>
+
+                            <i data-lucide="activity"></i>
+
+                        </div>
+
+                        <div class="dashboard-empty-state">
+
+                            <div class="empty-state-icon">
+
+                                <i data-lucide="activity"></i>
+
+                            </div>
+
+                            <h3>No recent activity</h3>
+
+                            <p>
+
+                                Your learning and teaching
+                                activities will appear here.
+
+                            </p>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- FOOTER -->
+
+                <footer class="dashboard-footer">
+
+                    <span>Uprevix</span>
+
+                    <p>Learn. Exchange. Elevate.</p>
+
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- FEATURE NOT AVAILABLE DIALOG -->
+
+    <dialog class="dashboard-modal"
+            id="upcomingModal"
+            aria-labelledby="upcomingTitle">
+
+        <div class="dashboard-modal-content">
+
+            <button type="button"
+                    class="dashboard-modal-close"
+                    id="closeUpcomingModal"
+                    aria-label="Close dialog">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+            <div class="dashboard-modal-icon">
+
+                <i data-lucide="construction"></i>
+
+            </div>
+
+            <h2 id="upcomingTitle">
+
+                Coming Soon
+
+            </h2>
+
+            <p id="upcomingMessage">
+
+                This feature is currently
+                under development.
+
+            </p>
+
+            <button type="button"
+                    class="btn btn-primary"
+                    id="upcomingOkay">
+
+                Okay
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- LOGOUT DIALOG -->
+
+    <dialog class="dashboard-modal"
+            id="logoutModal"
+            aria-labelledby="logoutTitle">
+
+        <div class="dashboard-modal-content">
+
+            <div class="dashboard-modal-icon">
+
+                <i data-lucide="log-out"></i>
+
+            </div>
+
+            <h2 id="logoutTitle">
+
+                Leave Dashboard?
+
+            </h2>
+
+            <p>
+
+                You're currently using preview mode.
+                Return to the login page?
+
+            </p>
+
+            <div class="dashboard-modal-actions">
+
+                <button type="button"
+                        class="btn btn-outline"
+                        id="cancelLogout">
+
+                    Cancel
+
+                </button>
+
+                <a href="login.html"
+                   class="btn btn-primary">
+
+                    Continue
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/app.js" defer></script>
+
+    <script src="js/shortcuts.js" defer></script>
+
+    <script src="js/dashboard.js" defer></script>
+
+    
+
+    <script src="js/privacy.js" defer></script>
+
+</body>
+
+</html>

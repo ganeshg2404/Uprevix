@@ -1,0 +1,75 @@
+
+# UPREVIX PRIVATE FILE PROTECTION
+
+# Dependencies
+node_modules/
+
+# Environment and credentials
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+.npmrc
+
+# Database and local security artifacts
+database/*
+*.dump
+*.sql.gz
+*.sqlite
+*.sqlite3
+*.db
+
+# Backup files
+*.bak
+*.backup
+*.backup.*
+*.backup-*
+backups/
+*.zip
+
+# Logs and test output
+*.log
+logs/
+coverage/
+.nyc_output/
+
+# Operating system and editor files
+.DS_Store
+.vscode/
+.idea/
+
+# Generated files
+dist/
+build/
+tmp/
+temp/
+
+# Local project exports
+uprevix-*-source.txt
+uprevix-*-review.txt
+
+# Additional private development artifacts
+uprevix-backups/
+*.backup*
+*.bak
+*.bkp
+*.old
+*.orig
+*.save
+*.swp
+*.sql
+*.dump
+*.tar
+*.tar.gz
+*.7z
+.envrc
+.revision-runtime-*
+backend/scripts/backend/
+
+# Pending private-file review
+/backend/tests/adminControllerErrorPrivacy.test.js
+/backend/tests/adminFinalPrivacyRegression.test.js
+/backend/tests/concurrency-fixtures.json

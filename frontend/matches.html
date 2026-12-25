@@ -1,0 +1,1436 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Skill Matches | Uprevix</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="css/matches.css">
+    <link rel="stylesheet" href="css/tooltips.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <script src="https://unpkg.com/lucide@latest"
+            defer></script>
+
+</head>
+
+<body class="dashboard-body matches-body">
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="dashboard-sidebar"
+               id="dashboardSidebar">
+
+            <div class="sidebar-header">
+
+                <a href="index.html" class="brand">
+
+                    <img src="assets/logo/uprevix-logo.png"
+                         alt="Uprevix">
+
+                </a>
+
+                <button type="button"
+                        class="sidebar-close"
+                        id="sidebarClose"
+                        aria-label="Close sidebar">
+
+                    <i data-lucide="x"></i>
+
+                </button>
+
+            </div>
+
+            <nav class="sidebar-navigation"
+                 aria-label="Workspace navigation">
+
+                <p class="sidebar-label">WORKSPACE</p>
+
+                <a href="dashboard.html"
+                   class="sidebar-link">
+
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+
+                </a>
+
+                <a href="profile.html"
+                   class="sidebar-link">
+
+                    <i data-lucide="user-round"></i>
+                    <span>My Profile</span>
+
+                </a>
+
+                <a href="skills.html"
+                   class="sidebar-link">
+
+                    <i data-lucide="book-open"></i>
+                    <span>My Skills</span>
+
+                </a>
+
+                <a href="explore.html"
+                   class="sidebar-link">
+
+                    <i data-lucide="compass"></i>
+                    <span>Explore Skills</span>
+
+                </a>
+
+                <a href="matches.html"
+                   class="sidebar-link active"
+                   aria-current="page">
+
+                    <i data-lucide="repeat"></i>
+                    <span>Skill Matches</span>
+
+                </a>
+
+                <a
+                        class="sidebar-link" href="sessions.html">
+
+                    <i data-lucide="calendar-days"></i>
+                    <span>Sessions</span>
+
+                </a>
+
+                <a
+                        class="sidebar-link" href="messages.html">
+
+                    <i data-lucide="message-square"></i>
+                    <span>Messages</span>
+
+                </a>
+
+                <a
+                        class="sidebar-link" href="notifications.html">
+
+                    <i data-lucide="bell"></i>
+                    <span>Notifications</span>
+
+                </a>
+
+                <div class="sidebar-divider"></div>
+
+                <p class="sidebar-label">ACCOUNT</p>
+
+                <a
+                        class="sidebar-link" href="settings.html">
+
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+
+                </a>
+
+                <a href="contact.html"
+                   class="sidebar-link">
+
+                    <i data-lucide="circle-help"></i>
+                    <span>Help & Support</span>
+
+                </a>
+
+                <button type="button"
+                        class="sidebar-link logout-link"
+                        id="logoutButton">
+
+                    <i data-lucide="log-out"></i>
+                    <span>Log Out</span>
+
+                </button>
+
+            </nav>
+
+            <div class="sidebar-user">
+
+                <div class="user-avatar"
+                     id="sidebarAvatar">DU</div>
+
+                <div class="sidebar-user-info">
+
+                    <h4 id="sidebarUserName">
+                        Demo User
+                    </h4>
+
+                    <p>Uprevix Member</p>
+
+                </div>
+
+                <a href="profile.html"
+                   class="user-options"
+                   aria-label="Open profile">
+
+                    <i data-lucide="ellipsis-vertical"></i>
+
+                </a>
+
+            </div>
+
+        </aside>
+
+        <div class="sidebar-overlay"
+             id="sidebarOverlay"
+             hidden></div>
+
+
+        <!-- MAIN WORKSPACE -->
+
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+
+                <div class="dashboard-header-left">
+
+                    <button type="button"
+                            class="dashboard-menu-toggle"
+                            id="dashboardMenuToggle"
+                            aria-label="Open sidebar"
+                            aria-expanded="false"
+                            aria-controls="dashboardSidebar">
+
+                        <i data-lucide="menu"></i>
+
+                    </button>
+
+                    <div>
+
+                        <h2>Skill Matches</h2>
+
+                        <p>Discover your learning partners</p>
+
+                    </div>
+
+                </div>
+
+                <div class="dashboard-header-actions">
+
+                    <a href="explore.html?focus=search"
+                       class="dashboard-search tooltip"
+                       data-tooltip="Explore skills">
+
+                        <i data-lucide="search"></i>
+
+                        <span>Explore skills...</span>
+
+                        <kbd id="dashboardShortcut">
+                            Ctrl K
+                        </kbd>
+
+                    </a>
+
+                    <button type="button"
+                            class="header-icon-btn tooltip"
+                            id="notificationButton"
+                            data-tooltip="Notifications"
+                            aria-label="Notifications"
+                            aria-expanded="false"
+                            aria-controls="notificationPanel">
+
+                        <i data-lucide="bell"></i>
+
+                    </button>
+
+                    <button type="button"
+                            class="header-avatar tooltip"
+                            id="profileButton"
+                            data-tooltip="Your profile"
+                            aria-label="Profile menu"
+                            aria-expanded="false"
+                            aria-controls="profilePanel">
+
+                        <span id="headerAvatar">DU</span>
+
+                    </button>
+
+                </div>
+
+
+                <!-- NOTIFICATIONS -->
+
+                <div class="dashboard-dropdown"
+                     id="notificationPanel"
+                     hidden>
+
+                    <div class="dropdown-heading">
+
+                        <h3>Notifications</h3>
+
+                    </div>
+
+                    <div class="dropdown-empty">
+
+                        <i data-lucide="bell-off"></i>
+
+                        <p>No new notifications</p>
+
+                        <span>You're all caught up.</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PROFILE MENU -->
+
+                <div class="dashboard-dropdown profile-dropdown"
+                     id="profilePanel"
+                     hidden>
+
+                    <div class="dropdown-heading">
+
+                        <h3 id="dropdownUserName">
+                            Demo User
+                        </h3>
+
+                        <p>Preview account</p>
+
+                    </div>
+
+                    <a href="profile.html">
+
+                        <i data-lucide="user-round"></i>
+                        My Profile
+
+                    </a>
+
+                    <a href="dashboard.html">
+
+                        <i data-lucide="layout-dashboard"></i>
+                        Dashboard
+
+                    </a>
+
+                    <a href="settings.html">
+
+                        <i data-lucide="settings"></i>
+                        Settings
+
+                    </a>
+
+                    <button type="button"
+                            id="profileLogout">
+
+                        <i data-lucide="log-out"></i>
+                        Log Out
+
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- PAGE CONTENT -->
+
+            <div class="dashboard-content matches-content">
+
+                
+
+
+                <!-- MATCHING HERO -->
+
+                <section class="matches-banner">
+
+                    <div class="matches-banner-content">
+
+                        <div class="matches-banner-badge">
+
+                            <i data-lucide="sparkles"></i>
+
+                            Smart Skill Matching
+
+                        </div>
+
+                        <h1>
+
+                            Find Your Perfect
+
+                            <span>Skill Exchange.</span>
+
+                        </h1>
+
+                        <p>
+
+                            Discover complementary skills,
+                            explore mutual learning opportunities
+                            and grow through skill exchange.
+
+                        </p>
+
+                        <div class="matches-banner-actions">
+
+                            <button type="button"
+                                    class="btn btn-primary"
+                                    id="refreshMatches"
+                                    disabled>
+
+                                <i data-lucide="refresh-cw"></i>
+
+                                Find Matches
+
+                            </button>
+
+                            <a href="skills.html"
+                               class="btn btn-outline">
+
+                                <i data-lucide="book-open"></i>
+
+                                Manage My Skills
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CSS GRAPHICS -->
+
+                    <div class="matches-banner-visual"
+                         aria-hidden="true">
+
+                        <div class="match-orbit orbit-one"></div>
+
+                        <div class="match-orbit orbit-two"></div>
+
+                        <div class="match-orbit orbit-three"></div>
+
+                        <div class="match-visual-card visual-card-one">
+
+                            <i data-lucide="code-2"></i>
+
+                        </div>
+
+                        <div class="match-visual-center">
+
+                            <i data-lucide="repeat"></i>
+
+                        </div>
+
+                        <div class="match-visual-card visual-card-two">
+
+                            <i data-lucide="graduation-cap"></i>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- STATISTICS -->
+
+                <section class="matches-statistics"
+                         aria-label="Matching statistics">
+
+                    <article class="stat-card">
+
+                        <div class="stat-card-top">
+
+                            <div class="stat-icon">
+
+                                <i data-lucide="users-round"></i>
+
+                            </div>
+
+                        </div>
+
+                        <h2 id="totalMatchesCount">0</h2>
+
+                        <p>Recommended Matches</p>
+
+                        <span>Compatible demo profiles</span>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-card-top">
+
+                            <div class="stat-icon">
+
+                                <i data-lucide="repeat"></i>
+
+                            </div>
+
+                        </div>
+
+                        <h2 id="mutualMatchesCount">0</h2>
+
+                        <p>Mutual Matches</p>
+
+                        <span>Two-way learning opportunities</span>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-card-top">
+
+                            <div class="stat-icon">
+
+                                <i data-lucide="send"></i>
+
+                            </div>
+
+                        </div>
+
+                        <h2 id="exchangeRequestsCount">0</h2>
+
+                        <p>Demo Requests</p>
+
+                        <span>Locally simulated exchanges</span>
+
+                    </article>
+
+                </section>
+
+
+                <!-- YOUR SKILL PREFERENCES -->
+
+                <section class="matching-preferences">
+
+                    <div class="matching-section-heading">
+
+                        <div>
+
+                            <h2>Your Matching Preferences</h2>
+
+                            <p>
+
+                                Recommendations are based
+                                on your saved skills.
+
+                            </p>
+
+                        </div>
+
+                        <a href="skills.html"
+                           class="btn btn-outline">
+
+                            <i data-lucide="pencil"></i>
+
+                            Edit Skills
+
+                        </a>
+
+                    </div>
+
+                    <div class="matching-preferences-grid">
+
+                        <article class="preference-card">
+
+                            <div class="preference-heading">
+
+                                <i data-lucide="book-open"></i>
+
+                                <h3>I Want to Learn</h3>
+
+                            </div>
+
+                            <div class="matching-skill-tags"
+                                 id="matchingLearningSkills">
+
+                                <p>No learning skills added.</p>
+
+                            </div>
+
+                        </article>
+
+                        <article class="preference-card">
+
+                            <div class="preference-heading">
+
+                                <i data-lucide="graduation-cap"></i>
+
+                                <h3>I Can Teach</h3>
+
+                            </div>
+
+                            <div class="matching-skill-tags"
+                                 id="matchingTeachingSkills">
+
+                                <p>No teaching skills added.</p>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- RECOMMENDED MATCHES -->
+
+                <section class="matching-results-section">
+
+                    <div class="matching-section-heading">
+
+                        <div>
+
+                            <h2>Recommended Matches</h2>
+
+                            <p>
+
+                                Explore profiles with
+                                complementary skillsets.
+
+                            </p>
+
+                        </div>
+
+                        <button type="button"
+                                class="btn btn-outline"
+                                id="matchingInfoButton">
+
+                            <i data-lucide="info"></i>
+
+                            How It Works
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- SEARCH AND FILTERS -->
+
+                    <div class="matching-toolbar">
+
+                        <div class="matching-search">
+
+                            <i data-lucide="search"></i>
+
+                            <input type="search"
+                                   id="matchSearch"
+                                   data-skill-search
+                                   placeholder="Search by skills..."
+                                   aria-label="Search skill matches"
+                                   autocomplete="off">
+
+                            <button type="button"
+                                    id="clearMatchSearch"
+                                    aria-label="Clear search"
+                                    hidden>
+
+                                <i data-lucide="x"></i>
+
+                            </button>
+
+                        </div>
+
+                        <select id="matchScoreFilter"
+                                aria-label="Minimum compatibility">
+
+                            <option value="0">
+                                All Match Scores
+                            </option>
+
+                            <option value="50">
+                                50% and above
+                            </option>
+
+                            <option value="75">
+                                75% and above
+                            </option>
+
+                            <option value="90">
+                                90% and above
+                            </option>
+
+                        </select>
+
+                        <select id="matchSort"
+                                aria-label="Sort matches">
+
+                            <option value="score">
+                                Highest Match
+                            </option>
+
+                            <option value="mutual">
+                                Mutual Matches First
+                            </option>
+
+                            <option value="az">
+                                Name: A-Z
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- MATCH CATEGORY TABS -->
+
+                    <div class="matching-tabs"
+                         role="group"
+                         aria-label="Match categories">
+
+                        <button type="button"
+                                class="matching-tab active"
+                                data-match-filter="all"
+                                aria-pressed="true">
+
+                            <i data-lucide="users-round"></i>
+
+                            All Matches
+
+                        </button>
+
+                        <button type="button"
+                                class="matching-tab"
+                                data-match-filter="mutual"
+                                aria-pressed="false">
+
+                            <i data-lucide="repeat"></i>
+
+                            Mutual Matches
+
+                        </button>
+
+                        <button type="button"
+                                class="matching-tab"
+                                data-match-filter="requested"
+                                aria-pressed="false">
+
+                            <i data-lucide="send"></i>
+
+                            Requested
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- RESULTS COUNT -->
+
+                    <div class="matching-results-info">
+
+                        <p id="matchResultsCount"
+                           role="status"
+                           aria-live="polite">
+
+                            Showing 0 matches
+
+                        </p>
+
+                        <button type="button"
+                                id="resetMatchFilters">
+
+                            <i data-lucide="rotate-ccw"></i>
+
+                            Reset Filters
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- DYNAMIC MATCH CARDS -->
+
+                    <div class="matches-grid"
+                         id="matchesGrid">
+
+                        <!-- Generated by matches.js -->
+
+                    </div>
+
+
+                    <!-- EMPTY STATE -->
+
+                    <div class="matches-empty"
+                         id="matchesEmpty">
+
+                        <div class="matches-empty-icon">
+
+                            <i data-lucide="users-round"></i>
+
+                        </div>
+
+                        <h3 id="matchesEmptyTitle">
+
+                            Discover Your First Match
+
+                        </h3>
+
+                        <p id="matchesEmptyMessage">
+
+                            Add your learning and teaching
+                            skills to find compatible
+                            demo partners.
+
+                        </p>
+
+                        <a href="skills.html"
+                           class="btn btn-primary"
+                           id="matchesEmptyAction">
+
+                            <i data-lucide="plus"></i>
+
+                            Add My Skills
+
+                        </a>
+
+                    </div>
+
+                </section>
+
+
+                <!-- PRIVACY AND SAFETY -->
+
+                <section class="matching-safety">
+
+                    <div class="matching-safety-icon">
+
+                        <i data-lucide="shield-check"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>Learn Safely, Grow Together</h3>
+
+                        <p>
+
+                            Keep personal contact details private.
+                            This preview uses fictional profiles.
+                            Blocking and reporting controls are
+                            simulated locally.
+
+                        </p>
+
+                    </div>
+
+                    <button type="button"
+                            class="btn btn-outline"
+                            id="manageBlockedProfiles">
+
+                        Manage Hidden Profiles
+
+                    </button>
+
+                </section>
+
+
+                <!-- FOOTER -->
+
+                <footer class="dashboard-footer">
+
+                    <span>Uprevix</span>
+
+                    <p>Learn. Exchange. Elevate.</p>
+
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- MATCH DETAILS MODAL -->
+
+    <dialog class="profile-modal match-details-modal"
+            id="matchDetailsModal"
+            aria-labelledby="matchDetailsTitle">
+
+        <div class="profile-modal-content">
+
+            <div class="profile-modal-heading">
+
+                <div>
+
+                    <h2 id="matchDetailsTitle">
+                        Match Details
+                    </h2>
+
+                    <p>Understand your skill compatibility.</p>
+
+                </div>
+
+                <button type="button"
+                        class="profile-icon-button"
+                        id="closeMatchDetails"
+                        aria-label="Close match details">
+
+                    <i data-lucide="x"></i>
+
+                </button>
+
+            </div>
+
+            <div class="match-details-profile">
+
+                <div class="match-details-avatar"
+                     id="matchDetailsAvatar">DP</div>
+
+                <div>
+
+                    <h3 id="matchDetailsName">
+                        Demo Partner
+                    </h3>
+
+                    <p>Fictional demo profile</p>
+
+                </div>
+
+                <div class="match-details-score">
+
+                    <strong id="matchDetailsScore">0%</strong>
+
+                    <span>Compatibility</span>
+
+                </div>
+
+            </div>
+
+            <div class="match-details-breakdown">
+
+                <h3>Compatibility Breakdown</h3>
+
+                <div class="match-breakdown-item">
+
+                    <div>
+
+                        <span>Learning Match</span>
+
+                        <strong id="detailsLearningScore">
+                            0 / 50
+                        </strong>
+
+                    </div>
+
+                    <progress id="detailsLearningProgress"
+                              max="50"
+                              value="0"></progress>
+
+                </div>
+
+                <div class="match-breakdown-item">
+
+                    <div>
+
+                        <span>Teaching Match</span>
+
+                        <strong id="detailsTeachingScore">
+                            0 / 50
+                        </strong>
+
+                    </div>
+
+                    <progress id="detailsTeachingProgress"
+                              max="50"
+                              value="0"></progress>
+
+                </div>
+
+            </div>
+
+            <div class="match-details-skills">
+
+                <h3>Skills You Can Learn</h3>
+
+                <div class="matching-skill-tags"
+                     id="detailsLearningSkills"></div>
+
+                <h3>Skills You Can Teach</h3>
+
+                <div class="matching-skill-tags"
+                     id="detailsTeachingSkills"></div>
+
+            </div>
+
+            <div class="profile-modal-actions">
+
+                <button type="button"
+                        class="btn btn-outline"
+                        id="hideMatchProfile">
+
+                    <i data-lucide="eye-off"></i>
+
+                    Hide Profile
+
+                </button>
+
+                <button type="button"
+                        class="btn btn-outline"
+                        id="reportMatchProfile">
+
+                    <i data-lucide="flag"></i>
+
+                    Report Demo
+
+                </button>
+
+                <button type="button"
+                        class="btn btn-primary"
+                        id="requestMatchExchange">
+
+                    <i data-lucide="send"></i>
+
+                    Request Exchange
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- EXCHANGE REQUEST MODAL -->
+
+    <dialog class="profile-modal"
+            id="exchangeRequestModal"
+            aria-labelledby="exchangeRequestTitle">
+
+        <div class="profile-modal-content">
+
+            <div class="profile-modal-heading">
+
+                <div>
+
+                    <h2 id="exchangeRequestTitle">
+                        Request Skill Exchange
+                    </h2>
+
+                    <p>Simulate a learning exchange request.</p>
+
+                </div>
+
+                <button type="button"
+                        class="profile-icon-button"
+                        id="closeExchangeRequest"
+                        aria-label="Close exchange request">
+
+                    <i data-lucide="x"></i>
+
+                </button>
+
+            </div>
+
+            <form id="exchangeRequestForm"
+                  method="dialog">
+
+                <fieldset id="exchangeRequestFields"
+                          disabled>
+
+                    <div class="profile-form-group">
+
+                        <label>Demo Partner</label>
+
+                        <p id="exchangePartnerName">
+                            Demo Partner
+                        </p>
+
+                    </div>
+
+                    <div class="profile-form-group">
+
+                        <label for="exchangeLearnSkill">
+                            Skill You Want to Learn
+                        </label>
+
+                        <select id="exchangeLearnSkill"
+                                required></select>
+
+                    </div>
+
+                    <div class="profile-form-group">
+
+                        <label for="exchangeTeachSkill">
+                            Skill You Can Teach
+                        </label>
+
+                        <select id="exchangeTeachSkill"
+                                required></select>
+
+                    </div>
+
+                    <div class="exchange-demo-note">
+
+                        <i data-lucide="info"></i>
+
+                        <p>
+
+                            This request will only be saved
+                            in your browser. No message or
+                            notification will be sent.
+
+                        </p>
+
+                    </div>
+
+                    <div class="profile-modal-actions">
+
+                        <button type="button"
+                                class="btn btn-outline"
+                                id="cancelExchangeRequest">
+
+                            Cancel
+
+                        </button>
+
+                        <button type="submit"
+                                class="btn btn-primary">
+
+                            <i data-lucide="send"></i>
+
+                            Save Demo Request
+
+                        </button>
+
+                    </div>
+
+                </fieldset>
+
+            </form>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- MATCHING INFORMATION MODAL -->
+
+    <dialog class="dashboard-modal"
+            id="matchingInfoModal"
+            aria-labelledby="matchingInfoTitle">
+
+        <div class="dashboard-modal-content">
+
+            <div class="dashboard-modal-icon">
+
+                <i data-lucide="repeat"></i>
+
+            </div>
+
+            <h2 id="matchingInfoTitle">
+                How Matching Works
+            </h2>
+
+            <p>
+
+                Your learning skill overlap contributes
+                up to 50 points. Your teaching skill
+                overlap contributes up to 50 points.
+
+                Mutual matches require at least one
+                matching skill in both directions.
+
+                Scores measure skill overlap only,
+                not teaching quality or trustworthiness.
+
+            </p>
+
+            <button type="button"
+                    class="btn btn-primary"
+                    id="closeMatchingInfo">
+
+                Got It
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- HIDDEN PROFILES MODAL -->
+
+    <dialog class="profile-modal"
+            id="blockedProfilesModal"
+            aria-labelledby="blockedProfilesTitle">
+
+        <div class="profile-modal-content">
+
+            <div class="profile-modal-heading">
+
+                <div>
+
+                    <h2 id="blockedProfilesTitle">
+                        Hidden Profiles
+                    </h2>
+
+                    <p>Manage hidden fictional profiles.</p>
+
+                </div>
+
+                <button type="button"
+                        class="profile-icon-button"
+                        id="closeBlockedProfiles"
+                        aria-label="Close hidden profiles">
+
+                    <i data-lucide="x"></i>
+
+                </button>
+
+            </div>
+
+            <div id="blockedProfilesList">
+
+                <p>No hidden profiles.</p>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- REPORT MODAL -->
+
+    <dialog class="profile-modal"
+            id="reportMatchModal"
+            aria-labelledby="reportMatchTitle">
+
+        <div class="profile-modal-content">
+
+            <div class="profile-modal-heading">
+
+                <div>
+
+                    <h2 id="reportMatchTitle">
+                        Report Demo Profile
+                    </h2>
+
+                    <p>Preview the reporting workflow.</p>
+
+                </div>
+
+                <button type="button"
+                        class="profile-icon-button"
+                        id="closeReportMatch"
+                        aria-label="Close report form">
+
+                    <i data-lucide="x"></i>
+
+                </button>
+
+            </div>
+
+            <form id="reportMatchForm"
+                  method="dialog">
+
+                <fieldset id="reportMatchFields"
+                          disabled>
+
+                    <div class="profile-form-group">
+
+                        <label for="reportMatchReason">
+                            Report Reason
+                        </label>
+
+                        <select id="reportMatchReason"
+                                required>
+
+                            <option value="">
+                                Select a reason
+                            </option>
+
+                            <option value="spam">
+                                Spam
+                            </option>
+
+                            <option value="misleading">
+                                Misleading Profile
+                            </option>
+
+                            <option value="harassment">
+                                Inappropriate Behaviour
+                            </option>
+
+                            <option value="privacy">
+                                Privacy Concern
+                            </option>
+
+                            <option value="other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <p class="exchange-demo-note">
+
+                        This is a simulation.
+                        No moderation report will be sent.
+
+                    </p>
+
+                    <div class="profile-modal-actions">
+
+                        <button type="button"
+                                class="btn btn-outline"
+                                id="cancelReportMatch">
+
+                            Cancel
+
+                        </button>
+
+                        <button type="submit"
+                                class="btn btn-primary">
+
+                            Simulate Report
+
+                        </button>
+
+                    </div>
+
+                </fieldset>
+
+            </form>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- UPCOMING FEATURE MODAL -->
+
+    <dialog class="dashboard-modal"
+            id="upcomingModal"
+            aria-labelledby="upcomingTitle">
+
+        <div class="dashboard-modal-content">
+
+            <button type="button"
+                    class="dashboard-modal-close"
+                    id="closeUpcomingModal"
+                    aria-label="Close dialog">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+            <div class="dashboard-modal-icon">
+
+                <i data-lucide="construction"></i>
+
+            </div>
+
+            <h2 id="upcomingTitle">
+                Coming Soon
+            </h2>
+
+            <p id="upcomingMessage">
+
+                This feature is under development.
+
+            </p>
+
+            <button type="button"
+                    class="btn btn-primary"
+                    id="upcomingOkay">
+
+                Okay
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- LOGOUT MODAL -->
+
+    <dialog class="dashboard-modal"
+            id="logoutModal"
+            aria-labelledby="logoutTitle">
+
+        <div class="dashboard-modal-content">
+
+            <div class="dashboard-modal-icon">
+
+                <i data-lucide="log-out"></i>
+
+            </div>
+
+            <h2 id="logoutTitle">
+                Leave Workspace?
+            </h2>
+
+            <p>
+
+                Return to the login page?
+                Your locally saved demo data will
+                remain in this browser.
+
+            </p>
+
+            <div class="dashboard-modal-actions">
+
+                <button type="button"
+                        class="btn btn-outline"
+                        id="cancelLogout">
+
+                    Cancel
+
+                </button>
+
+                <a href="login.html"
+                   class="btn btn-primary">
+
+                    Continue
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- TOAST -->
+
+    <div class="profile-toast"
+         id="matchesToast"
+         role="status"
+         aria-live="polite"
+         hidden>
+
+        <i data-lucide="check-circle"></i>
+
+        <span id="matchesToastMessage">
+            Demo match updated.
+        </span>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/app.js" defer></script>
+
+    <script src="js/shortcuts.js" defer></script>
+
+    
+
+    
+
+    <script src="js/live-api.js" defer></script>
+<script src="js/matches.js" defer></script>
+
+    
+
+</body>
+
+</html>

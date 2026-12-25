@@ -1,0 +1,532 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Explore Skills | Uprevix</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/explore.css">
+    <link rel="stylesheet" href="css/tooltips.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <script src="https://unpkg.com/lucide@latest"
+            defer></script>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="header">
+
+        <nav class="navbar">
+
+            <a href="index.html" class="brand">
+
+                <img src="assets/logo/uprevix-logo.png"
+                     alt="Uprevix">
+
+            </a>
+
+            <div class="nav-links" id="navLinks">
+
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="contact.html">Contact</a>
+
+            </div>
+
+            <div class="nav-actions">
+
+                <a href="login.html"
+                   class="btn btn-outline tooltip"
+                   data-tooltip="Access your account">
+
+                    Log In
+
+                </a>
+
+                <a href="register.html"
+                   class="btn btn-primary tooltip"
+                   data-tooltip="Join Uprevix">
+
+                    Sign Up
+
+                </a>
+
+            </div>
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Open navigation"
+                    aria-expanded="false"
+                    aria-controls="navLinks">
+
+                <i data-lucide="menu"></i>
+
+            </button>
+
+        </nav>
+
+    </header>
+
+    <!-- EXPLORE MAIN PAGE -->
+
+    <main class="explore-page">
+
+        <div class="explore-background"></div>
+
+        <!-- PAGE HEADING -->
+
+        <section class="explore-heading">
+
+            <div class="hero-badge">
+
+                <i data-lucide="compass"></i>
+
+                Discover Your Next Skill
+
+            </div>
+
+            <h1>Explore <span>Skills</span></h1>
+
+            <p>
+
+                Find something new to learn.
+                Share something you know.
+                Discover opportunities to grow together.
+
+            </p>
+
+        </section>
+
+        <!-- SEARCH AND FILTERS -->
+
+        <section class="explore-controls">
+
+            <div class="search-container">
+
+                <i data-lucide="search"
+                   class="search-icon"></i>
+
+                <input type="search"
+                       id="skillSearch"
+                       placeholder="Search for a skill..."
+                       aria-label="Search skills"
+                       autocomplete="off">
+
+                <button type="button"
+                        id="clearSearch"
+                        class="clear-search"
+                        aria-label="Clear search"
+                        hidden>
+
+                    <i data-lucide="x"></i>
+
+                </button>
+
+                <kbd class="search-shortcut"
+                     data-shortcut="Ctrl + K">
+
+                    Ctrl + K
+
+                </kbd>
+
+            </div>
+
+            <!-- CATEGORY FILTERS -->
+
+            <div class="category-filters"
+                 aria-label="Skill categories">
+
+                <button type="button"
+                        class="category-btn active"
+                        data-category="all"
+                        aria-pressed="true">
+
+                    <i data-lucide="layout-grid"></i>
+                    All Skills
+
+                </button>
+
+                <button type="button"
+                        class="category-btn"
+                        data-category="programming"
+                        aria-pressed="false">
+
+                    <i data-lucide="code-2"></i>
+                    Programming
+
+                </button>
+
+                <button type="button"
+                        class="category-btn"
+                        data-category="design"
+                        aria-pressed="false">
+
+                    <i data-lucide="palette"></i>
+                    Design
+
+                </button>
+
+                <button type="button"
+                        class="category-btn"
+                        data-category="technology"
+                        aria-pressed="false">
+
+                    <i data-lucide="cpu"></i>
+                    Technology
+
+                </button>
+
+                <button type="button"
+                        class="category-btn"
+                        data-category="languages"
+                        aria-pressed="false">
+
+                    <i data-lucide="languages"></i>
+                    Languages
+
+                </button>
+
+                <button type="button"
+                        class="category-btn"
+                        data-category="creative"
+                        aria-pressed="false">
+
+                    <i data-lucide="camera"></i>
+                    Creative
+
+                </button>
+
+                <button type="button"
+                        class="category-btn"
+                        data-category="music"
+                        aria-pressed="false">
+
+                    <i data-lucide="music"></i>
+                    Music
+
+                </button>
+
+                <button type="button"
+                        class="category-btn"
+                        data-category="fitness"
+                        aria-pressed="false">
+
+                    <i data-lucide="dumbbell"></i>
+                    Fitness
+
+                </button>
+
+            </div>
+
+            <!-- ADVANCED FILTERS -->
+
+            <div class="filter-toolbar">
+
+                <div class="results-info">
+
+                    <h2>Discover Skills</h2>
+
+                    <p id="resultsCount"
+                       aria-live="polite">
+
+                        Loading skills...
+
+                    </p>
+
+                </div>
+
+                <div class="advanced-filters">
+
+                    <div class="filter-select">
+
+                        <i data-lucide="sliders-horizontal"></i>
+
+                        <select id="levelFilter"
+                                aria-label="Difficulty level">
+
+                            <option value="all">
+                                All Levels
+                            </option>
+
+                            <option value="beginner">
+                                Beginner
+                            </option>
+
+                            <option value="intermediate">
+                                Intermediate
+                            </option>
+
+                            <option value="advanced">
+                                Advanced
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="filter-select">
+
+                        <i data-lucide="arrow-down-up"></i>
+
+                        <select id="sortFilter"
+                                aria-label="Sort skills">
+
+                            <option value="default">
+                                Recommended
+                            </option>
+
+                            <option value="az">
+                                Name: A - Z
+                            </option>
+
+                            <option value="za">
+                                Name: Z - A
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <button type="button"
+                            id="savedFilter"
+                            class="saved-filter tooltip"
+                            data-tooltip="View saved skills"
+                            aria-label="Show saved skills"
+                            aria-pressed="false">
+
+                        <i data-lucide="bookmark"></i>
+
+                        <span id="savedCount">0</span>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SKILL CARDS -->
+
+        <section class="skills-grid"
+                 id="skillsGrid"
+                 aria-label="Available skills">
+
+            <!-- Cards generated by explore.js -->
+
+        </section>
+
+        <!-- EMPTY SEARCH STATE -->
+
+        <section class="empty-state"
+                 id="emptyState"
+                 hidden>
+
+            <div class="empty-icon">
+
+                <i data-lucide="search-x"></i>
+
+            </div>
+
+            <h2>No skills found</h2>
+
+            <p>
+
+                Try another keyword or change
+                your selected filters.
+
+            </p>
+
+            <button type="button"
+                    class="btn btn-primary"
+                    id="resetFilters">
+
+                <i data-lucide="refresh-cw"></i>
+
+                Reset Filters
+
+            </button>
+
+        </section>
+
+        <!-- JOIN COMMUNITY -->
+
+        <section class="explore-cta">
+
+            <div class="explore-cta-content">
+
+                <div class="explore-cta-icon">
+
+                    <i data-lucide="sparkles"></i>
+
+                </div>
+
+                <div>
+
+                    <h2>Have a skill to share?</h2>
+
+                    <p>
+
+                        Join Uprevix and turn your
+                        knowledge into opportunities.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <a href="register.html"
+               class="btn btn-primary">
+
+                Start Teaching
+
+                <i data-lucide="arrow-right"></i>
+
+            </a>
+
+        </section>
+
+        <!-- FOOTER -->
+
+        <footer class="explore-footer">
+
+            <p>Learn. Exchange. Elevate.</p>
+
+            <span>Uprevix</span>
+
+        </footer>
+
+    </main>
+
+    <!-- SKILL DETAILS POPUP -->
+
+    <dialog class="skill-modal"
+            id="skillModal"
+            aria-labelledby="modalTitle">
+
+        <div class="modal-container">
+
+            <button type="button"
+                    class="modal-close tooltip"
+                    id="closeModal"
+                    data-tooltip="Close — Esc"
+                    aria-label="Close skill details">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+            <div class="modal-skill-icon"
+                 id="modalIcon">
+
+            </div>
+
+            <span class="modal-category"
+                  id="modalCategory">
+
+            </span>
+
+            <h2 id="modalTitle"></h2>
+
+            <p id="modalDescription"></p>
+
+            <div class="modal-info">
+
+                <div>
+
+                    <i data-lucide="chart-no-axes-column"></i>
+
+                    <span>Difficulty Level</span>
+
+                    <strong id="modalLevel"></strong>
+
+                </div>
+
+                <div>
+
+                    <i data-lucide="users-round"></i>
+
+                    <span>Learning Type</span>
+
+                    <strong>Peer-to-Peer</strong>
+
+                </div>
+
+            </div>
+
+            <div class="modal-topics">
+
+                <h3>What You Can Learn</h3>
+
+                <div id="modalTopics"></div>
+
+            </div>
+
+            <div class="modal-actions">
+
+                <a href="register.html"
+                   class="btn btn-primary"
+                   id="modalLearn">
+
+                    Start Learning
+
+                    <i data-lucide="arrow-right"></i>
+
+                </a>
+
+                <button type="button"
+                        class="btn btn-outline"
+                        id="modalSave">
+
+                    <i data-lucide="bookmark"></i>
+
+                    Save Skill
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+    <!-- NOTIFICATION TOAST -->
+
+    <div class="explore-toast"
+         id="exploreToast"
+         role="status"
+         aria-live="polite">
+
+        <i data-lucide="check-circle"></i>
+
+        <span id="toastMessage"></span>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/app.js" defer></script>
+
+    <script src="js/shortcuts.js" defer></script>
+
+    <script src="js/live-api.js" defer></script>
+<script src="js/explore.js" defer></script>
+
+</body>
+
+</html>
