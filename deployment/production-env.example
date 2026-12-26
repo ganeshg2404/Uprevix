@@ -1,0 +1,16 @@
+NODE_ENV=production
+PORT=8080
+
+APP_ORIGIN=https://your-hostname.example.com
+
+DB_HOST=
+DB_PORT=3306
+DB_USER=
+DB_PASSWORD=
+DB_NAME=
+
+JWT_SECRET=
+JWT_EXPIRES_IN=1h
+
+UPREVIX_DEPLOYMENT_MODE=public-preview
+DB_SSL_CA=
