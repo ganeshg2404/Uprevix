@@ -73,3 +73,7 @@ backend/scripts/backend/
 /backend/tests/adminControllerErrorPrivacy.test.js
 /backend/tests/adminFinalPrivacyRegression.test.js
 /backend/tests/concurrency-fixtures.json
+
+# Approved deployment SQL files
+!/deployment/schema.sql
+!/deployment/skills.sql
